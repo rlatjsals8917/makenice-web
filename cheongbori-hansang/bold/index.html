@@ -880,7 +880,7 @@
     closeMenus();
     setLang(c);
     window.scrollTo(0, y);
-    try { localStorage.setItem('site-lang', c); } catch (e) {}
+    try { sessionStorage.setItem('demo-lang', c); } catch (e) {}
   }
   function detect() {
     var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
@@ -905,7 +905,7 @@
   }
   (function () {
     var s = null, geo = null;
-    try { s = localStorage.getItem('site-lang'); geo = localStorage.getItem('mn-geo'); } catch (e) {}
+    try { s = sessionStorage.getItem('demo-lang') || localStorage.getItem('site-lang'); geo = localStorage.getItem('mn-geo'); } catch (e) {}
     var c = fitLang(s);
     if (s) { setLang(c || C.codes[0]); }
     else {
