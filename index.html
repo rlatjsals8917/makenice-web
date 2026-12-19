@@ -893,15 +893,16 @@ var IMGS = {"0": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQs
     });
   }
   var PHONE_LEAD = {ko:'korean', ja:'japanese', fr:'french', zh:'dimsum', vi:'vietnamese', es:'mexican', de:'italian', en:'burger'};
-  var PHONE_REST = [['brunch', 'cozy'], ['cafe', 'minimal'], ['japanese', 'elegant'], ['mexican', 'bold']];
   function phoneList() {
-    var lead = PHONE_LEAD[LANG] || 'korean', out = [[lead, 'base']];
-    for (var i = 0; i < PHONE_REST.length; i++) {
-      var k = PHONE_REST[i][0], s = PHONE_REST[i][1];
-      if (k === lead) k = (s === 'bold') ? 'burger' : (s === 'elegant' ? 'french' : k);
-      out.push([k, s]);
-    }
-    return out;
+    var lead = PHONE_LEAD[LANG] || 'korean';
+    if (lead === 'korean') return [['korean', 'base'], ['brunch', 'cozy'], ['cafe', 'minimal'], ['japanese', 'elegant'], ['burger', 'bold']];
+    return [
+      [lead, 'base'],
+      ['korean', 'cozy'],
+      ['cafe', 'minimal'],
+      [lead === 'japanese' ? 'french' : 'japanese', 'elegant'],
+      [lead === 'burger' ? 'mexican' : 'burger', 'bold']
+    ];
   }
   var SW_LEAD = null;
   function buildSwitch() {
