@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sol de Maíz | Taquería & Mezcal Bar</title>
+<meta name="description" content="Handmade corn tortillas, al pastor off the trompo and mezcal margaritas in East Austin.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-jp@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-jp@5/700.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block}
+  header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:14px 5%}
+  .nav{display:flex;gap:22px;align-items:center}
+  .nav>a{text-decoration:none;color:inherit}
+  .logo{text-decoration:none;color:inherit;display:inline-flex;flex-direction:column;line-height:1}
+  .btn-dark{cursor:pointer;display:inline-block;white-space:nowrap}
+  h1,h2,h3,h4,.row b{font-family:var(--fh)}
+  .tab{cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+  .tab-ico{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .row b{display:block}
+  .thumb{object-fit:cover;flex-shrink:0;background:var(--soft)}
+  .thumb.combo{position:relative;overflow:hidden}
+  .thumb.combo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .thumb.combo img.right{clip-path:polygon(58% 0,100% 0,100% 100%,42% 100%);transition:clip-path .35s ease}
+  .thumb.combo::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 49.3%,#fff 49.6%,#fff 50.4%,transparent 50.7%);transition:opacity .25s;pointer-events:none}
+  .thumb.combo:hover::after{opacity:0}
+  .combo .zone{position:absolute;top:0;bottom:0;width:50%;z-index:3;cursor:pointer}
+  .combo .zl{left:0}.combo .zr{right:0}
+  .combo .zl:hover~img.right{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}
+  .combo .zr:hover~img.right{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  .picto{width:44px;height:44px;display:block;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .hrs p{margin-bottom:6px}
+  .box h4,.box p{color:inherit!important}
+  .box p{opacity:.78}
+  .lb{display:block;text-align:center;padding:13px;text-decoration:none;font-weight:700;margin-bottom:10px;cursor:pointer}
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:999;align-items:center;justify-content:center}
+  .modal-in{width:90%;max-width:400px;padding:28px;position:relative}
+  .modal-in .x{position:absolute;top:10px;right:16px;font-size:1.6rem;cursor:pointer;line-height:1}
+  .modal-in h3{margin-bottom:6px;font-size:1.35rem}
+  .modal-in .mp{font-size:.86rem;opacity:.75;margin-bottom:16px}
+  .modal-in label{display:block;font-size:.82rem;font-weight:700;margin-bottom:4px}
+  .modal-in input,.modal-in select{width:100%;padding:11px;margin-bottom:14px;font:inherit;font-size:.95rem}
+  .send{display:block;text-align:center;cursor:pointer;padding:14px;font-weight:700}
+  .credit{text-align:center;font-size:.72rem;padding:26px 20px 34px;line-height:1.7}
+  .credit a{color:inherit}
+  .actionbar{display:none}
+  @media(max-width:768px){
+    .nav>a{display:none}
+    .actionbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:150;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+    .actionbar a,.actionbar span{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 4px;font-weight:700;font-size:.88rem;text-decoration:none;cursor:pointer}
+    body{padding-bottom:72px}
+  }
+  :root{--bg:#0F0E0C;--text:#E9E2D3;--dark:#0F0E0C;--accent:#C9A96E;--line:rgba(201,169,110,.28);--soft:#1B1915;--mute:#A59E8F}
+  header{background:linear-gradient(rgba(15,14,12,.92),rgba(15,14,12,.6));border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+  .logo{align-items:center;color:var(--accent)}
+  .logo .en{font-family:var(--fh);font-size:1.35rem;letter-spacing:5px;font-weight:500}
+  .logo .ko{font-size:.6rem;letter-spacing:4px;margin-top:5px;color:var(--mute);display:flex;align-items:center;gap:8px}
+  .logo .ko::before,.logo .ko::after{content:"";width:14px;height:1px;background:var(--accent)}
+  .nav>a{font-size:.78rem;letter-spacing:3px;text-transform:uppercase;color:var(--mute);transition:color .2s}
+  .nav>a:hover{color:var(--accent)}
+  .btn-dark{border:1px solid var(--accent);color:var(--accent);padding:10px 20px;font-size:.78rem;letter-spacing:2.5px;text-transform:uppercase;transition:background .3s,color .3s}
+  .btn-dark:hover{background:var(--accent);color:var(--dark)}
+  .lang-btn{background:transparent!important;color:var(--text)!important;border-color:var(--line)!important}
+  .lang-menu{background:#1B1915!important}.lang-menu a{color:var(--text)!important}.lang-menu a:hover,.lang-menu a.on{background:#2A2620!important}
+  .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;position:relative;background:linear-gradient(rgba(15,14,12,.55),rgba(15,14,12,.82)),url('https://images.pexels.com/photos/14179985/pexels-photo-14179985.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover}
+  .frame{position:relative;max-width:760px;padding:64px 48px;border:1px solid var(--line)}
+  .frame::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none}
+  .eb{font-size:.74rem;letter-spacing:4px;text-transform:uppercase;color:var(--accent)}
+  .orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--accent);margin:22px auto;font-size:.7rem}
+  .orn::before,.orn::after{content:"";width:60px;height:1px;background:var(--accent)}
+  .hero h1{font-weight:400;font-style:italic;font-size:3.6rem;line-height:1.1;color:#F4EEE2}
+  .hero p{color:var(--mute);font-size:1.02rem;max-width:560px;margin:0 auto 36px;font-weight:300}
+  .cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .b1,.b2{padding:15px 30px;font-size:.78rem;letter-spacing:3px;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all .3s}
+  .b1{background:var(--accent);color:var(--dark)}.b1:hover{background:#DCC08C}
+  .b2{border:1px solid var(--accent);color:var(--accent)}.b2:hover{background:rgba(201,169,110,.12)}
+  .sec{max-width:980px;margin:0 auto;padding:110px 24px}
+  .ch{text-align:center;margin-bottom:50px}
+  .ch .num{font-family:var(--fh);font-style:italic;color:var(--accent);font-size:1.4rem}
+  .ch h2{font-weight:400;font-size:2.7rem;line-height:1.15;margin-top:8px}
+  .story{text-align:center;max-width:720px;margin:0 auto}
+  .story p{color:var(--mute);margin-bottom:16px;font-weight:300;font-size:1.05rem}
+  .quote{margin:50px auto 0;max-width:640px;padding-top:40px;border-top:1px solid var(--line);text-align:center}
+  .quote .bd{font-size:.7rem;letter-spacing:3px;color:var(--accent);text-transform:uppercase}
+  .quote h3{font-weight:400;font-style:italic;font-size:1.9rem;line-height:1.3;margin:14px 0 12px;color:#F4EEE2}
+  .quote p{color:var(--mute);font-weight:300}
+  .gal{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px;height:420px}
+  .gal div{background-size:cover;background-position:center;filter:saturate(.85) brightness(.9);transition:filter .5s}
+  .gal div:hover{filter:none}
+  #menu{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .hint{text-align:center;color:var(--mute);font-size:.82rem;font-style:italic;margin-bottom:16px}
+  .tabs{display:flex;justify-content:center;gap:40px;margin-bottom:46px}
+  .tab{font-size:.8rem;letter-spacing:3px;text-transform:uppercase;color:var(--mute);padding-bottom:8px;border-bottom:1px solid transparent}
+  .tab.on{color:var(--accent);border-color:var(--accent)}
+  .tab-ico{display:none}
+  .mgrid{max-width:720px;margin:0 auto}
+  .row{display:grid;grid-template-columns:1fr auto;align-items:start;gap:0;padding:20px 0}
+  .row .thumb{display:none}
+  .row b{display:flex;align-items:baseline;font-weight:500;font-size:1.4rem;color:#F4EEE2}
+  .row b::after{content:"";flex:1;border-bottom:1px dotted var(--accent);margin:0 14px;transform:translateY(-5px);min-width:30px}
+  .row .sub{display:block;font-family:var(--fh);font-style:italic;color:var(--accent);font-size:1rem}
+  .row p{color:var(--mute);font-size:.92rem;font-weight:300;margin-top:4px;max-width:560px}
+  .price{font-family:var(--fh);font-size:1.4rem;color:#F4EEE2;white-space:nowrap;text-align:right;line-height:1.6}
+  .price small{display:block;font-family:var(--fb);font-size:.7rem;letter-spacing:1px;color:var(--mute);line-height:1.2}
+  #space .grid4{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+  .box{padding:10px 22px;border-left:1px solid var(--line)}
+  .box:first-child{border-left:0}
+  .box .picto{stroke:var(--accent);stroke-width:1.6;margin:0 auto 18px;width:40px;height:40px}
+  .box h4{font-weight:500;font-size:1.25rem;margin-bottom:8px;color:#F4EEE2}
+  .box p{color:var(--mute);font-size:.88rem;font-weight:300}
+  .loc{text-align:center;max-width:620px;margin:0 auto}
+  .hrs{color:var(--mute);font-weight:300;margin-bottom:34px}
+  .hrs b{color:var(--accent);font-weight:400;letter-spacing:1px}
+  .lb{border:1px solid var(--accent);color:var(--accent);font-weight:400;letter-spacing:2px;text-transform:uppercase;font-size:.8rem;transition:all .3s}
+  .lb:hover{background:var(--accent);color:var(--dark)}
+  .lb3{background:var(--accent);color:var(--dark)}
+  .credit{color:#6E685D;border-top:1px solid var(--line)}
+  .modal{background:rgba(0,0,0,.8)}
+  .modal-in{background:#14120F;border:1px solid var(--accent);color:var(--text)}
+  .modal-in h3{font-style:italic;font-weight:400;font-size:1.8rem;color:#F4EEE2}
+  .modal-in label{color:var(--accent);font-weight:400;letter-spacing:1px}
+  .modal-in input,.modal-in select{background:#0F0E0C;color:var(--text);border:1px solid var(--line)}
+  .send{background:var(--accent);color:var(--dark);letter-spacing:2px;text-transform:uppercase;font-size:.82rem}
+  .actionbar{background:#0F0E0C;border-top:1px solid var(--line)}
+  .ab-line{border:1px solid var(--line);color:var(--accent)}.ab-main{background:var(--accent);color:var(--dark)}
+  @media(max-width:860px){#space .grid4{grid-template-columns:1fr 1fr;row-gap:36px}.box:nth-child(3){border-left:0}.gal{grid-template-columns:1fr 1fr;height:auto}.gal div{height:200px}.gal div:nth-child(2){grid-column:1/3;grid-row:1;height:260px}}
+  @media(max-width:768px){.hero h1{font-size:2.4rem}.hero br{display:none}.frame{padding:44px 22px}.ch h2{font-size:2rem}.sec{padding:80px 20px}.row b{font-size:1.15rem}.price{font-size:1.15rem}.tabs{gap:22px}}
+  @media(max-width:480px){#space .grid4{grid-template-columns:1fr}.box{border-left:0;border-top:1px solid var(--line);padding-top:26px}.box:first-child{border-top:0}}
+
+  .L[hidden]{display:none!important}
+  .L[data-l="en"]{--fb:'Jost','Helvetica Neue',Arial,sans-serif;--fh:'Cormorant Garamond',Georgia,serif;--fs:'Cormorant Garamond',Georgia,serif;font-family:var(--fb)}
+  .L[data-l="es"]{--fb:'Jost','Helvetica Neue',Arial,sans-serif;--fh:'Cormorant Garamond',Georgia,serif;--fs:'Cormorant Garamond',Georgia,serif;font-family:var(--fb)}
+  .L[data-l="zh"]{--fb:'Jost','Noto Sans SC','Helvetica Neue',Arial,sans-serif;--fh:'Cormorant Garamond','Noto Serif SC',Georgia,serif;--fs:'Cormorant Garamond','Noto Serif SC',Georgia,serif;font-family:var(--fb)}
+  .L[data-l="zh"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="zh"] .hero br{display:inline}.L[data-l="zh"] .hero h1{font-size:1.5rem}.L[data-l="zh"] .hero p{font-size:0.92rem}}
+  .L[data-l="ko"]{--fb:'Jost','Noto Sans KR','Helvetica Neue',Arial,sans-serif;--fh:'Cormorant Garamond','Noto Serif KR',Georgia,serif;--fs:'Cormorant Garamond','Noto Serif KR',Georgia,serif;font-family:var(--fb)}
+  .L[data-l="ko"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="ko"] .hero br{display:inline}.L[data-l="ko"] .hero h1{font-size:1.5rem}.L[data-l="ko"] .hero p{font-size:0.92rem}}
+  .L[data-l="ja"]{--fb:'Jost','Noto Sans JP','Helvetica Neue',Arial,sans-serif;--fh:'Cormorant Garamond','Noto Serif JP',Georgia,serif;--fs:'Cormorant Garamond','Noto Serif JP',Georgia,serif;font-family:var(--fb)}
+  .L[data-l="ja"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="ja"] .hero br{display:inline}.L[data-l="ja"] .hero h1{font-size:1.5rem}.L[data-l="ja"] .hero p{font-size:0.92rem}}
+  .L[data-l="fr"]{--fb:'Jost','Helvetica Neue',Arial,sans-serif;--fh:'Cormorant Garamond',Georgia,serif;--fs:'Cormorant Garamond',Georgia,serif;font-family:var(--fb)}
+  .L[data-l="de"]{--fb:'Jost','Helvetica Neue',Arial,sans-serif;--fh:'Cormorant Garamond',Georgia,serif;--fs:'Cormorant Garamond',Georgia,serif;font-family:var(--fb)}
+  .lang{position:relative}
+  .lang-btn{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--dark);font-weight:bold;font-size:0.85rem;cursor:pointer;white-space:nowrap;user-select:none;transition:background .2s}
+  .lang-btn:hover,.lang.open .lang-btn{background:var(--soft)}
+  .lang-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;flex-shrink:0}
+  .lang-btn .car{font-size:0.65rem;opacity:.6}
+  .lang-btn .lc{display:none}
+  .lang-menu{display:none;position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.16);padding:6px;min-width:170px;z-index:300;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+  .lang.open .lang-menu{display:block}
+  .lang-menu a{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:9px;color:#2A2622;font-size:0.92rem;cursor:pointer;white-space:nowrap;text-decoration:none}
+  .lang-menu a:hover{background:var(--soft)}
+  .lang-menu a.on{font-weight:bold;background:var(--soft)}
+  .lang-menu a.on::after{content:"✓";color:var(--accent)}
+  @media(max-width:480px){.nav{gap:6px}.lang-btn{padding:7px 9px;font-size:0.76rem}.lang-btn svg{display:none}.lang-btn .ln{display:none}.lang-btn .lc{display:inline}}
+  @media(max-width:480px){.logo{flex-shrink:1;min-width:0}.logo .en{white-space:nowrap;font-size:0.82rem;letter-spacing:1.5px}.logo .ko{white-space:nowrap;font-size:0.56rem;letter-spacing:1px}header{gap:8px}.nav .btn-dark{white-space:nowrap}}
+  @media(max-width:360px){.logo .ko{display:none}}
+  @media(max-width:480px){.tabs{border-radius:22px}.tab{flex:1;justify-content:center;white-space:normal;text-align:center;line-height:1.25;border-radius:18px;padding:8px 10px}.tab-ico{display:none}}
+
+</style>
+</head>
+<body>
+<div class="L" data-l="en">
+<header>
+  <a href="#" class="logo"><span class="en">SOL DE MAÍZ</span><span class="ko">TAQUERÍA · MEZCAL</span></a>
+  <div class="nav">
+    <a href="#story">Our Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#space">The Space</a>
+    <a href="#location">Visit</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">English</span><span class="lc">EN</span><span class="car">▼</span></span><div class="lang-menu"><a class="on" lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Reserve</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="frame">
+    <div class="eb">HANDMADE TORTILLAS · TACOS · MEZCAL</div>
+    <div class="orn">◆</div>
+    <h1>Fresh masa every morning, <br>al pastor on the spit all night</h1>
+    <div class="orn">◆</div>
+    <p>A family taquería in East Austin pressing tortillas by hand <br>and serving the street flavors of Mexico City.</p>
+    <div class="cta"><span class="b1" onclick="openPop()">Reserve a Table</span><a class="b2" href="#menu">View the Menu</a></div>
+  </div>
+</section>
+<section id="story" class="sec">
+  <div class="ch"><div class="num">I.</div><h2>Loud music, cold drinks <br>and tacos meant for sharing</h2></div>
+  <div class="story"><p>Sol de Maíz was born from late nights at the taco stands of Mexico City, where the trompo spins, the salsa bar is generous and nobody leaves hungry.</p><p>Grab a stool at the counter for a quick bite, or bring the whole crew to our patio for tacos, mezcal and a long Friday night.</p></div>
+  <div class="quote"><div class="bd">TORTILLAS PRESSED TO ORDER</div><h3>We nixtamalize heirloom corn in-house every single day</h3><p>Our pork marinates overnight in achiote and guajillo, our salsas are ground in a molcajete, and every tortilla comes off the comal hot.</p></div>
+</section>
+<div class="gal" aria-hidden="true"><div style="background-image:url('https://images.pexels.com/photos/27603260/pexels-photo-27603260.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div><div style="background-image:url('https://images.pexels.com/photos/7601338/pexels-photo-7601338.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div><div style="background-image:url('https://images.pexels.com/photos/14179985/pexels-photo-14179985.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div></div>
+<section id="menu"><div class="sec">
+  <div class="ch" style="margin-bottom:24px"><div class="num">II. · SIGNATURE MENU</div><h2>From the Comal</h2></div>
+  <p class="hint">Tap a category to explore the menu</p>
+  <div class="tabs">
+      <span id="t1" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17a9 9 0 0 1 18 0z"/><path d="M7 13.5c1-1 2-1 3 0s2 1 3 0 2-1 3 0"/></svg>Tacos &amp; Plates</span>
+      <span id="t2" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-7 8z"/><path d="M12 12v8"/><path d="M8 20h8"/><path d="M16 4l2-2"/></svg>Sides &amp; Drinks</span>
+    </div>
+    <div id="m1"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/7388095/pexels-photo-7388095.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tacos al pastor" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Tacos al Pastor</b><span class="sub">Street Classic</span><p>Achiote-marinated pork from the trompo, grilled pineapple, onion and cilantro</p></div><div class="price">$14<small>3 tacos</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/27603260/pexels-photo-27603260.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Burrito split open" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Carne Asada Burrito</b><span class="sub">Big &amp; Hearty</span><p>Grilled steak, Mexican rice, black beans, Oaxaca cheese and salsa roja</p></div><div class="price">$16</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/24182336/pexels-photo-24182336.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Beef tacos with red sauce" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Red Chile Beef Tacos</b><span class="sub">House Special</span><p>Slow-braised beef in guajillo chile, white onion and salsa verde</p></div><div class="price">$15<small>3 tacos</small></div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/7388095/pexels-photo-7388095.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tacos" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/27603260/pexels-photo-27603260.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Burrito" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Taco Night for Two</b><span class="sub">Para Compartir</span><p>Six tacos of your choice, one burrito, chips with guacamole and two aguas frescas</p></div><div class="price">$48<small>serves two</small></div></div>
+    </div></div>
+    <div id="m2" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/7601338/pexels-photo-7601338.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Guacamole with tortilla chips" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Guacamole &amp; Chips</b><span class="sub">Made to Order</span><p>Hass avocado smashed tableside with lime, serrano and cilantro, with warm tortilla chips</p></div><div class="price">$11</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/36361401/pexels-photo-36361401.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Churros with chocolate sauce" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Cinnamon Churros</b><span class="sub">Dessert</span><p>Crispy churros rolled in cinnamon sugar with Mexican chocolate dipping sauce</p></div><div class="price">$8</div></div>
+      <div class="row"><div><b>Mezcal Margarita</b><span class="sub">From the Bar</span><p>Joven mezcal, fresh lime and agave with a tajín rim. Ask about our mezcal flights</p></div><div class="price">$13</div></div>
+    </div></div>
+</div></section>
+<section id="space" class="sec">
+  <div class="ch"><div class="num">III. · OUR SPACE</div><h2>Come as You Are, Stay a While</h2></div>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Free Parking Lot</h4><p style="font-size:0.88rem;color:#DDD">Plenty of spaces right behind the taquería</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Step-Free Access</h4><p style="font-size:0.88rem;color:#DDD">Ground-level entrance and accessible restrooms</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Patio &amp; Parties</h4><p style="font-size:0.88rem;color:#DDD">Covered patio for groups of up to 30</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32L24 26z"/><path d="M24 26v12"/><path d="M16 40h16"/><circle cx="34" cy="10" r="4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Mezcal Bar</h4><p style="font-size:0.88rem;color:#DDD">Over 50 mezcals and tequilas by the pour</p></div>
+  </div>
+</section>
+<section id="location" class="sec" style="padding-top:20px">
+  <div class="ch"><div class="num">IV.</div><h2>Hours &amp; Location</h2></div>
+  <div class="loc">
+    <div class="hrs">
+      <p><b>Address:</b> 908 Sample Street, Austin, TX 78702</p>
+      <p><b>Mon–Thu:</b> 11:00 AM – 10:00 PM</p>
+      <p><b>Fri–Sat:</b> 11:00 AM – 1:00 AM</p>
+      <p><b>Sunday:</b> 10:00 AM – 9:00 PM (brunch until 2 PM)</p>
+      <p><b>Phone:</b> (512) 555-0136</p>
+    </div>
+    <a href="tel:+15125550136" class="lb lb1">📞 Call (512) 555-0136</a>
+      <span class="lb lb2" onclick="openMap()">📍 Get Directions on Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Patio Parties &amp; Catering</span>
+  </div>
+</section>
+<div class="credit">Sample website design. The restaurant, address and phone number shown are fictional, and photos are for illustration only.<br>Food photography from <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (free license): <a href="https://www.pexels.com/photo/14179985/" target="_blank" rel="noopener">tacos</a> · <a href="https://www.pexels.com/photo/7601338/" target="_blank" rel="noopener">guacamole</a> · <a href="https://www.pexels.com/photo/27603260/" target="_blank" rel="noopener">burrito</a> · <a href="https://www.pexels.com/photo/7388095/" target="_blank" rel="noopener">al pastor</a> · <a href="https://www.pexels.com/photo/24182336/" target="_blank" rel="noopener">beef tacos</a> · <a href="https://www.pexels.com/photo/36361401/" target="_blank" rel="noopener">churros</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+15125550136">📞 Call</a>
+  <span class="ab-line" onclick="openMap()">📍 Directions</span>
+  <span class="ab-main" onclick="openPop()">Reserve</span>
+</div>
+<div id="pop" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Reserve a Table</h3>
+    <p class="mp">Walk-ins always welcome. For groups or patio parties, let us know and we will save you a spot.</p>
+    <label>Name &amp; Phone</label>
+    <input type="text" placeholder="e.g. Jane Smith / (512) 555-0199">
+    <label>Preferred Date &amp; Time</label>
+    <input type="text" placeholder="e.g. Friday, 8:00 PM">
+    <label>Party Size</label>
+    <select><option>2 – 4 guests</option><option>5 – 10 guests</option><option>11+ guests (patio)</option></select>
+    <div class="send" onclick="sendForm()">Send Request</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="es" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SOL DE MAÍZ</span><span class="ko">TAQUERÍA · MEZCAL</span></a>
+  <div class="nav">
+    <a href="#story_1">Nuestra Historia</a>
+    <a href="#menu_1">Menú</a>
+    <a href="#space_1">El Lugar</a>
+    <a href="#location_1">Visítanos</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Español</span><span class="lc">ES</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a class="on" lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Reservar</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="frame">
+    <div class="eb">TORTILLAS HECHAS A MANO · TACOS · MEZCAL</div>
+    <div class="orn">◆</div>
+    <h1>Masa fresca cada mañana, <br>trompo encendido toda la noche</h1>
+    <div class="orn">◆</div>
+    <p>Una taquería familiar en East Austin que tortea a mano <br>y sirve los sabores de la calle con todo el cariño de casa.</p>
+    <div class="cta"><span class="b1" onclick="openPop()">Reservar Mesa</span><a class="b2" href="#menu_1">Ver el Menú</a></div>
+  </div>
+</section>
+<section id="story_1" class="sec">
+  <div class="ch"><div class="num">I.</div><h2>Buena música, algo frío para tomar <br>y tacos para compartir</h2></div>
+  <div class="story"><p>Sol de Maíz nació de las noches largas en los puestos de tacos de la ciudad, donde el trompo no para, la barra de salsas es generosa y nadie se va con hambre.</p><p>Siéntate en la barra para un antojo rápido o trae a toda la banda a la terraza para tacos, mezcal y una larga noche de viernes.</p></div>
+  <div class="quote"><div class="bd">TORTILLAS RECIÉN HECHAS</div><h3>Nixtamalizamos maíz criollo aquí mismo, todos los días</h3><p>Nuestro pastor se marina toda la noche en achiote y guajillo, las salsas se muelen en molcajete y cada tortilla sale calientita del comal.</p></div>
+</section>
+<div class="gal" aria-hidden="true"><div style="background-image:url('https://images.pexels.com/photos/27603260/pexels-photo-27603260.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div><div style="background-image:url('https://images.pexels.com/photos/7601338/pexels-photo-7601338.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div><div style="background-image:url('https://images.pexels.com/photos/14179985/pexels-photo-14179985.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div></div>
+<section id="menu_1"><div class="sec">
+  <div class="ch" style="margin-bottom:24px"><div class="num">II. · NUESTRO MENÚ</div><h2>Del Comal a tu Mesa</h2></div>
+  <p class="hint">Toca una categoría para ver el menú</p>
+  <div class="tabs">
+      <span id="t1_1" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17a9 9 0 0 1 18 0z"/><path d="M7 13.5c1-1 2-1 3 0s2 1 3 0 2-1 3 0"/></svg>Tacos y Platos</span>
+      <span id="t2_1" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-7 8z"/><path d="M12 12v8"/><path d="M8 20h8"/><path d="M16 4l2-2"/></svg>Botanas y Bebidas</span>
+    </div>
+    <div id="m1_1"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/7388095/pexels-photo-7388095.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tacos al pastor" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Tacos al Pastor</b><span class="sub">Clásico de la calle</span><p>Cerdo marinado en achiote directo del trompo, piña asada, cebolla y cilantro</p></div><div class="price">$14<small>3 tacos</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/27603260/pexels-photo-27603260.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Burrito abierto" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Burrito de Arrachera</b><span class="sub">Bien servido</span><p>Arrachera a la parrilla, arroz rojo, frijoles negros, queso Oaxaca y salsa roja</p></div><div class="price">$16</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/24182336/pexels-photo-24182336.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tacos de res con salsa roja" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Tacos de Res al Guajillo</b><span class="sub">Especialidad</span><p>Res guisada lentamente en chile guajillo, cebolla blanca y salsa verde</p></div><div class="price">$15<small>3 tacos</small></div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/7388095/pexels-photo-7388095.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tacos" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/27603260/pexels-photo-27603260.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Burrito" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Taquiza para Dos</b><span class="sub">Para compartir</span><p>Seis tacos a elegir, un burrito, totopos con guacamole y dos aguas frescas</p></div><div class="price">$48<small>para dos</small></div></div>
+    </div></div>
+    <div id="m2_1" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/7601338/pexels-photo-7601338.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Guacamole con totopos" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Guacamole con Totopos</b><span class="sub">Al momento</span><p>Aguacate Hass machacado en la mesa con limón, serrano y cilantro, con totopos calientitos</p></div><div class="price">$11</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/36361401/pexels-photo-36361401.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Churros con chocolate" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Churros con Chocolate</b><span class="sub">Postre</span><p>Churros crujientes con azúcar y canela, y chocolate mexicano para remojar</p></div><div class="price">$8</div></div>
+      <div class="row"><div><b>Margarita de Mezcal</b><span class="sub">De la barra</span><p>Mezcal joven, limón fresco y agave con escarchado de tajín. Pregunta por nuestras catas</p></div><div class="price">$13</div></div>
+    </div></div>
+</div></section>
+<section id="space_1" class="sec">
+  <div class="ch"><div class="num">III. · EL LUGAR</div><h2>Ven como eres y quédate un rato</h2></div>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Estacionamiento Gratis</h4><p style="font-size:0.88rem;color:#DDD">Amplio estacionamiento justo detrás de la taquería</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Acceso sin escalones</h4><p style="font-size:0.88rem;color:#DDD">Entrada a nivel de calle y baño accesible</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Terraza y Fiestas</h4><p style="font-size:0.88rem;color:#DDD">Terraza techada para grupos de hasta 30 personas</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32L24 26z"/><path d="M24 26v12"/><path d="M16 40h16"/><circle cx="34" cy="10" r="4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Mezcalería</h4><p style="font-size:0.88rem;color:#DDD">Más de 50 mezcales y tequilas por copa</p></div>
+  </div>
+</section>
+<section id="location_1" class="sec" style="padding-top:20px">
+  <div class="ch"><div class="num">IV.</div><h2>Horario y Ubicación</h2></div>
+  <div class="loc">
+    <div class="hrs">
+      <p><b>Dirección:</b> 908 Sample Street, Austin, TX 78702</p>
+      <p><b>Lun–Jue:</b> 11:00 – 22:00</p>
+      <p><b>Vie–Sáb:</b> 11:00 – 1:00</p>
+      <p><b>Domingo:</b> 10:00 – 21:00 (brunch hasta las 14:00)</p>
+      <p><b>Teléfono:</b> (512) 555-0136</p>
+    </div>
+    <a href="tel:+15125550136" class="lb lb1">📞 Llamar al (512) 555-0136</a>
+      <span class="lb lb2" onclick="openMap()">📍 Cómo llegar con Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Fiestas y Grupos</span>
+  </div>
+</section>
+<div class="credit">Sitio web de muestra. El restaurante, la dirección y el teléfono son ficticios; las fotos son solo ilustrativas.<br>Fotos de <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (licencia gratuita): <a href="https://www.pexels.com/photo/14179985/" target="_blank" rel="noopener">tacos</a> · <a href="https://www.pexels.com/photo/7601338/" target="_blank" rel="noopener">guacamole</a> · <a href="https://www.pexels.com/photo/27603260/" target="_blank" rel="noopener">burrito</a> · <a href="https://www.pexels.com/photo/7388095/" target="_blank" rel="noopener">al pastor</a> · <a href="https://www.pexels.com/photo/24182336/" target="_blank" rel="noopener">tacos de res</a> · <a href="https://www.pexels.com/photo/36361401/" target="_blank" rel="noopener">churros</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+15125550136">📞 Llamar</a>
+  <span class="ab-line" onclick="openMap()">📍 Ubicación</span>
+  <span class="ab-main" onclick="openPop()">Reservar</span>
+</div>
+<div id="pop_1" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Reservar Mesa</h3>
+    <p class="mp">Siempre eres bienvenido sin reservación. Para grupos o fiestas en la terraza, avísanos y te apartamos lugar.</p>
+    <label>Nombre y teléfono</label>
+    <input type="text" placeholder="ej. María López / (512) 555-0199">
+    <label>Fecha y hora</label>
+    <input type="text" placeholder="ej. viernes, 20:00">
+    <label>Número de personas</label>
+    <select><option>2 – 4 personas</option><option>5 – 10 personas</option><option>11 o más (terraza)</option></select>
+    <div class="send" onclick="sendForm()">Enviar solicitud</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="zh" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SOL DE MAÍZ</span><span class="ko">TAQUERÍA · MEZCAL</span></a>
+  <div class="nav">
+    <a href="#story_2">品牌故事</a>
+    <a href="#menu_2">菜单</a>
+    <a href="#space_2">用餐环境</a>
+    <a href="#location_2">到店指南</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">简体中文</span><span class="lc">中文</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a class="on" lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">预订</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="frame">
+    <div class="eb">手工玉米饼 · 塔可 · 梅斯卡尔</div>
+    <div class="orn">◆</div>
+    <h1>每天清晨现磨玉米面团，<br>烤肉架上的牧师肉转到深夜</h1>
+    <div class="orn">◆</div>
+    <p>奥斯汀东区的家庭塔可小馆，手工压制玉米饼，<br>呈现墨西哥城的街头风味。</p>
+    <div class="cta"><span class="b1" onclick="openPop()">在线订座</span><a class="b2" href="#menu_2">查看菜单</a></div>
+  </div>
+</section>
+<section id="story_2" class="sec">
+  <div class="ch"><div class="num">I.</div><h2>热闹音乐、冰凉饮品，<br>还有一起分享的塔可</h2></div>
+  <div class="story"><p>Sol de Maíz 源自墨西哥城塔可摊的深夜时光：烤肉架不停旋转，莎莎酱随意取用，没人会饿着离开。</p><p>在吧台快速吃一份，或带上朋友到露台，配梅斯卡尔度过漫长的周五夜晚。</p></div>
+  <div class="quote"><div class="bd">玉米饼现点现压</div><h3>每天在店内用传统碱法处理原种玉米</h3><p>猪肉用胭脂树籽与瓜希柳辣椒腌制一整晚，莎莎酱用石臼研磨，每张玉米饼都是从铁板上热腾腾地取下。</p></div>
+</section>
+<div class="gal" aria-hidden="true"><div style="background-image:url('https://images.pexels.com/photos/27603260/pexels-photo-27603260.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div><div style="background-image:url('https://images.pexels.com/photos/7601338/pexels-photo-7601338.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div><div style="background-image:url('https://images.pexels.com/photos/14179985/pexels-photo-14179985.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div></div>
+<section id="menu_2"><div class="sec">
+  <div class="ch" style="margin-bottom:24px"><div class="num">II. · 招牌菜单</div><h2>铁板上桌</h2></div>
+  <p class="hint">点击分类查看菜单</p>
+  <div class="tabs">
+      <span id="t1_2" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17a9 9 0 0 1 18 0z"/><path d="M7 13.5c1-1 2-1 3 0s2 1 3 0 2-1 3 0"/></svg>塔可与主餐</span>
+      <span id="t2_2" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-7 8z"/><path d="M12 12v8"/><path d="M8 20h8"/><path d="M16 4l2-2"/></svg>小食与饮品</span>
+    </div>
+    <div id="m1_2"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/7388095/pexels-photo-7388095.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tacos al pastor" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>牧师肉塔可</b><span class="sub">街头经典</span><p>烤肉架上的胭脂树籽腌猪肉，配烤菠萝、洋葱与香菜</p></div><div class="price">$14<small>3个</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/27603260/pexels-photo-27603260.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Burrito split open" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>烤牛排卷饼</b><span class="sub">分量十足</span><p>烤牛排、墨西哥米饭、黑豆、瓦哈卡奶酪与红莎莎酱</p></div><div class="price">$16</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/24182336/pexels-photo-24182336.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Beef tacos with red sauce" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>红辣椒炖牛肉塔可</b><span class="sub">招牌特选</span><p>瓜希柳辣椒慢炖牛肉，配白洋葱与青莎莎酱</p></div><div class="price">$15<small>3个</small></div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/7388095/pexels-photo-7388095.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tacos" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/27603260/pexels-photo-27603260.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Burrito" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>双人塔可之夜</b><span class="sub">分享装</span><p>任选六个塔可、一个卷饼、玉米片配牛油果酱与两杯鲜果水</p></div><div class="price">$48<small>两人份</small></div></div>
+    </div></div>
+    <div id="m2_2" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/7601338/pexels-photo-7601338.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Guacamole with tortilla chips" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>牛油果酱配玉米片</b><span class="sub">现点现做</span><p>桌边现捣哈斯牛油果，加入青柠、塞拉诺辣椒与香菜，配温热玉米片</p></div><div class="price">$11</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/36361401/pexels-photo-36361401.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Churros with chocolate sauce" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>肉桂吉事果</b><span class="sub">甜点</span><p>酥脆吉事果裹上肉桂糖，配墨西哥巧克力蘸酱</p></div><div class="price">$8</div></div>
+      <div class="row"><div><b>梅斯卡尔玛格丽特</b><span class="sub">吧台特调</span><p>年轻梅斯卡尔、鲜青柠与龙舌兰糖浆，杯口沾塔金辣椒粉</p></div><div class="price">$13</div></div>
+    </div></div>
+</div></section>
+<section id="space_2" class="sec">
+  <div class="ch"><div class="num">III. · 用餐环境</div><h2>随性而来，尽兴而归</h2></div>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">免费停车场</h4><p style="font-size:0.88rem;color:#DDD">店后方有充足车位</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">无障碍通行</h4><p style="font-size:0.88rem;color:#DDD">一楼入口及无障碍洗手间</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">露台派对</h4><p style="font-size:0.88rem;color:#DDD">有顶露台可容纳30人团体</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32L24 26z"/><path d="M24 26v12"/><path d="M16 40h16"/><circle cx="34" cy="10" r="4"/></svg><h4 style="color:var(--light);margin-bottom:6px">梅斯卡尔酒吧</h4><p style="font-size:0.88rem;color:#DDD">50余款梅斯卡尔与龙舌兰可按杯点</p></div>
+  </div>
+</section>
+<section id="location_2" class="sec" style="padding-top:20px">
+  <div class="ch"><div class="num">IV.</div><h2>营业时间与地址</h2></div>
+  <div class="loc">
+    <div class="hrs">
+      <p><b>地址：</b> 908 Sample Street, Austin, TX 78702</p>
+      <p><b>周一至周四:</b> 11:00 – 22:00</p>
+      <p><b>周五、周六:</b> 11:00 – 凌晨1:00</p>
+      <p><b>周日:</b> 10:00 – 21:00（早午餐至14:00）</p>
+      <p><b>电话：</b> (512) 555-0136</p>
+    </div>
+    <a href="tel:+15125550136" class="lb lb1">📞 致电订座 (512) 555-0136</a>
+      <span class="lb lb2" onclick="openMap()">📍 在 Google 地图中查看路线</span>
+      <span class="lb lb3" onclick="openPop()">露台派对与外烩</span>
+  </div>
+</section>
+<div class="credit">本网站为示例设计，餐厅名称、地址和电话均为虚构，图片仅供参考。<br>美食图片来自 <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a>（免费授权）： <a href="https://www.pexels.com/photo/14179985/" target="_blank" rel="noopener">tacos</a> · <a href="https://www.pexels.com/photo/7601338/" target="_blank" rel="noopener">guacamole</a> · <a href="https://www.pexels.com/photo/27603260/" target="_blank" rel="noopener">burrito</a> · <a href="https://www.pexels.com/photo/7388095/" target="_blank" rel="noopener">al pastor</a> · <a href="https://www.pexels.com/photo/24182336/" target="_blank" rel="noopener">beef tacos</a> · <a href="https://www.pexels.com/photo/36361401/" target="_blank" rel="noopener">churros</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+15125550136">📞 致电</a>
+  <span class="ab-line" onclick="openMap()">📍 导航</span>
+  <span class="ab-main" onclick="openPop()">预订</span>
+</div>
+<div id="pop_2" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>在线订座</h3>
+    <p class="mp">随时欢迎直接到店。团体或露台派对请提前告知，我们为您留位。</p>
+    <label>姓名及电话</label>
+    <input type="text" placeholder="例： 王小明 / (512) 555-0199">
+    <label>希望到店日期和时间</label>
+    <input type="text" placeholder="例： 周五 晚上8点">
+    <label>用餐人数</label>
+    <select><option>2 – 4 位</option><option>5 – 10 位</option><option>11 位以上（露台）</option></select>
+    <div class="send" onclick="sendForm()">提交预订</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="ko" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SOL DE MAÍZ</span><span class="ko">TAQUERÍA · MEZCAL</span></a>
+  <div class="nav">
+    <a href="#story_3">스토리</a>
+    <a href="#menu_3">메뉴</a>
+    <a href="#space_3">매장 안내</a>
+    <a href="#location_3">오시는 길</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">한국어</span><span class="lc">한국어</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a class="on" lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">예약하기</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="frame">
+    <div class="eb">수제 토르티야 · 타코 · 메스칼</div>
+    <div class="orn">◆</div>
+    <h1>매일 아침 신선한 마사 반죽,<br>밤새 돌아가는 알 파스토르</h1>
+    <div class="orn">◆</div>
+    <p>이스트 오스틴의 가족 타케리아에서 토르티야를 손으로 눌러 굽고<br>멕시코시티의 길거리 맛을 그대로 전합니다.</p>
+    <div class="cta"><span class="b1" onclick="openPop()">테이블 예약하기</span><a class="b2" href="#menu_3">메뉴 보기</a></div>
+  </div>
+</section>
+<section id="story_3" class="sec">
+  <div class="ch"><div class="num">I.</div><h2>신나는 음악, 시원한 음료,<br>그리고 나눠 먹는 타코</h2></div>
+  <div class="story"><p>솔 데 마이스는 멕시코시티 타코 노점의 늦은 밤에서 시작됐습니다. 트롬포가 돌고, 살사 바는 넉넉하고, 아무도 배고픈 채 떠나지 않는 곳이죠.</p><p>카운터에서 가볍게 한 끼, 또는 친구들과 테라스에서 타코와 메스칼로 긴 금요일 밤을 보내세요.</p></div>
+  <div class="quote"><div class="bd">주문 즉시 누르는 토르티야</div><h3>토종 옥수수를 매일 매장에서 직접 닉스타말화합니다</h3><p>돼지고기는 아치오테와 과히요 고추에 하룻밤 재우고, 살사는 몰카헤테에 갈며, 토르티야는 철판에서 바로 뜨겁게 나옵니다.</p></div>
+</section>
+<div class="gal" aria-hidden="true"><div style="background-image:url('https://images.pexels.com/photos/27603260/pexels-photo-27603260.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div><div style="background-image:url('https://images.pexels.com/photos/7601338/pexels-photo-7601338.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div><div style="background-image:url('https://images.pexels.com/photos/14179985/pexels-photo-14179985.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div></div>
+<section id="menu_3"><div class="sec">
+  <div class="ch" style="margin-bottom:24px"><div class="num">II. · SIGNATURE MENU</div><h2>코말에서 바로</h2></div>
+  <p class="hint">카테고리를 눌러 메뉴를 확인해 보세요</p>
+  <div class="tabs">
+      <span id="t1_3" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17a9 9 0 0 1 18 0z"/><path d="M7 13.5c1-1 2-1 3 0s2 1 3 0 2-1 3 0"/></svg>타코 & 메인</span>
+      <span id="t2_3" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-7 8z"/><path d="M12 12v8"/><path d="M8 20h8"/><path d="M16 4l2-2"/></svg>사이드 & 음료</span>
+    </div>
+    <div id="m1_3"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/7388095/pexels-photo-7388095.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tacos al pastor" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>타코 알 파스토르</b><span class="sub">길거리 클래식</span><p>트롬포에서 구운 아치오테 돼지고기, 구운 파인애플, 양파, 고수</p></div><div class="price">$14<small>타코 3개</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/27603260/pexels-photo-27603260.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Burrito split open" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>카르네 아사다 부리토</b><span class="sub">든든한 한 끼</span><p>구운 스테이크, 멕시칸 라이스, 블랙빈, 오악사카 치즈, 레드 살사</p></div><div class="price">$16</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/24182336/pexels-photo-24182336.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Beef tacos with red sauce" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>레드 칠리 비프 타코</b><span class="sub">하우스 스페셜</span><p>과히요 고추에 푹 조린 소고기, 흰 양파, 살사 베르데</p></div><div class="price">$15<small>타코 3개</small></div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/7388095/pexels-photo-7388095.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tacos" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/27603260/pexels-photo-27603260.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Burrito" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>2인 타코 나이트</b><span class="sub">함께 나눠요</span><p>원하는 타코 6개, 부리토 1개, 칩스와 과카몰레, 아구아 프레스카 2잔</p></div><div class="price">$48<small>2인</small></div></div>
+    </div></div>
+    <div id="m2_3" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/7601338/pexels-photo-7601338.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Guacamole with tortilla chips" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>과카몰레 & 칩스</b><span class="sub">즉석 조리</span><p>테이블에서 바로 으깬 하스 아보카도에 라임, 세라노 고추, 고수. 따뜻한 칩스와 함께</p></div><div class="price">$11</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/36361401/pexels-photo-36361401.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Churros with chocolate sauce" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>시나몬 추로스</b><span class="sub">디저트</span><p>시나몬 설탕을 입힌 바삭한 추로스와 멕시칸 초콜릿 소스</p></div><div class="price">$8</div></div>
+      <div class="row"><div><b>메스칼 마르가리타</b><span class="sub">바 추천</span><p>호벤 메스칼, 생라임, 아가베에 타힌 림</p></div><div class="price">$13</div></div>
+    </div></div>
+</div></section>
+<section id="space_3" class="sec">
+  <div class="ch"><div class="num">III. · OUR SPACE</div><h2>편하게 와서 오래 머무는 곳</h2></div>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">무료 주차장</h4><p style="font-size:0.88rem;color:#DDD">타케리아 바로 뒤 넉넉한 주차 공간</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">계단 없는 출입</h4><p style="font-size:0.88rem;color:#DDD">1층 출입구와 장애인 화장실 완비</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">테라스 & 파티</h4><p style="font-size:0.88rem;color:#DDD">최대 30명 단체용 지붕 있는 테라스</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32L24 26z"/><path d="M24 26v12"/><path d="M16 40h16"/><circle cx="34" cy="10" r="4"/></svg><h4 style="color:var(--light);margin-bottom:6px">메스칼 바</h4><p style="font-size:0.88rem;color:#DDD">메스칼과 테킬라 50여 종을 잔으로</p></div>
+  </div>
+</section>
+<section id="location_3" class="sec" style="padding-top:20px">
+  <div class="ch"><div class="num">IV.</div><h2>영업시간 및 위치</h2></div>
+  <div class="loc">
+    <div class="hrs">
+      <p><b>주소:</b> 908 Sample Street, Austin, TX 78702</p>
+      <p><b>월~목:</b> 오전 11시 ~ 오후 10시</p>
+      <p><b>금~토:</b> 오전 11시 ~ 새벽 1시</p>
+      <p><b>일요일:</b> 오전 10시 ~ 오후 9시 (브런치는 오후 2시까지)</p>
+      <p><b>전화:</b> (512) 555-0136</p>
+    </div>
+    <a href="tel:+15125550136" class="lb lb1">📞 전화 예약 (512) 555-0136</a>
+      <span class="lb lb2" style="background:#03C75A;color:#fff" onclick="openNaver()">📍 네이버 지도로 길찾기</span> <span class="lb lb2" onclick="openMap()">📍 Google 지도로 길찾기</span>
+      <span class="lb lb3" onclick="openPop()">테라스 파티 · 케이터링 문의</span>
+  </div>
+</section>
+<div class="credit">샘플 홈페이지입니다. 가게 이름, 주소, 전화번호는 가상이며 사진은 참고용 이미지입니다.<br>음식 사진 출처: <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (무료 라이선스) <a href="https://www.pexels.com/photo/14179985/" target="_blank" rel="noopener">tacos</a> · <a href="https://www.pexels.com/photo/7601338/" target="_blank" rel="noopener">guacamole</a> · <a href="https://www.pexels.com/photo/27603260/" target="_blank" rel="noopener">burrito</a> · <a href="https://www.pexels.com/photo/7388095/" target="_blank" rel="noopener">al pastor</a> · <a href="https://www.pexels.com/photo/24182336/" target="_blank" rel="noopener">beef tacos</a> · <a href="https://www.pexels.com/photo/36361401/" target="_blank" rel="noopener">churros</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+15125550136">📞 전화</a>
+  <span class="ab-line" onclick="openNaver()">📍 길찾기</span>
+  <span class="ab-main" onclick="openPop()">예약하기</span>
+</div>
+<div id="pop_3" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>테이블 예약</h3>
+    <p class="mp">예약 없이도 언제든 환영합니다. 단체나 테라스 파티는 미리 알려주시면 자리를 맡아 둘게요.</p>
+    <label>성함 / 연락처</label>
+    <input type="text" placeholder="예: 홍길동 / (512) 555-0199">
+    <label>방문 희망 날짜 및 시간</label>
+    <input type="text" placeholder="예: 금요일 오후 8시">
+    <label>방문 인원</label>
+    <select><option>2 ~ 4명</option><option>5 ~ 10명</option><option>11명 이상 (테라스)</option></select>
+    <div class="send" onclick="sendForm()">예약 문의 보내기</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="ja" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SOL DE MAÍZ</span><span class="ko">TAQUERÍA · MEZCAL</span></a>
+  <div class="nav">
+    <a href="#story_4">私たちについて</a>
+    <a href="#menu_4">お品書き</a>
+    <a href="#space_4">店内のご案内</a>
+    <a href="#location_4">アクセス</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">日本語</span><span class="lc">日本語</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a class="on" lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">予約する</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="frame">
+    <div class="eb">手づくりトルティーヤ · タコス · メスカル</div>
+    <div class="orn">◆</div>
+    <h1>毎朝つくる新鮮なマサ、<br>夜通し回るアル・パストール</h1>
+    <div class="orn">◆</div>
+    <p>イーストオースティンの家族経営タケリア。トルティーヤを手で押して焼き、<br>メキシコシティの屋台の味をお届けします。</p>
+    <div class="cta"><span class="b1" onclick="openPop()">席を予約する</span><a class="b2" href="#menu_4">お品書きを見る</a></div>
+  </div>
+</section>
+<section id="story_4" class="sec">
+  <div class="ch"><div class="num">I.</div><h2>にぎやかな音楽、冷たいドリンク、<br>みんなで分けるタコス</h2></div>
+  <div class="story"><p>ソル・デ・マイスは、メキシコシティのタコス屋台の夜から生まれました。トロンポが回り、サルサバーはたっぷり、誰もお腹を空かせて帰りません。</p><p>カウンターでさっと一皿、または仲間とテラスでタコスとメスカルの長い金曜の夜を。</p></div>
+  <div class="quote"><div class="bd">注文ごとにプレスするトルティーヤ</div><h3>在来種のトウモロコシを毎日店内でニシュタマル化しています</h3><p>豚肉はアチョーテとグアヒージョで一晩マリネ。サルサはモルカヘテですりつぶし、トルティーヤはコマルから熱々で。</p></div>
+</section>
+<div class="gal" aria-hidden="true"><div style="background-image:url('https://images.pexels.com/photos/27603260/pexels-photo-27603260.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div><div style="background-image:url('https://images.pexels.com/photos/7601338/pexels-photo-7601338.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div><div style="background-image:url('https://images.pexels.com/photos/14179985/pexels-photo-14179985.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div></div>
+<section id="menu_4"><div class="sec">
+  <div class="ch" style="margin-bottom:24px"><div class="num">II. · SIGNATURE MENU</div><h2>コマルから</h2></div>
+  <p class="hint">カテゴリーをタップしてメニューをご覧ください</p>
+  <div class="tabs">
+      <span id="t1_4" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17a9 9 0 0 1 18 0z"/><path d="M7 13.5c1-1 2-1 3 0s2 1 3 0 2-1 3 0"/></svg>タコス＆プレート</span>
+      <span id="t2_4" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-7 8z"/><path d="M12 12v8"/><path d="M8 20h8"/><path d="M16 4l2-2"/></svg>サイド＆ドリンク</span>
+    </div>
+    <div id="m1_4"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/7388095/pexels-photo-7388095.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tacos al pastor" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>タコス・アル・パストール</b><span class="sub">屋台の定番</span><p>トロンポで焼いたアチョーテ漬けの豚肉、焼きパイナップル、玉ねぎ、パクチー</p></div><div class="price">$14<small>タコス3個</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/27603260/pexels-photo-27603260.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Burrito split open" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>カルネ・アサーダ・ブリトー</b><span class="sub">ボリューム満点</span><p>グリルステーキ、メキシカンライス、黒豆、オアハカチーズ、サルサロハ</p></div><div class="price">$16</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/24182336/pexels-photo-24182336.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Beef tacos with red sauce" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>赤唐辛子のビーフタコス</b><span class="sub">ハウススペシャル</span><p>グアヒージョでじっくり煮込んだ牛肉、白玉ねぎ、サルサヴェルデ</p></div><div class="price">$15<small>タコス3個</small></div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/7388095/pexels-photo-7388095.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tacos" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/27603260/pexels-photo-27603260.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Burrito" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>タコスナイト 2名様用</b><span class="sub">シェアして</span><p>お好きなタコス6個、ブリトー1本、チップス＆ワカモレ、アグア・フレスカ2杯</p></div><div class="price">$48<small>2名様</small></div></div>
+    </div></div>
+    <div id="m2_4" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/7601338/pexels-photo-7601338.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Guacamole with tortilla chips" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>ワカモレ＆チップス</b><span class="sub">できたて</span><p>テーブルで潰すハスアボカドにライム、セラーノ、パクチー。温かいチップス添え</p></div><div class="price">$11</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/36361401/pexels-photo-36361401.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Churros with chocolate sauce" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>シナモンチュロス</b><span class="sub">デザート</span><p>シナモンシュガーをまぶしたサクサクのチュロスとメキシカンチョコレートソース</p></div><div class="price">$8</div></div>
+      <div class="row"><div><b>メスカル・マルガリータ</b><span class="sub">バーから</span><p>ホーベン・メスカル、フレッシュライム、アガベにタヒンのリム</p></div><div class="price">$13</div></div>
+    </div></div>
+</div></section>
+<section id="space_4" class="sec">
+  <div class="ch"><div class="num">III. · OUR SPACE</div><h2>気軽に来て、ゆっくりどうぞ</h2></div>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">無料駐車場</h4><p style="font-size:0.88rem;color:#DDD">タケリアのすぐ裏に十分なスペース</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">段差のない入口</h4><p style="font-size:0.88rem;color:#DDD">1階の入口とバリアフリートイレ</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">テラス＆パーティー</h4><p style="font-size:0.88rem;color:#DDD">最大30名様の屋根付きテラス</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32L24 26z"/><path d="M24 26v12"/><path d="M16 40h16"/><circle cx="34" cy="10" r="4"/></svg><h4 style="color:var(--light);margin-bottom:6px">メスカルバー</h4><p style="font-size:0.88rem;color:#DDD">メスカルとテキーラ50種以上をグラスで</p></div>
+  </div>
+</section>
+<section id="location_4" class="sec" style="padding-top:20px">
+  <div class="ch"><div class="num">IV.</div><h2>営業時間・アクセス</h2></div>
+  <div class="loc">
+    <div class="hrs">
+      <p><b>住所：</b> 908 Sample Street, Austin, TX 78702</p>
+      <p><b>月〜木:</b> 11:00〜22:00</p>
+      <p><b>金・土:</b> 11:00〜翌1:00</p>
+      <p><b>日曜日:</b> 10:00〜21:00（ブランチは14:00まで）</p>
+      <p><b>電話：</b> (512) 555-0136</p>
+    </div>
+    <a href="tel:+15125550136" class="lb lb1">📞 電話で予約する (512) 555-0136</a>
+      <span class="lb lb2" onclick="openMap()">📍 Google マップで道順を見る</span>
+      <span class="lb lb3" onclick="openPop()">テラスパーティー・ケータリング</span>
+  </div>
+</section>
+<div class="credit">これはサンプルのウェブサイトです。店名・住所・電話番号は架空のものであり、写真はイメージです。<br>料理写真：<a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a>（フリーライセンス） <a href="https://www.pexels.com/photo/14179985/" target="_blank" rel="noopener">tacos</a> · <a href="https://www.pexels.com/photo/7601338/" target="_blank" rel="noopener">guacamole</a> · <a href="https://www.pexels.com/photo/27603260/" target="_blank" rel="noopener">burrito</a> · <a href="https://www.pexels.com/photo/7388095/" target="_blank" rel="noopener">al pastor</a> · <a href="https://www.pexels.com/photo/24182336/" target="_blank" rel="noopener">beef tacos</a> · <a href="https://www.pexels.com/photo/36361401/" target="_blank" rel="noopener">churros</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+15125550136">📞 電話</a>
+  <span class="ab-line" onclick="openMap()">📍 道順</span>
+  <span class="ab-main" onclick="openPop()">予約する</span>
+</div>
+<div id="pop_4" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>席を予約する</h3>
+    <p class="mp">予約なしでもいつでも歓迎です。団体やテラスパーティーはお知らせいただければお席をご用意します。</p>
+    <label>お名前・電話番号</label>
+    <input type="text" placeholder="例： 山田 花子 / (512) 555-0199">
+    <label>ご希望の日時</label>
+    <input type="text" placeholder="例： 金曜日 20:00">
+    <label>人数</label>
+    <select><option>2〜4名様</option><option>5〜10名様</option><option>11名様以上（テラス）</option></select>
+    <div class="send" onclick="sendForm()">予約リクエストを送信</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="fr" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SOL DE MAÍZ</span><span class="ko">TAQUERÍA · MEZCAL</span></a>
+  <div class="nav">
+    <a href="#story_5">Notre Histoire</a>
+    <a href="#menu_5">La Carte</a>
+    <a href="#space_5">Le Lieu</a>
+    <a href="#location_5">Nous Trouver</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Français</span><span class="lc">FR</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a class="on" lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Réserver</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="frame">
+    <div class="eb">TORTILLAS MAISON · TACOS · MEZCAL</div>
+    <div class="orn">◆</div>
+    <h1>De la masa fraîche chaque matin, <br>l’al pastor à la broche toute la nuit</h1>
+    <div class="orn">◆</div>
+    <p>Une taquería familiale à East Austin qui presse ses tortillas à la main <br>et sert les saveurs de rue de Mexico.</p>
+    <div class="cta"><span class="b1" onclick="openPop()">Réserver une Table</span><a class="b2" href="#menu_5">Voir la Carte</a></div>
+  </div>
+</section>
+<section id="story_5" class="sec">
+  <div class="ch"><div class="num">I.</div><h2>Musique forte, boissons fraîches <br>et tacos à partager</h2></div>
+  <div class="story"><p>Sol de Maíz est né des nuits passées aux stands de tacos de Mexico, où le trompo tourne, le bar à salsa est généreux et personne ne repart le ventre vide.</p><p>Un tabouret au comptoir pour un en-cas, ou toute la bande en terrasse pour tacos, mezcal et un long vendredi soir.</p></div>
+  <div class="quote"><div class="bd">TORTILLAS PRESSÉES À LA COMMANDE</div><h3>Nous nixtamalisons notre maïs ancien sur place chaque jour</h3><p>Le porc marine une nuit dans l’achiote et le guajillo, les salsas sont pilées au molcajete et chaque tortilla sort brûlante du comal.</p></div>
+</section>
+<div class="gal" aria-hidden="true"><div style="background-image:url('https://images.pexels.com/photos/27603260/pexels-photo-27603260.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div><div style="background-image:url('https://images.pexels.com/photos/7601338/pexels-photo-7601338.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div><div style="background-image:url('https://images.pexels.com/photos/14179985/pexels-photo-14179985.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div></div>
+<section id="menu_5"><div class="sec">
+  <div class="ch" style="margin-bottom:24px"><div class="num">II. · NOTRE CARTE</div><h2>Du Comal</h2></div>
+  <p class="hint">Touchez une catégorie pour découvrir la carte</p>
+  <div class="tabs">
+      <span id="t1_5" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17a9 9 0 0 1 18 0z"/><path d="M7 13.5c1-1 2-1 3 0s2 1 3 0 2-1 3 0"/></svg>Tacos et Plats</span>
+      <span id="t2_5" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-7 8z"/><path d="M12 12v8"/><path d="M8 20h8"/><path d="M16 4l2-2"/></svg>Accompagnements et Boissons</span>
+    </div>
+    <div id="m1_5"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/7388095/pexels-photo-7388095.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tacos al pastor" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Tacos al Pastor</b><span class="sub">Classique de Rue</span><p>Porc mariné à l’achiote du trompo, ananas grillé, oignon et coriandre</p></div><div class="price">$14<small>3 tacos</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/27603260/pexels-photo-27603260.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Burrito split open" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Burrito Carne Asada</b><span class="sub">Copieux</span><p>Bœuf grillé, riz mexicain, haricots noirs, fromage Oaxaca et salsa roja</p></div><div class="price">$16</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/24182336/pexels-photo-24182336.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Beef tacos with red sauce" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Tacos de Bœuf au Piment Rouge</b><span class="sub">Spécialité Maison</span><p>Bœuf braisé au guajillo, oignon blanc et salsa verde</p></div><div class="price">$15<small>3 tacos</small></div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/7388095/pexels-photo-7388095.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tacos" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/27603260/pexels-photo-27603260.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Burrito" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Soirée Tacos pour Deux</b><span class="sub">À Partager</span><p>Six tacos au choix, un burrito, chips et guacamole, deux aguas frescas</p></div><div class="price">$48<small>pour deux</small></div></div>
+    </div></div>
+    <div id="m2_5" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/7601338/pexels-photo-7601338.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Guacamole with tortilla chips" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Guacamole et Chips</b><span class="sub">Minute</span><p>Avocat Hass écrasé à table avec citron vert, serrano et coriandre, chips tièdes</p></div><div class="price">$11</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/36361401/pexels-photo-36361401.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Churros with chocolate sauce" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Churros à la Cannelle</b><span class="sub">Dessert</span><p>Churros croustillants au sucre-cannelle, sauce chocolat mexicain</p></div><div class="price">$8</div></div>
+      <div class="row"><div><b>Margarita au Mezcal</b><span class="sub">Du Bar</span><p>Mezcal joven, citron vert frais et agave, bord au tajín</p></div><div class="price">$13</div></div>
+    </div></div>
+</div></section>
+<section id="space_5" class="sec">
+  <div class="ch"><div class="num">III. · LE LIEU</div><h2>Venez Comme Vous Êtes, Restez un Moment</h2></div>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Parking Gratuit</h4><p style="font-size:0.88rem;color:#DDD">Plein de places juste derrière</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Accès de Plain-Pied</h4><p style="font-size:0.88rem;color:#DDD">Entrée de plain-pied et toilettes accessibles</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Terrasse et Fêtes</h4><p style="font-size:0.88rem;color:#DDD">Terrasse couverte pour groupes jusqu’à 30</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32L24 26z"/><path d="M24 26v12"/><path d="M16 40h16"/><circle cx="34" cy="10" r="4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Bar à Mezcal</h4><p style="font-size:0.88rem;color:#DDD">Plus de 50 mezcals et tequilas au verre</p></div>
+  </div>
+</section>
+<section id="location_5" class="sec" style="padding-top:20px">
+  <div class="ch"><div class="num">IV.</div><h2>Horaires et Adresse</h2></div>
+  <div class="loc">
+    <div class="hrs">
+      <p><b>Adresse :</b> 908 Sample Street, Austin, TX 78702</p>
+      <p><b>lun–jeu:</b> 11h00 – 22h00</p>
+      <p><b>ven–sam:</b> 11h00 – 1h00</p>
+      <p><b>dimanche:</b> 10h00 – 21h00 (brunch jusqu’à 14h00)</p>
+      <p><b>Téléphone :</b> (512) 555-0136</p>
+    </div>
+    <a href="tel:+15125550136" class="lb lb1">📞 Appeler le (512) 555-0136</a>
+      <span class="lb lb2" onclick="openMap()">📍 Itinéraire avec Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Fêtes en Terrasse et Traiteur</span>
+  </div>
+</section>
+<div class="credit">Site web d’exemple. Le restaurant, l’adresse et le numéro de téléphone sont fictifs ; les photos sont non contractuelles.<br>Photos de <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (licence gratuite) : <a href="https://www.pexels.com/photo/14179985/" target="_blank" rel="noopener">tacos</a> · <a href="https://www.pexels.com/photo/7601338/" target="_blank" rel="noopener">guacamole</a> · <a href="https://www.pexels.com/photo/27603260/" target="_blank" rel="noopener">burrito</a> · <a href="https://www.pexels.com/photo/7388095/" target="_blank" rel="noopener">al pastor</a> · <a href="https://www.pexels.com/photo/24182336/" target="_blank" rel="noopener">beef tacos</a> · <a href="https://www.pexels.com/photo/36361401/" target="_blank" rel="noopener">churros</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+15125550136">📞 Appeler</a>
+  <span class="ab-line" onclick="openMap()">📍 Itinéraire</span>
+  <span class="ab-main" onclick="openPop()">Réserver</span>
+</div>
+<div id="pop_5" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Réserver une Table</h3>
+    <p class="mp">Sans réservation aussi, bienvenue. Pour les groupes ou fêtes en terrasse, prévenez-nous.</p>
+    <label>Nom et téléphone</label>
+    <input type="text" placeholder="ex. Camille Martin / (512) 555-0199">
+    <label>Date et heure souhaitées</label>
+    <input type="text" placeholder="ex. vendredi, 20h00">
+    <label>Nombre de personnes</label>
+    <select><option>2 – 4 personnes</option><option>5 – 10 personnes</option><option>11+ personnes (terrasse)</option></select>
+    <div class="send" onclick="sendForm()">Envoyer la demande</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="de" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SOL DE MAÍZ</span><span class="ko">TAQUERÍA · MEZCAL</span></a>
+  <div class="nav">
+    <a href="#story_6">Unsere Geschichte</a>
+    <a href="#menu_6">Speisekarte</a>
+    <a href="#space_6">Ambiente</a>
+    <a href="#location_6">Anfahrt</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Deutsch</span><span class="lc">DE</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a class="on" lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Reservieren</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="frame">
+    <div class="eb">HANDGEMACHTE TORTILLAS · TACOS · MEZCAL</div>
+    <div class="orn">◆</div>
+    <h1>Jeden Morgen frische Masa, <br>die ganze Nacht Al Pastor am Spieß</h1>
+    <div class="orn">◆</div>
+    <p>Eine Familien-Taquería in East Austin, die Tortillas von Hand presst <br>und die Straßenküche von Mexiko-Stadt serviert.</p>
+    <div class="cta"><span class="b1" onclick="openPop()">Tisch reservieren</span><a class="b2" href="#menu_6">Zur Speisekarte</a></div>
+  </div>
+</section>
+<section id="story_6" class="sec">
+  <div class="ch"><div class="num">I.</div><h2>Laute Musik, kalte Drinks <br>und Tacos zum Teilen</h2></div>
+  <div class="story"><p>Sol de Maíz entstand aus langen Nächten an den Tacoständen von Mexiko-Stadt, wo der Trompo sich dreht, die Salsa-Bar großzügig ist und niemand hungrig geht.</p><p>Schnell einen Hocker an der Theke oder mit der ganzen Truppe auf die Terrasse für Tacos, Mezcal und einen langen Freitagabend.</p></div>
+  <div class="quote"><div class="bd">TORTILLAS FRISCH GEPRESST</div><h3>Wir nixtamalisieren alte Maissorten jeden Tag selbst</h3><p>Das Schweinefleisch mariniert über Nacht in Achiote und Guajillo, die Salsas werden im Molcajete gemahlen und jede Tortilla kommt heiß vom Comal.</p></div>
+</section>
+<div class="gal" aria-hidden="true"><div style="background-image:url('https://images.pexels.com/photos/27603260/pexels-photo-27603260.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div><div style="background-image:url('https://images.pexels.com/photos/7601338/pexels-photo-7601338.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div><div style="background-image:url('https://images.pexels.com/photos/14179985/pexels-photo-14179985.jpeg?auto=compress&cs=tinysrgb&w=1920')"></div></div>
+<section id="menu_6"><div class="sec">
+  <div class="ch" style="margin-bottom:24px"><div class="num">II. · SIGNATURE-GERICHTE</div><h2>Vom Comal</h2></div>
+  <p class="hint">Tippen Sie auf eine Kategorie</p>
+  <div class="tabs">
+      <span id="t1_6" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17a9 9 0 0 1 18 0z"/><path d="M7 13.5c1-1 2-1 3 0s2 1 3 0 2-1 3 0"/></svg>Tacos und Teller</span>
+      <span id="t2_6" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-7 8z"/><path d="M12 12v8"/><path d="M8 20h8"/><path d="M16 4l2-2"/></svg>Beilagen und Drinks</span>
+    </div>
+    <div id="m1_6"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/7388095/pexels-photo-7388095.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tacos al pastor" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Tacos al Pastor</b><span class="sub">Straßenklassiker</span><p>Achiote-mariniertes Schwein vom Trompo, gegrillte Ananas, Zwiebel und Koriander</p></div><div class="price">$14<small>3 Tacos</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/27603260/pexels-photo-27603260.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Burrito split open" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Carne-Asada-Burrito</b><span class="sub">Herzhaft</span><p>Gegrilltes Steak, mexikanischer Reis, schwarze Bohnen, Oaxaca-Käse und Salsa Roja</p></div><div class="price">$16</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/24182336/pexels-photo-24182336.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Beef tacos with red sauce" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Rind-Tacos in roter Chili</b><span class="sub">Haus-Spezialität</span><p>Geschmortes Rind in Guajillo-Chili, weiße Zwiebel und Salsa Verde</p></div><div class="price">$15<small>3 Tacos</small></div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/7388095/pexels-photo-7388095.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tacos" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/27603260/pexels-photo-27603260.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Burrito" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Taco-Abend für Zwei</b><span class="sub">Zum Teilen</span><p>Sechs Tacos nach Wahl, ein Burrito, Chips mit Guacamole und zwei Aguas Frescas</p></div><div class="price">$48<small>für zwei</small></div></div>
+    </div></div>
+    <div id="m2_6" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/7601338/pexels-photo-7601338.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Guacamole with tortilla chips" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Guacamole und Chips</b><span class="sub">Frisch zubereitet</span><p>Am Tisch zerdrückte Hass-Avocado mit Limette, Serrano und Koriander, warme Chips</p></div><div class="price">$11</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/36361401/pexels-photo-36361401.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Churros with chocolate sauce" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Zimt-Churros</b><span class="sub">Dessert</span><p>Knusprige Churros in Zimtzucker mit mexikanischer Schokosauce</p></div><div class="price">$8</div></div>
+      <div class="row"><div><b>Mezcal-Margarita</b><span class="sub">Von der Bar</span><p>Joven-Mezcal, frische Limette und Agave mit Tajín-Rand</p></div><div class="price">$13</div></div>
+    </div></div>
+</div></section>
+<section id="space_6" class="sec">
+  <div class="ch"><div class="num">III. · UNSER LOKAL</div><h2>Kommen Sie, wie Sie sind, und bleiben Sie</h2></div>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Kostenloser Parkplatz</h4><p style="font-size:0.88rem;color:#DDD">Viele Plätze direkt hinter der Taquería</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Stufenloser Zugang</h4><p style="font-size:0.88rem;color:#DDD">Ebenerdiger Eingang und barrierefreie Toiletten</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Terrasse und Feiern</h4><p style="font-size:0.88rem;color:#DDD">Überdachte Terrasse für Gruppen bis 30</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32L24 26z"/><path d="M24 26v12"/><path d="M16 40h16"/><circle cx="34" cy="10" r="4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Mezcal-Bar</h4><p style="font-size:0.88rem;color:#DDD">Über 50 Mezcals und Tequilas im Glas</p></div>
+  </div>
+</section>
+<section id="location_6" class="sec" style="padding-top:20px">
+  <div class="ch"><div class="num">IV.</div><h2>Öffnungszeiten &amp; Anfahrt</h2></div>
+  <div class="loc">
+    <div class="hrs">
+      <p><b>Adresse:</b> 908 Sample Street, Austin, TX 78702</p>
+      <p><b>Mo–Do:</b> 11:00 – 22:00</p>
+      <p><b>Fr–Sa:</b> 11:00 – 1:00</p>
+      <p><b>Sonntag:</b> 10:00 – 21:00 (Brunch bis 14:00)</p>
+      <p><b>Telefon:</b> (512) 555-0136</p>
+    </div>
+    <a href="tel:+15125550136" class="lb lb1">📞 Anrufen: (512) 555-0136</a>
+      <span class="lb lb2" onclick="openMap()">📍 Route in Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Terrassenfeiern und Catering</span>
+  </div>
+</section>
+<div class="credit">Beispiel-Website. Restaurant, Adresse und Telefonnummer sind fiktiv, die Fotos dienen nur zur Illustration.<br>Food-Fotos von <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (freie Lizenz): <a href="https://www.pexels.com/photo/14179985/" target="_blank" rel="noopener">tacos</a> · <a href="https://www.pexels.com/photo/7601338/" target="_blank" rel="noopener">guacamole</a> · <a href="https://www.pexels.com/photo/27603260/" target="_blank" rel="noopener">burrito</a> · <a href="https://www.pexels.com/photo/7388095/" target="_blank" rel="noopener">al pastor</a> · <a href="https://www.pexels.com/photo/24182336/" target="_blank" rel="noopener">beef tacos</a> · <a href="https://www.pexels.com/photo/36361401/" target="_blank" rel="noopener">churros</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+15125550136">📞 Anrufen</a>
+  <span class="ab-line" onclick="openMap()">📍 Route</span>
+  <span class="ab-main" onclick="openPop()">Reservieren</span>
+</div>
+<div id="pop_6" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Tisch reservieren</h3>
+    <p class="mp">Auch ohne Reservierung willkommen. Für Gruppen oder Terrassenfeiern sagen Sie uns Bescheid.</p>
+    <label>Name &amp; Telefon</label>
+    <input type="text" placeholder="z. B. Anna Schmidt / (512) 555-0199">
+    <label>Wunschdatum &amp; Uhrzeit</label>
+    <input type="text" placeholder="z. B. Freitag, 20:00">
+    <label>Personenzahl</label>
+    <select><option>2 – 4 Personen</option><option>5 – 10 Personen</option><option>11+ Personen (Terrasse)</option></select>
+    <div class="send" onclick="sendForm()">Anfrage senden</div>
+  </div>
+</div>
+</div>
+<script>
+  var C = {"codes": ["en", "es", "zh", "ko", "ja", "fr", "de"], "idx": {"en": 0, "es": 1, "zh": 2, "ko": 3, "ja": 4, "fr": 5, "de": 6}, "T": {"en": "Sol de Maíz | Taquería & Mezcal Bar", "es": "Sol de Maíz | Taquería y Mezcalería", "zh": "Sol de Maíz | 塔可小馆与梅斯卡尔酒吧", "ko": "솔 데 마이스 | 타케리아 & 메스칼 바", "ja": "ソル・デ・マイス | タケリア＆メスカルバー", "fr": "Sol de Maíz | Taquería et Bar à Mezcal", "de": "Sol de Maíz | Taquería und Mezcal-Bar"}, "AL": {"en": "Thank you! Your request has been received. We will contact you shortly to confirm.", "es": "¡Gracias! Recibimos tu solicitud. Te contactaremos en breve para confirmar.", "zh": "感谢您的预订！我们已收到您的请求，将尽快与您联系确认。", "ko": "예약 문의가 접수되었습니다! 확인 후 연락드리겠습니다.", "ja": "ありがとうございます。ご予約リクエストを受け付けました。確認のため、折り返しご連絡いたします。", "fr": "Merci ! Nous avons bien reçu votre demande. Nous vous recontactons très vite pour la confirmer.", "de": "Vielen Dank! Ihre Anfrage ist eingegangen. Wir melden uns in Kürze zur Bestätigung."}, "AD": {"en": "908 Sample Street, Austin, TX 78702", "es": "908 Sample Street, Austin, TX 78702", "zh": "908 Sample Street, Austin, TX 78702", "ko": "908 Sample Street, Austin, TX 78702", "ja": "908 Sample Street, Austin, TX 78702", "fr": "908 Sample Street, Austin, TX 78702", "de": "908 Sample Street, Austin, TX 78702"}};
+  var CUR = 0;
+  function $i(id) { return document.getElementById(id + (CUR ? '_' + CUR : '')); }
+  function openPop() { $i('pop').style.display = 'flex'; }
+  function closePop() { $i('pop').style.display = 'none'; }
+  function code() { return C.codes[CUR]; }
+  function sendForm() { alert(C.AL[code()]); closePop(); }
+  function showTab(n) {
+    $i('m1').style.display = (n === 1) ? 'block' : 'none';
+    $i('m2').style.display = (n === 2) ? 'block' : 'none';
+    $i('t1').className = (n === 1) ? 'tab on' : 'tab';
+    $i('t2').className = (n === 2) ? 'tab on' : 'tab';
+  }
+  function openNaver() {
+    window.open('https://map.naver.com/p/search/' + encodeURIComponent(C.AD[code()]), '_blank');
+  }
+  function openMap() {
+    window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.AD[code()]), '_blank');
+  }
+  function closeMenus() {
+    var o = document.querySelectorAll('.lang.open');
+    for (var i = 0; i < o.length; i++) { o[i].classList.remove('open'); }
+  }
+  function langMenu(e, el) {
+    e.stopPropagation();
+    var p = el.parentNode, was = p.classList.contains('open');
+    closeMenus();
+    if (!was) { p.classList.add('open'); }
+  }
+  document.addEventListener('click', closeMenus);
+  function setLang(c) {
+    if (!(c in C.idx)) { c = C.codes[0]; }
+    CUR = C.idx[c];
+    var els = document.querySelectorAll('.L');
+    for (var i = 0; i < els.length; i++) { els[i].hidden = (els[i].getAttribute('data-l') !== c); }
+    document.documentElement.lang = c;
+    document.title = C.T[c];
+  }
+  function pickLang(c) {
+    var y = window.scrollY;
+    closeMenus();
+    setLang(c);
+    window.scrollTo(0, y);
+    try { localStorage.setItem('site-lang', c); } catch (e) {}
+  }
+  function detect() {
+    var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < ls.length; i++) {
+      var l = String(ls[i]).toLowerCase(), p = l.split('-')[0];
+      if (p === 'zh') {
+        var trad = /hant|tw|hk|mo/.test(l);
+        var pref = trad ? ['zh-Hant', 'zh'] : ['zh', 'zh-Hant'];
+        for (var k = 0; k < 2; k++) { if (pref[k] in C.idx) { return pref[k]; } }
+      } else {
+        for (var j = 0; j < C.codes.length; j++) { if (C.codes[j].split('-')[0] === p) { return C.codes[j]; } }
+      }
+    }
+    return C.codes[0];
+  }
+  (function () {
+    var s = null;
+    try { s = localStorage.getItem('site-lang'); } catch (e) {}
+    setLang(s && (s in C.idx) ? s : detect());
+  })();
+</script>
+</body>
+</html>

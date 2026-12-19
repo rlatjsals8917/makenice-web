@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saeng Dao | Thai Kitchen</title>
+<meta name="description" content="Wok-fired pad thai, fragrant curries and tom yum in Fremont, Seattle.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-thai@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-thai@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-thai@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-thai@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-jp@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-jp@5/700.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block}
+  header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:14px 5%}
+  .nav{display:flex;gap:22px;align-items:center}
+  .nav>a{text-decoration:none;color:inherit}
+  .logo{text-decoration:none;color:inherit;display:inline-flex;flex-direction:column;line-height:1}
+  .btn-dark{cursor:pointer;display:inline-block;white-space:nowrap}
+  h1,h2,h3,h4,.row b{font-family:var(--fh)}
+  .tab{cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+  .tab-ico{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .row b{display:block}
+  .thumb{object-fit:cover;flex-shrink:0;background:var(--soft)}
+  .thumb.combo{position:relative;overflow:hidden}
+  .thumb.combo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .thumb.combo img.right{clip-path:polygon(58% 0,100% 0,100% 100%,42% 100%);transition:clip-path .35s ease}
+  .thumb.combo::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 49.3%,#fff 49.6%,#fff 50.4%,transparent 50.7%);transition:opacity .25s;pointer-events:none}
+  .thumb.combo:hover::after{opacity:0}
+  .combo .zone{position:absolute;top:0;bottom:0;width:50%;z-index:3;cursor:pointer}
+  .combo .zl{left:0}.combo .zr{right:0}
+  .combo .zl:hover~img.right{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}
+  .combo .zr:hover~img.right{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  .picto{width:44px;height:44px;display:block;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .hrs p{margin-bottom:6px}
+  .box h4,.box p{color:inherit!important}
+  .box p{opacity:.78}
+  .lb{display:block;text-align:center;padding:13px;text-decoration:none;font-weight:700;margin-bottom:10px;cursor:pointer}
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:999;align-items:center;justify-content:center}
+  .modal-in{width:90%;max-width:400px;padding:28px;position:relative}
+  .modal-in .x{position:absolute;top:10px;right:16px;font-size:1.6rem;cursor:pointer;line-height:1}
+  .modal-in h3{margin-bottom:6px;font-size:1.35rem}
+  .modal-in .mp{font-size:.86rem;opacity:.75;margin-bottom:16px}
+  .modal-in label{display:block;font-size:.82rem;font-weight:700;margin-bottom:4px}
+  .modal-in input,.modal-in select{width:100%;padding:11px;margin-bottom:14px;font:inherit;font-size:.95rem}
+  .send{display:block;text-align:center;cursor:pointer;padding:14px;font-weight:700}
+  .credit{text-align:center;font-size:.72rem;padding:26px 20px 34px;line-height:1.7}
+  .credit a{color:inherit}
+  .actionbar{display:none}
+  @media(max-width:768px){
+    .nav>a{display:none}
+    .actionbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:150;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+    .actionbar a,.actionbar span{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 4px;font-weight:700;font-size:.88rem;text-decoration:none;cursor:pointer}
+    body{padding-bottom:72px}
+  }
+  :root{--bg:#FFF4DE;--text:#151515;--dark:#151515;--accent:#FF3E7F;--yel:#FFD23F;--teal:#00A19A;--ora:#FF6B1A;--line:#151515;--soft:#FFE7B3}
+  header{background:var(--yel);border-bottom:3px solid var(--text)}
+  .logo{background:var(--text);color:var(--yel);padding:8px 14px;transform:rotate(-2deg)}
+  .logo .en{font-family:var(--fh);font-size:1.3rem;letter-spacing:1.5px;text-transform:uppercase}
+  .logo .ko{font-size:.6rem;letter-spacing:2px;margin-top:3px;color:#fff}
+  .nav>a{font-weight:800;text-transform:uppercase;font-size:.86rem;letter-spacing:.5px}
+  .btn-dark{background:var(--accent);color:#fff;padding:10px 18px;font-weight:800;border:3px solid var(--text);box-shadow:4px 4px 0 var(--text);text-transform:uppercase;font-size:.88rem}
+  .lang-btn{border:3px solid var(--text)!important;border-radius:0!important}
+  .hero{padding:110px 5% 70px;background:var(--teal);color:#fff;position:relative;overflow:hidden;border-bottom:3px solid var(--text)}
+  .hero::before{content:"";position:absolute;right:-120px;top:-120px;width:460px;height:460px;border-radius:50%;background:var(--ora);opacity:.9}
+  .hero .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;position:relative}
+  .tag{display:inline-block;background:var(--yel);color:var(--text);font-weight:900;padding:6px 12px;border:3px solid var(--text);transform:rotate(-2deg);font-size:.8rem;letter-spacing:1px}
+  .hero h1{font-size:4.6rem;line-height:.98;text-transform:uppercase;margin:22px 0 20px;letter-spacing:.5px;text-shadow:4px 4px 0 var(--text)}
+  .hero p{font-size:1.1rem;max-width:520px;margin-bottom:30px;font-weight:500}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .b1,.b2{padding:15px 26px;font-weight:900;border:3px solid var(--text);box-shadow:5px 5px 0 var(--text);cursor:pointer;text-transform:uppercase;text-decoration:none;transition:transform .12s,box-shadow .12s}
+  .b1{background:var(--accent);color:#fff}.b2{background:#fff;color:var(--text)}
+  .b1:hover,.b2:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--text)}
+  .pic{position:relative}
+  .pic .ph{aspect-ratio:4/5;background:url('https://images.pexels.com/photos/34723308/pexels-photo-34723308.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover;border:4px solid var(--text);box-shadow:10px 10px 0 var(--text);transform:rotate(2.5deg)}
+  .burst{position:absolute;left:-40px;bottom:-30px;width:150px;height:150px;background:#111;isolation:isolate;word-break:keep-all;line-height:1.25;color:var(--text);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:.8rem;padding:24px;clip-path:polygon(50% 0,61% 13%,77% 6%,80% 22%,96% 24%,90% 39%,100% 50%,90% 61%,96% 76%,80% 78%,77% 94%,61% 87%,50% 100%,39% 87%,23% 94%,20% 78%,4% 76%,10% 61%,0 50%,10% 39%,4% 24%,20% 22%,23% 6%,39% 13%);transform:rotate(-8deg)}
+  .burst::before{content:"";position:absolute;inset:6px;background:var(--yel);clip-path:polygon(50% 0,61% 13%,77% 6%,80% 22%,96% 24%,90% 39%,100% 50%,90% 61%,96% 76%,80% 78%,77% 94%,61% 87%,50% 100%,39% 87%,23% 94%,20% 78%,4% 76%,10% 61%,0 50%,10% 39%,4% 24%,20% 22%,23% 6%,39% 13%);z-index:-1}
+  .marquee{background:var(--text);color:var(--yel);overflow:hidden;white-space:nowrap;border-bottom:3px solid var(--text);padding:12px 0}
+  .marquee div{display:inline-block;font-family:var(--fh);font-size:1.5rem;text-transform:uppercase;letter-spacing:1px;animation:mq 22s linear infinite}
+  .marquee span{margin:0 22px;color:var(--accent)}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.marquee div{animation:none}}
+  .sec{max-width:1180px;margin:0 auto;padding:80px 5%}
+  .big{font-size:3.2rem;text-transform:uppercase;line-height:1;margin:14px 0 20px;letter-spacing:.5px}
+  #story{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .blk{background:var(--text);color:#fff;padding:36px;border:3px solid var(--text);box-shadow:10px 10px 0 var(--accent)}
+  .blk h3{font-size:2rem;text-transform:uppercase;line-height:1.05;margin:16px 0 12px;color:var(--yel)}
+  #story p.t{font-size:1.05rem;margin-bottom:12px;font-weight:500}
+  .yel{background:var(--yel);border-top:3px solid var(--text);border-bottom:3px solid var(--text)}
+  .mtop{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+  .hint{font-weight:700;font-size:.9rem}
+  .tabs{display:flex;gap:12px;flex-wrap:wrap}
+  .tab{padding:12px 20px;background:#fff;border:3px solid var(--text);font-weight:900;text-transform:uppercase;font-size:.9rem;box-shadow:4px 4px 0 var(--text)}
+  .tab.on{background:var(--accent);color:#fff}
+  .mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .row{display:grid;grid-template-columns:130px 1fr;grid-template-rows:auto auto;column-gap:18px;background:#fff;border:3px solid var(--text);box-shadow:6px 6px 0 var(--text);padding:14px;transition:transform .15s}
+  .row:hover{transform:rotate(-.6deg) scale(1.01)}
+  .row .thumb{width:130px;height:130px;grid-row:1/3;border:3px solid var(--text)}
+  .row:not(:has(.thumb))>div{grid-column:1/3}
+  .row b{font-size:1.4rem;text-transform:uppercase;line-height:1.05;letter-spacing:.3px}
+  .row .sub{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:.72rem;padding:3px 8px;margin-top:6px;text-transform:uppercase;letter-spacing:.5px}
+  .row p{font-size:.9rem;margin-top:8px}
+  .price{font-family:var(--fh);font-size:2rem;color:var(--accent);align-self:end;line-height:1;margin-top:8px}
+  .price small{font-family:var(--fb);font-size:.75rem;color:var(--text);font-weight:800;margin-left:6px;text-transform:uppercase}
+  #space .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .box{padding:28px 20px;border:3px solid var(--text);box-shadow:6px 6px 0 var(--text);color:#fff}
+  .box:nth-child(1){background:var(--accent)}.box:nth-child(2){background:var(--teal)}.box:nth-child(3){background:var(--ora)}.box:nth-child(4){background:var(--text);color:var(--yel)}
+  .box .picto{stroke:currentColor;margin-bottom:14px;width:48px;height:48px;stroke-width:3}
+  .box h4{font-size:1.4rem;text-transform:uppercase;line-height:1.05;margin-bottom:8px}
+  .box p{font-size:.88rem;font-weight:500}
+  .loc{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;background:#fff;border:3px solid var(--text);box-shadow:10px 10px 0 var(--teal);padding:36px}
+  .hrs{font-weight:500}
+  .lb{border:3px solid var(--text);box-shadow:4px 4px 0 var(--text);text-transform:uppercase;background:var(--yel);color:var(--text)}
+  .lb2{background:var(--teal);color:#fff}.lb3{background:var(--accent);color:#fff}
+  .credit{font-weight:500}
+  .modal-in{background:#fff;border:4px solid var(--text);box-shadow:10px 10px 0 var(--accent)}
+  .modal-in h3{text-transform:uppercase;font-size:1.8rem}
+  .modal-in input,.modal-in select{border:3px solid var(--text)}
+  .send{background:var(--accent);color:#fff;border:3px solid var(--text);text-transform:uppercase}
+  .actionbar{background:var(--yel);border-top:3px solid var(--text)}
+  .actionbar a,.actionbar span{border:2px solid var(--text)}
+  .ab-line{background:#fff;color:var(--text)}.ab-main{background:var(--accent);color:#fff}
+  @media(max-width:900px){.hero .in{grid-template-columns:1fr;gap:34px}.pic{order:-1;width:100%;max-width:420px;margin:0 auto}.pic .ph{aspect-ratio:4/3}.hero{padding-top:96px}#story{grid-template-columns:1fr}#space .grid4{grid-template-columns:1fr 1fr}.loc{grid-template-columns:1fr}}
+  @media(max-width:768px){.hero h1{font-size:2.9rem}.hero br{display:none}.big{font-size:2.3rem}.mgrid{grid-template-columns:1fr}.burst{left:-10px;width:120px;height:120px;font-size:.66rem}.burst::before{inset:5px}}
+  @media(max-width:480px){.logo .ko{display:none}.logo .en{font-size:1.15rem!important;letter-spacing:1px!important}.row{grid-template-columns:96px 1fr}.row .thumb{width:96px;height:96px}.row b{font-size:1.15rem}.price{font-size:1.6rem}#space .grid4{grid-template-columns:1fr}}
+
+  .L[hidden]{display:none!important}
+  .L[data-l="en"]{--fb:'Rubik','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Impact',sans-serif;--fs:'Rubik',sans-serif;font-family:var(--fb)}
+  .L[data-l="th"]{--fb:'Rubik','Noto Sans Thai','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Noto Serif Thai','Impact',sans-serif;--fs:'Rubik','Noto Serif Thai',sans-serif;font-family:var(--fb)}
+  .L[data-l="th"] .row .sub{font-style:normal;font-size:0.8rem}
+  .L[data-l="th"] .hero h1{line-height:1.45}
+  @media(max-width:768px){.L[data-l="th"] .hero br{display:inline}.L[data-l="th"] .hero h1{font-size:1.5rem}.L[data-l="th"] .hero p{font-size:0.92rem}}
+  .L[data-l="es"]{--fb:'Rubik','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Impact',sans-serif;--fs:'Rubik',sans-serif;font-family:var(--fb)}
+  .L[data-l="zh"]{--fb:'Rubik','Noto Sans SC','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Noto Serif SC','Impact',sans-serif;--fs:'Rubik','Noto Serif SC',sans-serif;font-family:var(--fb)}
+  .L[data-l="zh"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="zh"] .hero br{display:inline}.L[data-l="zh"] .hero h1{font-size:1.5rem}.L[data-l="zh"] .hero p{font-size:0.92rem}}
+  .L[data-l="ko"]{--fb:'Rubik','Noto Sans KR','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Noto Serif KR','Impact',sans-serif;--fs:'Rubik','Noto Serif KR',sans-serif;font-family:var(--fb)}
+  .L[data-l="ko"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="ko"] .hero br{display:inline}.L[data-l="ko"] .hero h1{font-size:1.5rem}.L[data-l="ko"] .hero p{font-size:0.92rem}}
+  .L[data-l="ja"]{--fb:'Rubik','Noto Sans JP','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Noto Serif JP','Impact',sans-serif;--fs:'Rubik','Noto Serif JP',sans-serif;font-family:var(--fb)}
+  .L[data-l="ja"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="ja"] .hero br{display:inline}.L[data-l="ja"] .hero h1{font-size:1.5rem}.L[data-l="ja"] .hero p{font-size:0.92rem}}
+  .L[data-l="fr"]{--fb:'Rubik','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Impact',sans-serif;--fs:'Rubik',sans-serif;font-family:var(--fb)}
+  .L[data-l="de"]{--fb:'Rubik','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Impact',sans-serif;--fs:'Rubik',sans-serif;font-family:var(--fb)}
+  .lang{position:relative}
+  .lang-btn{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--dark);font-weight:bold;font-size:0.85rem;cursor:pointer;white-space:nowrap;user-select:none;transition:background .2s}
+  .lang-btn:hover,.lang.open .lang-btn{background:var(--soft)}
+  .lang-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;flex-shrink:0}
+  .lang-btn .car{font-size:0.65rem;opacity:.6}
+  .lang-btn .lc{display:none}
+  .lang-menu{display:none;position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.16);padding:6px;min-width:170px;z-index:300;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+  .lang.open .lang-menu{display:block}
+  .lang-menu a{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:9px;color:#2A2622;font-size:0.92rem;cursor:pointer;white-space:nowrap;text-decoration:none}
+  .lang-menu a:hover{background:var(--soft)}
+  .lang-menu a.on{font-weight:bold;background:var(--soft)}
+  .lang-menu a.on::after{content:"✓";color:var(--accent)}
+  @media(max-width:480px){.nav{gap:6px}.lang-btn{padding:7px 9px;font-size:0.76rem}.lang-btn svg{display:none}.lang-btn .ln{display:none}.lang-btn .lc{display:inline}}
+  @media(max-width:480px){.logo{flex-shrink:1;min-width:0}.logo .en{white-space:nowrap;font-size:0.82rem;letter-spacing:1.5px}.logo .ko{white-space:nowrap;font-size:0.56rem;letter-spacing:1px}header{gap:8px}.nav .btn-dark{white-space:nowrap}}
+  @media(max-width:360px){.logo .ko{display:none}}
+  @media(max-width:480px){.tabs{border-radius:22px}.tab{flex:1;justify-content:center;white-space:normal;text-align:center;line-height:1.25;border-radius:18px;padding:8px 10px}.tab-ico{display:none}}
+
+</style>
+</head>
+<body>
+<div class="L" data-l="en">
+<header>
+  <a href="#" class="logo"><span class="en">SAENG DAO</span><span class="ko">แสงดาว · THAI KITCHEN</span></a>
+  <div class="nav">
+    <a href="#story">Our Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#space">The Space</a>
+    <a href="#location">Visit</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">English</span><span class="lc">EN</span><span class="car">▼</span></span><div class="lang-menu"><a class="on" lang="en" onclick="pickLang('en')">English</a><a lang="th" onclick="pickLang('th')">ภาษาไทย</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Reserve</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">WOK-FIRED · AROMATIC · BANGKOK STYLE</span>
+      <h1>The fire of the wok, <br>the warmth of a Thai home</h1>
+      <p>Bangkok street flavors and family recipes in Fremont: <br>smoky pad thai, slow-simmered curries and tom yum that wakes you up.</p>
+      <div class="cta"><span class="b1" onclick="openPop()">Reserve a Table</span><a class="b2" href="#menu">View the Menu</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">CURRY PASTE POUNDED DAILY</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>Noodles &amp; Curries<span>★</span>Soups &amp; Sweets<span>★</span>SAENG DAO<span>★</span>Noodles &amp; Curries<span>★</span>Soups &amp; Sweets<span>★</span>SAENG DAO<span>★</span>Noodles &amp; Curries<span>★</span>Soups &amp; Sweets<span>★</span>SAENG DAO<span>★</span>Noodles &amp; Curries<span>★</span>Soups &amp; Sweets<span>★</span>SAENG DAO<span>★</span></div></div>
+<section id="story" class="sec">
+  <div><span class="tag">Our Story</span><h2 class="big">Bold flavors, warm welcomes <br>and plenty to share</h2><p class="t">Saeng Dao means “starlight” in Thai. Our family opened it to share the food we grew up eating at night markets and around the dinner table in Bangkok.</p><p class="t">Order a few dishes for the table, tell us how spicy you like it, and let us take care of the rest.</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">CURRY PASTE POUNDED DAILY</span><h3>We grind our curry pastes by hand in a stone mortar every morning</h3><p>Lemongrass, galangal and kaffir lime arrive fresh each week, and every pad thai is tossed to order over a roaring wok.</p></div>
+</section>
+<section id="menu" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">SIGNATURE MENU</span><h2 class="big" style="margin-bottom:6px">From Our Kitchen</h2><p class="hint">Tap a category to explore the menu</p></div>
+    <div class="tabs">
+      <span id="t1" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 7.5 0 0 1-18 0z"/><path d="M6.5 12a5.5 3.6 0 0 1 11 0"/><path d="M9 21.5h6"/><path d="M15.5 2.5l-3 7"/><path d="M19.5 3l-4.5 6.5"/></svg>Noodles &amp; Curries</span>
+      <span id="t2" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>Soups &amp; Sweets</span>
+    </div>
+  </div>
+  <div id="m1"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34723306/pexels-photo-34723306.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Shrimp pad thai" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Shrimp Pad Thai</b><span class="sub">Wok-Fired</span><p>Rice noodles, tiger prawns, tamarind sauce, bean sprouts, peanuts and lime</p></div><div class="price">$18</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/31029754/pexels-photo-31029754.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Thai green curry" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Green Curry</b><span class="sub">Gaeng Keow Wan</span><p>Chicken, Thai eggplant and sweet basil in house-made green curry and coconut milk</p></div><div class="price">$17</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/19992964/pexels-photo-19992964.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Thai red curry with rice" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Red Curry with Jasmine Rice</b><span class="sub">Gaeng Daeng</span><p>Slow-simmered red curry with fresh chili and herbs, served with jasmine rice</p></div><div class="price">$17</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/34723306/pexels-photo-34723306.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Pad thai" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/31029754/pexels-photo-31029754.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Green curry" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Saeng Dao Feast for Two</b><span class="sub">Share It</span><p>Pad thai, a curry of your choice, tom yum and mango sticky rice to share</p></div><div class="price">$62<small>serves two</small></div></div>
+    </div></div>
+    <div id="m2" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/12561886/pexels-photo-12561886.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tom yum soup with shrimp" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Tom Yum Goong</b><span class="sub">Hot &amp; Sour</span><p>Spicy, sour shrimp soup with lemongrass, galangal, lime leaf and mushrooms</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/19856579/pexels-photo-19856579.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mango sticky rice" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Mango Sticky Rice</b><span class="sub">Dessert</span><p>Ripe mango with sweet coconut sticky rice and salted coconut cream</p></div><div class="price">$10</div></div>
+      <div class="row"><div><b>Thai Iced Tea</b><span class="sub">Cha Yen</span><p>Strong-brewed Thai tea with a swirl of sweet cream, over ice</p></div><div class="price">$6</div></div>
+    </div></div>
+</div></section>
+<section id="space" class="sec">
+  <span class="tag">OUR SPACE</span>
+  <h2 class="big" style="margin-bottom:34px">Your Neighborhood Thai Table</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Street Parking</h4><p style="font-size:0.88rem;color:#DDD">Free after 6 PM and all day Sunday</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Step-Free Access</h4><p style="font-size:0.88rem;color:#DDD">Ground-floor dining and accessible restrooms</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Family Tables</h4><p style="font-size:0.88rem;color:#DDD">Large round tables for up to 12 guests</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 18h22v10a10 10 0 0 1-10 10h-2A10 10 0 0 1 11 28z"/><path d="M33 21h3a4 4 0 0 1 0 8h-3"/><path d="M11 21 5 15"/><path d="M19 18v-4h6v4"/><path d="M22 14v-3"/></svg><h4 style="color:var(--light);margin-bottom:6px">Spice Your Way</h4><p style="font-size:0.88rem;color:#DDD">Mild to Thai-hot, every dish made to order</p></div>
+  </div>
+</section>
+<section id="location" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">Hours &amp; Location</h2>
+      <p><b>Address:</b> 2210 Sample Way, Seattle, WA 98103</p>
+      <p><b>Lunch:</b> Mon–Fri, 11:00 AM – 3:00 PM</p>
+      <p><b>Dinner:</b> Daily, 5:00 PM – 10:00 PM</p>
+      <p><b>Weekends:</b> Open all day, 12:00 PM – 10:00 PM</p>
+      <p><b>Phone:</b> (206) 555-0158</p>
+    </div>
+    <div>
+      <a href="tel:+12065550158" class="lb lb1">📞 Call (206) 555-0158</a>
+      <span class="lb lb2" onclick="openMap()">📍 Get Directions on Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Group Dinners &amp; Takeout Orders</span>
+    </div>
+  </div>
+</section>
+<div class="credit">Sample website design. The restaurant, address and phone number shown are fictional, and photos are for illustration only.<br>Food photography from <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (free license): <a href="https://www.pexels.com/photo/34723306/" target="_blank" rel="noopener">pad thai</a> · <a href="https://www.pexels.com/photo/31029754/" target="_blank" rel="noopener">green curry</a> · <a href="https://www.pexels.com/photo/19992964/" target="_blank" rel="noopener">red curry</a> · <a href="https://www.pexels.com/photo/12561886/" target="_blank" rel="noopener">tom yum</a> · <a href="https://www.pexels.com/photo/19856579/" target="_blank" rel="noopener">mango sticky rice</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+12065550158">📞 Call</a>
+  <span class="ab-line" onclick="openMap()">📍 Directions</span>
+  <span class="ab-main" onclick="openPop()">Reserve</span>
+</div>
+<div id="pop" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Reserve a Table</h3>
+    <p class="mp">Let us know when you would like to visit and we will confirm your booking shortly.</p>
+    <label>Name &amp; Phone</label>
+    <input type="text" placeholder="e.g. Jane Smith / (206) 555-0199">
+    <label>Preferred Date &amp; Time</label>
+    <input type="text" placeholder="e.g. Saturday, 6:30 PM">
+    <label>Party Size</label>
+    <select><option>2 – 4 guests</option><option>5 – 8 guests</option><option>9 – 12 guests (family table)</option></select>
+    <div class="send" onclick="sendForm()">Send Request</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="th" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SAENG DAO</span><span class="ko">แสงดาว · ครัวไทย</span></a>
+  <div class="nav">
+    <a href="#story_1">เรื่องราวของเรา</a>
+    <a href="#menu_1">เมนู</a>
+    <a href="#space_1">บรรยากาศร้าน</a>
+    <a href="#location_1">การเดินทาง</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">ภาษาไทย</span><span class="lc">ไทย</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a class="on" lang="th" onclick="pickLang('th')">ภาษาไทย</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">จองโต๊ะ</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">ผัดกระทะร้อน · เครื่องแกงตำเอง · รสไทยแท้</span>
+      <h1>ไฟแรงจากกระทะ<br>ความอบอุ่นแบบบ้านไทย</h1>
+      <p>รสชาติสตรีทฟู้ดกรุงเทพฯ และสูตรอาหารของครอบครัว<br>ผัดไทยหอมกลิ่นกระทะ แกงเคี่ยวนาน และต้มยำรสจัดจ้าน</p>
+      <div class="cta"><span class="b1" onclick="openPop()">จองโต๊ะ</span><a class="b2" href="#menu_1">ดูเมนู</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">ตำเครื่องแกงสดทุกวัน</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>เส้นและแกง<span>★</span>ต้มยำและของหวาน<span>★</span>SAENG DAO<span>★</span>เส้นและแกง<span>★</span>ต้มยำและของหวาน<span>★</span>SAENG DAO<span>★</span>เส้นและแกง<span>★</span>ต้มยำและของหวาน<span>★</span>SAENG DAO<span>★</span>เส้นและแกง<span>★</span>ต้มยำและของหวาน<span>★</span>SAENG DAO<span>★</span></div></div>
+<section id="story_1" class="sec">
+  <div><span class="tag">เรื่องราวของเรา</span><h2 class="big">รสชาติจัดเต็ม ต้อนรับอบอุ่น<br>และมีให้แบ่งกันกินเยอะ ๆ</h2><p class="t">“แสงดาว” เปิดขึ้นโดยครอบครัวของเรา เพื่อแบ่งปันอาหารที่เราโตมากับมัน ทั้งจากตลาดกลางคืนและโต๊ะกินข้าวที่บ้าน</p><p class="t">สั่งหลาย ๆ อย่างมาแบ่งกันกิน บอกเราได้เลยว่าชอบเผ็ดแค่ไหน ที่เหลือให้เราดูแลเอง</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">ตำเครื่องแกงสดทุกวัน</span><h3>เราตำเครื่องแกงเองด้วยครกหินทุกเช้า</h3><p>ตะไคร้ ข่า และใบมะกรูดส่งตรงสดใหม่ทุกสัปดาห์ และผัดไทยทุกจานผัดใหม่ตามสั่งด้วยไฟแรง</p></div>
+</section>
+<section id="menu_1" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">เมนูแนะนำ</span><h2 class="big" style="margin-bottom:6px">เมนูจากครัวของเรา</h2><p class="hint">แตะหมวดหมู่เพื่อดูเมนู</p></div>
+    <div class="tabs">
+      <span id="t1_1" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 7.5 0 0 1-18 0z"/><path d="M6.5 12a5.5 3.6 0 0 1 11 0"/><path d="M9 21.5h6"/><path d="M15.5 2.5l-3 7"/><path d="M19.5 3l-4.5 6.5"/></svg>เส้นและแกง</span>
+      <span id="t2_1" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>ต้มยำและของหวาน</span>
+    </div>
+  </div>
+  <div id="m1_1"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34723306/pexels-photo-34723306.jpeg?auto=compress&cs=tinysrgb&w=480" alt="ผัดไทยกุ้งสด" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>ผัดไทยกุ้งสด</b><span class="sub">ผัดกระทะร้อน</span><p>เส้นจันท์ผัดซอสมะขาม กุ้งแม่น้ำ ถั่วงอก ถั่วลิสง และมะนาว</p></div><div class="price">$18</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/31029754/pexels-photo-31029754.jpeg?auto=compress&cs=tinysrgb&w=480" alt="แกงเขียวหวาน" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>แกงเขียวหวานไก่</b><span class="sub">เครื่องแกงตำเอง</span><p>ไก่ มะเขือเปราะ และใบโหระพา ในน้ำแกงเขียวหวานกะทิสด</p></div><div class="price">$17</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/19992964/pexels-photo-19992964.jpeg?auto=compress&cs=tinysrgb&w=480" alt="แกงแดงกับข้าว" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>แกงแดงกับข้าวหอมมะลิ</b><span class="sub">แกงเผ็ด</span><p>แกงแดงเคี่ยวช้า พริกสดและสมุนไพร เสิร์ฟพร้อมข้าวหอมมะลิ</p></div><div class="price">$17</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/34723306/pexels-photo-34723306.jpeg?auto=compress&cs=tinysrgb&w=480" alt="ผัดไทย" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/31029754/pexels-photo-31029754.jpeg?auto=compress&cs=tinysrgb&w=480" alt="แกงเขียวหวาน" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>ชุดแสงดาวสำหรับสองท่าน</b><span class="sub">แบ่งกันกิน</span><p>ผัดไทย แกงหนึ่งอย่างตามชอบ ต้มยำ และข้าวเหนียวมะม่วง</p></div><div class="price">$62<small>สำหรับ 2 ท่าน</small></div></div>
+    </div></div>
+    <div id="m2_1" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/12561886/pexels-photo-12561886.jpeg?auto=compress&cs=tinysrgb&w=480" alt="ต้มยำกุ้ง" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>ต้มยำกุ้งน้ำใส</b><span class="sub">เปรี้ยวเผ็ด</span><p>ต้มยำกุ้งรสจัด ตะไคร้ ข่า ใบมะกรูด และเห็ด</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/19856579/pexels-photo-19856579.jpeg?auto=compress&cs=tinysrgb&w=480" alt="ข้าวเหนียวมะม่วง" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>ข้าวเหนียวมะม่วง</b><span class="sub">ของหวาน</span><p>มะม่วงน้ำดอกไม้สุกหวาน ข้าวเหนียวมูน และหัวกะทิ</p></div><div class="price">$10</div></div>
+      <div class="row"><div><b>ชาไทยเย็น</b><span class="sub">เครื่องดื่ม</span><p>ชาไทยชงเข้มข้น ราดนมหอมมัน เสิร์ฟพร้อมน้ำแข็ง</p></div><div class="price">$6</div></div>
+    </div></div>
+</div></section>
+<section id="space_1" class="sec">
+  <span class="tag">บรรยากาศร้าน</span>
+  <h2 class="big" style="margin-bottom:34px">ร้านอาหารไทยประจำซอยของคุณ</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">ที่จอดรถ</h4><p style="font-size:0.88rem;color:#DDD">จอดริมถนนฟรีหลัง 18:00 น. และทั้งวันในวันอาทิตย์</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">ทางเข้าไม่มีขั้นบันได</h4><p style="font-size:0.88rem;color:#DDD">ที่นั่งชั้นล่างและห้องน้ำสำหรับทุกคน</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">โต๊ะครอบครัว</h4><p style="font-size:0.88rem;color:#DDD">โต๊ะกลมขนาดใหญ่ รองรับได้ถึง 12 ท่าน</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 18h22v10a10 10 0 0 1-10 10h-2A10 10 0 0 1 11 28z"/><path d="M33 21h3a4 4 0 0 1 0 8h-3"/><path d="M11 21 5 15"/><path d="M19 18v-4h6v4"/><path d="M22 14v-3"/></svg><h4 style="color:var(--light);margin-bottom:6px">เผ็ดได้ตามใจ</h4><p style="font-size:0.88rem;color:#DDD">ไม่เผ็ดจนถึงเผ็ดแบบไทยแท้ ทำใหม่ทุกจาน</p></div>
+  </div>
+</section>
+<section id="location_1" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">เวลาเปิด-ปิด และที่ตั้งร้าน</h2>
+      <p><b>ที่อยู่:</b> 2210 Sample Way, Seattle, WA 98103</p>
+      <p><b>กลางวัน:</b> จ.–ศ. 11:00 – 15:00 น.</p>
+      <p><b>เย็น:</b> ทุกวัน 17:00 – 22:00 น.</p>
+      <p><b>เสาร์–อาทิตย์:</b> เปิดตลอดวัน 12:00 – 22:00 น.</p>
+      <p><b>โทร:</b> (206) 555-0158</p>
+    </div>
+    <div>
+      <a href="tel:+12065550158" class="lb lb1">📞 โทรจองโต๊ะ (206) 555-0158</a>
+      <span class="lb lb2" onclick="openMap()">📍 ดูเส้นทางใน Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">จองโต๊ะหมู่คณะ และสั่งกลับบ้าน</span>
+    </div>
+  </div>
+</section>
+<div class="credit">เว็บไซต์ตัวอย่าง ชื่อร้าน ที่อยู่ และเบอร์โทรศัพท์เป็นข้อมูลสมมติ ภาพใช้ประกอบเพื่อการนำเสนอเท่านั้น<br>ภาพอาหารจาก <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (ใช้งานฟรี): <a href="https://www.pexels.com/photo/34723306/" target="_blank" rel="noopener">ผัดไทย</a> · <a href="https://www.pexels.com/photo/31029754/" target="_blank" rel="noopener">แกงเขียวหวาน</a> · <a href="https://www.pexels.com/photo/19992964/" target="_blank" rel="noopener">แกงแดง</a> · <a href="https://www.pexels.com/photo/12561886/" target="_blank" rel="noopener">ต้มยำ</a> · <a href="https://www.pexels.com/photo/19856579/" target="_blank" rel="noopener">ข้าวเหนียวมะม่วง</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+12065550158">📞 โทร</a>
+  <span class="ab-line" onclick="openMap()">📍 เส้นทาง</span>
+  <span class="ab-main" onclick="openPop()">จองโต๊ะ</span>
+</div>
+<div id="pop_1" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>จองโต๊ะ</h3>
+    <p class="mp">แจ้งวันและเวลาที่ต้องการมาที่ร้าน ทางร้านจะติดต่อกลับเพื่อยืนยันการจอง</p>
+    <label>ชื่อ และเบอร์โทร</label>
+    <input type="text" placeholder="เช่น สมใจ ใจดี / (206) 555-0199">
+    <label>วันและเวลาที่ต้องการ</label>
+    <input type="text" placeholder="เช่น วันเสาร์ 18:30 น.">
+    <label>จำนวนท่าน</label>
+    <select><option>2 – 4 ท่าน</option><option>5 – 8 ท่าน</option><option>9 – 12 ท่าน (โต๊ะครอบครัว)</option></select>
+    <div class="send" onclick="sendForm()">ส่งคำขอจอง</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="es" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SAENG DAO</span><span class="ko">แสงดาว · THAI KITCHEN</span></a>
+  <div class="nav">
+    <a href="#story_2">Nuestra Historia</a>
+    <a href="#menu_2">Menú</a>
+    <a href="#space_2">El Lugar</a>
+    <a href="#location_2">Visítanos</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Español</span><span class="lc">ES</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="th" onclick="pickLang('th')">ภาษาไทย</a><a class="on" lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Reservar</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">AL WOK · AROMÁTICO · ESTILO BANGKOK</span>
+      <h1>El fuego del wok, <br>la calidez de un hogar tailandés</h1>
+      <p>Sabores callejeros de Bangkok y recetas familiares en Fremont: <br>pad thai ahumado, curris a fuego lento y un tom yum que te despierta.</p>
+      <div class="cta"><span class="b1" onclick="openPop()">Reservar Mesa</span><a class="b2" href="#menu_2">Ver el Menú</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">PASTA DE CURRI MOLIDA CADA DÍA</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>Fideos y Curris<span>★</span>Sopas y Postres<span>★</span>SAENG DAO<span>★</span>Fideos y Curris<span>★</span>Sopas y Postres<span>★</span>SAENG DAO<span>★</span>Fideos y Curris<span>★</span>Sopas y Postres<span>★</span>SAENG DAO<span>★</span>Fideos y Curris<span>★</span>Sopas y Postres<span>★</span>SAENG DAO<span>★</span></div></div>
+<section id="story_2" class="sec">
+  <div><span class="tag">Nuestra Historia</span><h2 class="big">Sabores intensos, buena acogida <br>y mucho para compartir</h2><p class="t">Saeng Dao significa “luz de estrella” en tailandés. Nuestra familia lo abrió para compartir la comida de los mercados nocturnos y la mesa familiar de Bangkok.</p><p class="t">Pide varios platos para la mesa, dinos qué tan picante te gusta y déjanos el resto a nosotros.</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">PASTA DE CURRI MOLIDA CADA DÍA</span><h3>Molemos nuestras pastas de curri a mano en mortero de piedra cada mañana</h3><p>La hierba limón, el galangal y la lima kaffir llegan frescos cada semana, y cada pad thai se saltea al momento en un wok bien caliente.</p></div>
+</section>
+<section id="menu_2" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">NUESTRO MENÚ</span><h2 class="big" style="margin-bottom:6px">De Nuestra Cocina</h2><p class="hint">Toca una categoría para ver el menú</p></div>
+    <div class="tabs">
+      <span id="t1_2" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 7.5 0 0 1-18 0z"/><path d="M6.5 12a5.5 3.6 0 0 1 11 0"/><path d="M9 21.5h6"/><path d="M15.5 2.5l-3 7"/><path d="M19.5 3l-4.5 6.5"/></svg>Fideos y Curris</span>
+      <span id="t2_2" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>Sopas y Postres</span>
+    </div>
+  </div>
+  <div id="m1_2"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34723306/pexels-photo-34723306.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Shrimp pad thai" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Pad Thai de Camarón</b><span class="sub">Al Wok</span><p>Fideos de arroz, langostinos, salsa de tamarindo, germinado de soya, cacahuate y limón</p></div><div class="price">$18</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/31029754/pexels-photo-31029754.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Thai green curry" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Curri Verde</b><span class="sub">Gaeng Keow Wan</span><p>Pollo, berenjena tailandesa y albahaca dulce en curri verde casero con leche de coco</p></div><div class="price">$17</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/19992964/pexels-photo-19992964.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Thai red curry with rice" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Curri Rojo con Arroz Jazmín</b><span class="sub">Gaeng Daeng</span><p>Curri rojo a fuego lento con chile fresco y hierbas, servido con arroz jazmín</p></div><div class="price">$17</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/34723306/pexels-photo-34723306.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Pad thai" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/31029754/pexels-photo-31029754.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Green curry" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Festín Saeng Dao para Dos</b><span class="sub">Para Compartir</span><p>Pad thai, un curri a elegir, tom yum y arroz glutinoso con mango para compartir</p></div><div class="price">$62<small>para dos</small></div></div>
+    </div></div>
+    <div id="m2_2" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/12561886/pexels-photo-12561886.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tom yum soup with shrimp" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Tom Yum Goong</b><span class="sub">Picante y Ácido</span><p>Sopa de camarón picante y ácida con hierba limón, galangal, hoja de lima y hongos</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/19856579/pexels-photo-19856579.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mango sticky rice" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Arroz Glutinoso con Mango</b><span class="sub">Postre</span><p>Mango maduro con arroz glutinoso dulce de coco y crema de coco salada</p></div><div class="price">$10</div></div>
+      <div class="row"><div><b>Té Tailandés Helado</b><span class="sub">Cha Yen</span><p>Té tailandés bien cargado con un toque de crema dulce, sobre hielo</p></div><div class="price">$6</div></div>
+    </div></div>
+</div></section>
+<section id="space_2" class="sec">
+  <span class="tag">EL LUGAR</span>
+  <h2 class="big" style="margin-bottom:34px">Tu Mesa Tailandesa de Barrio</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Estacionamiento en la Calle</h4><p style="font-size:0.88rem;color:#DDD">Gratis después de las 18:00 y todo el domingo</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Acceso sin Escalones</h4><p style="font-size:0.88rem;color:#DDD">Comedor en planta baja y baños accesibles</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Mesas Familiares</h4><p style="font-size:0.88rem;color:#DDD">Mesas redondas para hasta 12 personas</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 18h22v10a10 10 0 0 1-10 10h-2A10 10 0 0 1 11 28z"/><path d="M33 21h3a4 4 0 0 1 0 8h-3"/><path d="M11 21 5 15"/><path d="M19 18v-4h6v4"/><path d="M22 14v-3"/></svg><h4 style="color:var(--light);margin-bottom:6px">Picante a tu Gusto</h4><p style="font-size:0.88rem;color:#DDD">De suave a muy picante, todo hecho al momento</p></div>
+  </div>
+</section>
+<section id="location_2" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">Horario y Ubicación</h2>
+      <p><b>Dirección:</b> 2210 Sample Way, Seattle, WA 98103</p>
+      <p><b>Comida:</b> lun–vie, 11:00 – 15:00</p>
+      <p><b>Cena:</b> todos los días, 17:00 – 22:00</p>
+      <p><b>Fin de semana:</b> abierto todo el día, 12:00 – 22:00</p>
+      <p><b>Teléfono:</b> (206) 555-0158</p>
+    </div>
+    <div>
+      <a href="tel:+12065550158" class="lb lb1">📞 Llamar al (206) 555-0158</a>
+      <span class="lb lb2" onclick="openMap()">📍 Cómo llegar con Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Cenas de Grupo y Pedidos para Llevar</span>
+    </div>
+  </div>
+</section>
+<div class="credit">Sitio web de muestra. El restaurante, la dirección y el teléfono son ficticios; las fotos son solo ilustrativas.<br>Fotos de <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (licencia gratuita): <a href="https://www.pexels.com/photo/34723306/" target="_blank" rel="noopener">pad thai</a> · <a href="https://www.pexels.com/photo/31029754/" target="_blank" rel="noopener">green curry</a> · <a href="https://www.pexels.com/photo/19992964/" target="_blank" rel="noopener">red curry</a> · <a href="https://www.pexels.com/photo/12561886/" target="_blank" rel="noopener">tom yum</a> · <a href="https://www.pexels.com/photo/19856579/" target="_blank" rel="noopener">mango sticky rice</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+12065550158">📞 Llamar</a>
+  <span class="ab-line" onclick="openMap()">📍 Ubicación</span>
+  <span class="ab-main" onclick="openPop()">Reservar</span>
+</div>
+<div id="pop_2" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Reservar Mesa</h3>
+    <p class="mp">Dinos cuándo quieres visitarnos y confirmaremos tu reserva en breve.</p>
+    <label>Nombre y teléfono</label>
+    <input type="text" placeholder="ej. María López / (206) 555-0199">
+    <label>Fecha y hora</label>
+    <input type="text" placeholder="ej. sábado, 18:30">
+    <label>Número de personas</label>
+    <select><option>2 – 4 personas</option><option>5 – 8 personas</option><option>9 – 12 personas (mesa familiar)</option></select>
+    <div class="send" onclick="sendForm()">Enviar solicitud</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="zh" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SAENG DAO</span><span class="ko">แสงดาว · THAI KITCHEN</span></a>
+  <div class="nav">
+    <a href="#story_3">品牌故事</a>
+    <a href="#menu_3">菜单</a>
+    <a href="#space_3">用餐环境</a>
+    <a href="#location_3">到店指南</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">简体中文</span><span class="lc">中文</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="th" onclick="pickLang('th')">ภาษาไทย</a><a lang="es" onclick="pickLang('es')">Español</a><a class="on" lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">预订</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">猛火快炒 · 香料芬芳 · 曼谷风味</span>
+      <h1>炒锅的火候，<br>泰国家常的温暖</h1>
+      <p>在弗里蒙特品尝曼谷街头风味与家传食谱：<br>锅气十足的炒河粉、慢炖咖喱，还有让人精神一振的冬阴功。</p>
+      <div class="cta"><span class="b1" onclick="openPop()">在线订座</span><a class="b2" href="#menu_3">查看菜单</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">咖喱酱每日现捣</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>粉面与咖喱<span>★</span>汤品与甜点<span>★</span>SAENG DAO<span>★</span>粉面与咖喱<span>★</span>汤品与甜点<span>★</span>SAENG DAO<span>★</span>粉面与咖喱<span>★</span>汤品与甜点<span>★</span>SAENG DAO<span>★</span>粉面与咖喱<span>★</span>汤品与甜点<span>★</span>SAENG DAO<span>★</span></div></div>
+<section id="story_3" class="sec">
+  <div><span class="tag">品牌故事</span><h2 class="big">浓烈风味、热情款待，<br>满桌分享</h2><p class="t">Saeng Dao 在泰语中意为“星光”。我们一家开了这间餐厅，分享在曼谷夜市与家中餐桌上吃着长大的味道。</p><p class="t">点几道菜一起分享，告诉我们您能吃多辣，其余的交给我们。</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">咖喱酱每日现捣</span><h3>每天早上用石臼手工捣制咖喱酱</h3><p>香茅、南姜和泰国青柠叶每周新鲜到货，每一份炒河粉都在猛火炒锅中现点现炒。</p></div>
+</section>
+<section id="menu_3" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">招牌菜单</span><h2 class="big" style="margin-bottom:6px">厨房精选</h2><p class="hint">点击分类查看菜单</p></div>
+    <div class="tabs">
+      <span id="t1_3" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 7.5 0 0 1-18 0z"/><path d="M6.5 12a5.5 3.6 0 0 1 11 0"/><path d="M9 21.5h6"/><path d="M15.5 2.5l-3 7"/><path d="M19.5 3l-4.5 6.5"/></svg>粉面与咖喱</span>
+      <span id="t2_3" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>汤品与甜点</span>
+    </div>
+  </div>
+  <div id="m1_3"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34723306/pexels-photo-34723306.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Shrimp pad thai" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>鲜虾泰式炒河粉</b><span class="sub">猛火快炒</span><p>米粉、老虎虾、罗望子酱、豆芽、花生与青柠</p></div><div class="price">$18</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/31029754/pexels-photo-31029754.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Thai green curry" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>绿咖喱</b><span class="sub">Gaeng Keow Wan</span><p>鸡肉、泰国茄子与甜罗勒，配自制绿咖喱与椰奶</p></div><div class="price">$17</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/19992964/pexels-photo-19992964.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Thai red curry with rice" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>红咖喱配茉莉香米</b><span class="sub">Gaeng Daeng</span><p>慢炖红咖喱加新鲜辣椒与香草，配茉莉香米</p></div><div class="price">$17</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/34723306/pexels-photo-34723306.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Pad thai" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/31029754/pexels-photo-31029754.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Green curry" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>星光双人盛宴</b><span class="sub">分享装</span><p>泰式炒河粉、任选咖喱、冬阴功与芒果糯米饭</p></div><div class="price">$62<small>两人份</small></div></div>
+    </div></div>
+    <div id="m2_3" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/12561886/pexels-photo-12561886.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tom yum soup with shrimp" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>冬阴功虾汤</b><span class="sub">酸辣开胃</span><p>香茅、南姜、青柠叶与蘑菇熬成的酸辣鲜虾汤</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/19856579/pexels-photo-19856579.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mango sticky rice" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>芒果糯米饭</b><span class="sub">甜点</span><p>熟芒果配椰香甜糯米与咸椰浆</p></div><div class="price">$10</div></div>
+      <div class="row"><div><b>泰式冰奶茶</b><span class="sub">Cha Yen</span><p>浓郁泰式红茶加甜奶油，冰镇饮用</p></div><div class="price">$6</div></div>
+    </div></div>
+</div></section>
+<section id="space_3" class="sec">
+  <span class="tag">用餐环境</span>
+  <h2 class="big" style="margin-bottom:34px">街坊里的泰式餐桌</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">路边停车</h4><p style="font-size:0.88rem;color:#DDD">晚上6点后及周日全天免费</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">无障碍通行</h4><p style="font-size:0.88rem;color:#DDD">一楼用餐区及无障碍洗手间</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">家庭大桌</h4><p style="font-size:0.88rem;color:#DDD">大圆桌最多可坐12位</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 18h22v10a10 10 0 0 1-10 10h-2A10 10 0 0 1 11 28z"/><path d="M33 21h3a4 4 0 0 1 0 8h-3"/><path d="M11 21 5 15"/><path d="M19 18v-4h6v4"/><path d="M22 14v-3"/></svg><h4 style="color:var(--light);margin-bottom:6px">辣度随心</h4><p style="font-size:0.88rem;color:#DDD">从微辣到泰式重辣，每道菜现点现做</p></div>
+  </div>
+</section>
+<section id="location_3" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">营业时间与地址</h2>
+      <p><b>地址：</b> 2210 Sample Way, Seattle, WA 98103</p>
+      <p><b>午餐:</b> 周一至周五 11:00 – 15:00</p>
+      <p><b>晚餐:</b> 每日 17:00 – 22:00</p>
+      <p><b>周末:</b> 全天营业 12:00 – 22:00</p>
+      <p><b>电话：</b> (206) 555-0158</p>
+    </div>
+    <div>
+      <a href="tel:+12065550158" class="lb lb1">📞 致电订座 (206) 555-0158</a>
+      <span class="lb lb2" onclick="openMap()">📍 在 Google 地图中查看路线</span>
+      <span class="lb lb3" onclick="openPop()">团体聚餐及外卖订单</span>
+    </div>
+  </div>
+</section>
+<div class="credit">本网站为示例设计，餐厅名称、地址和电话均为虚构，图片仅供参考。<br>美食图片来自 <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a>（免费授权）： <a href="https://www.pexels.com/photo/34723306/" target="_blank" rel="noopener">pad thai</a> · <a href="https://www.pexels.com/photo/31029754/" target="_blank" rel="noopener">green curry</a> · <a href="https://www.pexels.com/photo/19992964/" target="_blank" rel="noopener">red curry</a> · <a href="https://www.pexels.com/photo/12561886/" target="_blank" rel="noopener">tom yum</a> · <a href="https://www.pexels.com/photo/19856579/" target="_blank" rel="noopener">mango sticky rice</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+12065550158">📞 致电</a>
+  <span class="ab-line" onclick="openMap()">📍 导航</span>
+  <span class="ab-main" onclick="openPop()">预订</span>
+</div>
+<div id="pop_3" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>在线订座</h3>
+    <p class="mp">请告诉我们您希望到店的时间，我们会尽快确认预订。</p>
+    <label>姓名及电话</label>
+    <input type="text" placeholder="例： 王小明 / (206) 555-0199">
+    <label>希望到店日期和时间</label>
+    <input type="text" placeholder="例： 周六 晚上6:30">
+    <label>用餐人数</label>
+    <select><option>2 – 4 位</option><option>5 – 8 位</option><option>9 – 12 位（家庭大桌）</option></select>
+    <div class="send" onclick="sendForm()">提交预订</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="ko" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SAENG DAO</span><span class="ko">แสงดาว · THAI KITCHEN</span></a>
+  <div class="nav">
+    <a href="#story_4">스토리</a>
+    <a href="#menu_4">메뉴</a>
+    <a href="#space_4">매장 안내</a>
+    <a href="#location_4">오시는 길</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">한국어</span><span class="lc">한국어</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="th" onclick="pickLang('th')">ภาษาไทย</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a class="on" lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">예약하기</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">웍 요리 · 향긋한 · 방콕 스타일</span>
+      <h1>웍의 불맛,<br>태국 가정의 따뜻함</h1>
+      <p>프리몬트에서 만나는 방콕 길거리 맛과 가족 레시피.<br>불향 가득 팟타이, 오래 끓인 커리, 정신이 번쩍 드는 똠얌.</p>
+      <div class="cta"><span class="b1" onclick="openPop()">테이블 예약하기</span><a class="b2" href="#menu_4">메뉴 보기</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">매일 빻는 커리 페이스트</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>누들 & 커리<span>★</span>수프 & 디저트<span>★</span>SAENG DAO<span>★</span>누들 & 커리<span>★</span>수프 & 디저트<span>★</span>SAENG DAO<span>★</span>누들 & 커리<span>★</span>수프 & 디저트<span>★</span>SAENG DAO<span>★</span>누들 & 커리<span>★</span>수프 & 디저트<span>★</span>SAENG DAO<span>★</span></div></div>
+<section id="story_4" class="sec">
+  <div><span class="tag">스토리</span><h2 class="big">진한 맛, 따뜻한 환대,<br>넉넉하게 나누는 식탁</h2><p class="t">쌩다오는 태국어로 ‘별빛’이라는 뜻입니다. 방콕의 야시장과 가족 식탁에서 먹고 자란 음식을 나누려고 우리 가족이 문을 열었습니다.</p><p class="t">여러 요리를 시켜 함께 나눠 드시고, 매운 정도만 알려주세요. 나머지는 저희가 챙기겠습니다.</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">매일 빻는 커리 페이스트</span><h3>매일 아침 돌절구에 커리 페이스트를 직접 빻습니다</h3><p>레몬그라스, 갈랑갈, 카피르 라임은 매주 신선하게 들여오고, 팟타이는 주문 즉시 센 불의 웍에서 볶습니다.</p></div>
+</section>
+<section id="menu_4" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">SIGNATURE MENU</span><h2 class="big" style="margin-bottom:6px">주방에서</h2><p class="hint">카테고리를 눌러 메뉴를 확인해 보세요</p></div>
+    <div class="tabs">
+      <span id="t1_4" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 7.5 0 0 1-18 0z"/><path d="M6.5 12a5.5 3.6 0 0 1 11 0"/><path d="M9 21.5h6"/><path d="M15.5 2.5l-3 7"/><path d="M19.5 3l-4.5 6.5"/></svg>누들 & 커리</span>
+      <span id="t2_4" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>수프 & 디저트</span>
+    </div>
+  </div>
+  <div id="m1_4"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34723306/pexels-photo-34723306.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Shrimp pad thai" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>새우 팟타이</b><span class="sub">웍 요리</span><p>쌀국수, 타이거 새우, 타마린드 소스, 숙주, 땅콩, 라임</p></div><div class="price">$18</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/31029754/pexels-photo-31029754.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Thai green curry" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>그린 커리</b><span class="sub">Gaeng Keow Wan</span><p>닭고기, 태국 가지, 스위트 바질을 직접 만든 그린 커리와 코코넛 밀크에</p></div><div class="price">$17</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/19992964/pexels-photo-19992964.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Thai red curry with rice" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>레드 커리 & 재스민 라이스</b><span class="sub">Gaeng Daeng</span><p>생고추와 허브를 넣어 오래 끓인 레드 커리, 재스민 라이스 곁들임</p></div><div class="price">$17</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/34723306/pexels-photo-34723306.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Pad thai" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/31029754/pexels-photo-31029754.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Green curry" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>쌩다오 2인 세트</b><span class="sub">함께 나눠요</span><p>팟타이, 원하는 커리, 똠얌, 망고 찹쌀밥을 나눠 드세요</p></div><div class="price">$62<small>2인</small></div></div>
+    </div></div>
+    <div id="m2_4" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/12561886/pexels-photo-12561886.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tom yum soup with shrimp" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>똠얌꿍</b><span class="sub">맵고 새콤한</span><p>레몬그라스, 갈랑갈, 라임잎, 버섯을 넣은 맵고 새콤한 새우 수프</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/19856579/pexels-photo-19856579.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mango sticky rice" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>망고 찹쌀밥</b><span class="sub">디저트</span><p>잘 익은 망고와 달콤한 코코넛 찹쌀밥, 짭조름한 코코넛 크림</p></div><div class="price">$10</div></div>
+      <div class="row"><div><b>타이 아이스티</b><span class="sub">Cha Yen</span><p>진하게 우린 태국 홍차에 달콤한 크림을 얹은 아이스 음료</p></div><div class="price">$6</div></div>
+    </div></div>
+</div></section>
+<section id="space_4" class="sec">
+  <span class="tag">OUR SPACE</span>
+  <h2 class="big" style="margin-bottom:34px">우리 동네 태국 식탁</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">노상 주차</h4><p style="font-size:0.88rem;color:#DDD">오후 6시 이후와 일요일 종일 무료</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">계단 없는 출입</h4><p style="font-size:0.88rem;color:#DDD">1층 홀과 장애인 화장실 완비</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">가족 테이블</h4><p style="font-size:0.88rem;color:#DDD">최대 12명 원형 테이블</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 18h22v10a10 10 0 0 1-10 10h-2A10 10 0 0 1 11 28z"/><path d="M33 21h3a4 4 0 0 1 0 8h-3"/><path d="M11 21 5 15"/><path d="M19 18v-4h6v4"/><path d="M22 14v-3"/></svg><h4 style="color:var(--light);margin-bottom:6px">맵기 조절</h4><p style="font-size:0.88rem;color:#DDD">순한 맛부터 태국식 매운맛까지 주문 즉시 조리</p></div>
+  </div>
+</section>
+<section id="location_4" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">영업시간 및 위치</h2>
+      <p><b>주소:</b> 2210 Sample Way, Seattle, WA 98103</p>
+      <p><b>점심:</b> 월~금 오전 11시 ~ 오후 3시</p>
+      <p><b>저녁:</b> 매일 오후 5시 ~ 10시</p>
+      <p><b>주말:</b> 종일 영업 오후 12시 ~ 10시</p>
+      <p><b>전화:</b> (206) 555-0158</p>
+    </div>
+    <div>
+      <a href="tel:+12065550158" class="lb lb1">📞 전화 예약 (206) 555-0158</a>
+      <span class="lb lb2" style="background:#03C75A;color:#fff" onclick="openNaver()">📍 네이버 지도로 길찾기</span> <span class="lb lb2" onclick="openMap()">📍 Google 지도로 길찾기</span>
+      <span class="lb lb3" onclick="openPop()">단체 식사 · 포장 주문 문의</span>
+    </div>
+  </div>
+</section>
+<div class="credit">샘플 홈페이지입니다. 가게 이름, 주소, 전화번호는 가상이며 사진은 참고용 이미지입니다.<br>음식 사진 출처: <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (무료 라이선스) <a href="https://www.pexels.com/photo/34723306/" target="_blank" rel="noopener">pad thai</a> · <a href="https://www.pexels.com/photo/31029754/" target="_blank" rel="noopener">green curry</a> · <a href="https://www.pexels.com/photo/19992964/" target="_blank" rel="noopener">red curry</a> · <a href="https://www.pexels.com/photo/12561886/" target="_blank" rel="noopener">tom yum</a> · <a href="https://www.pexels.com/photo/19856579/" target="_blank" rel="noopener">mango sticky rice</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+12065550158">📞 전화</a>
+  <span class="ab-line" onclick="openNaver()">📍 길찾기</span>
+  <span class="ab-main" onclick="openPop()">예약하기</span>
+</div>
+<div id="pop_4" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>테이블 예약</h3>
+    <p class="mp">방문 희망 일시를 남겨주시면 빠르게 예약을 확정해 드립니다.</p>
+    <label>성함 / 연락처</label>
+    <input type="text" placeholder="예: 홍길동 / (206) 555-0199">
+    <label>방문 희망 날짜 및 시간</label>
+    <input type="text" placeholder="예: 토요일 오후 6시 30분">
+    <label>방문 인원</label>
+    <select><option>2 ~ 4명</option><option>5 ~ 8명</option><option>9 ~ 12명 (가족 테이블)</option></select>
+    <div class="send" onclick="sendForm()">예약 문의 보내기</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="ja" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SAENG DAO</span><span class="ko">แสงดาว · THAI KITCHEN</span></a>
+  <div class="nav">
+    <a href="#story_5">私たちについて</a>
+    <a href="#menu_5">お品書き</a>
+    <a href="#space_5">店内のご案内</a>
+    <a href="#location_5">アクセス</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">日本語</span><span class="lc">日本語</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="th" onclick="pickLang('th')">ภาษาไทย</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a class="on" lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">予約する</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">強火の鍋料理 · 香り豊か · バンコクスタイル</span>
+      <h1>中華鍋の炎と、<br>タイの家庭のぬくもり</h1>
+      <p>フリーモントで味わうバンコクの屋台の味と家族のレシピ。<br>香ばしいパッタイ、じっくり煮込んだカレー、目が覚めるトムヤム。</p>
+      <div class="cta"><span class="b1" onclick="openPop()">席を予約する</span><a class="b2" href="#menu_5">お品書きを見る</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">カレーペーストは毎日手づくり</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>麺＆カレー<span>★</span>スープ＆デザート<span>★</span>SAENG DAO<span>★</span>麺＆カレー<span>★</span>スープ＆デザート<span>★</span>SAENG DAO<span>★</span>麺＆カレー<span>★</span>スープ＆デザート<span>★</span>SAENG DAO<span>★</span>麺＆カレー<span>★</span>スープ＆デザート<span>★</span>SAENG DAO<span>★</span></div></div>
+<section id="story_5" class="sec">
+  <div><span class="tag">私たちについて</span><h2 class="big">力強い味、あたたかいおもてなし、<br>みんなで分け合う食卓</h2><p class="t">セーンダーオはタイ語で「星の光」。バンコクの夜市や家族の食卓で食べて育った料理を届けたくて、家族で開いたお店です。</p><p class="t">何皿か頼んでシェアして、辛さの好みだけ教えてください。あとはお任せを。</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">カレーペーストは毎日手づくり</span><h3>毎朝、石臼でカレーペーストを手でついています</h3><p>レモングラス、ガランガル、コブミカンの葉は毎週新鮮なものを仕入れ、パッタイは注文ごとに強火の鍋で炒めます。</p></div>
+</section>
+<section id="menu_5" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">SIGNATURE MENU</span><h2 class="big" style="margin-bottom:6px">キッチンより</h2><p class="hint">カテゴリーをタップしてメニューをご覧ください</p></div>
+    <div class="tabs">
+      <span id="t1_5" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 7.5 0 0 1-18 0z"/><path d="M6.5 12a5.5 3.6 0 0 1 11 0"/><path d="M9 21.5h6"/><path d="M15.5 2.5l-3 7"/><path d="M19.5 3l-4.5 6.5"/></svg>麺＆カレー</span>
+      <span id="t2_5" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>スープ＆デザート</span>
+    </div>
+  </div>
+  <div id="m1_5"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34723306/pexels-photo-34723306.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Shrimp pad thai" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>エビのパッタイ</b><span class="sub">強火で炒めて</span><p>米麺、ブラックタイガー、タマリンドソース、もやし、ピーナッツ、ライム</p></div><div class="price">$18</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/31029754/pexels-photo-31029754.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Thai green curry" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>グリーンカレー</b><span class="sub">Gaeng Keow Wan</span><p>鶏肉、タイなす、スイートバジルを自家製グリーンカレーとココナッツミルクで</p></div><div class="price">$17</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/19992964/pexels-photo-19992964.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Thai red curry with rice" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>レッドカレーとジャスミンライス</b><span class="sub">Gaeng Daeng</span><p>生唐辛子とハーブでじっくり煮込んだレッドカレー、ジャスミンライス付き</p></div><div class="price">$17</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/34723306/pexels-photo-34723306.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Pad thai" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/31029754/pexels-photo-31029754.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Green curry" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>セーンダーオ・2名様セット</b><span class="sub">シェアして</span><p>パッタイ、お好みのカレー、トムヤム、マンゴーもち米をシェア</p></div><div class="price">$62<small>2名様</small></div></div>
+    </div></div>
+    <div id="m2_5" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/12561886/pexels-photo-12561886.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tom yum soup with shrimp" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>トムヤムクン</b><span class="sub">辛くて酸っぱい</span><p>レモングラス、ガランガル、コブミカンの葉、きのこ入りの辛酸っぱいエビスープ</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/19856579/pexels-photo-19856579.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mango sticky rice" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>マンゴーもち米</b><span class="sub">デザート</span><p>完熟マンゴーに甘いココナッツもち米と塩味のココナッツクリーム</p></div><div class="price">$10</div></div>
+      <div class="row"><div><b>タイアイスティー</b><span class="sub">Cha Yen</span><p>濃く淹れたタイティーに甘いクリームを回しかけて、氷の上に</p></div><div class="price">$6</div></div>
+    </div></div>
+</div></section>
+<section id="space_5" class="sec">
+  <span class="tag">OUR SPACE</span>
+  <h2 class="big" style="margin-bottom:34px">街角のタイ料理テーブル</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">路上駐車</h4><p style="font-size:0.88rem;color:#DDD">18時以降と日曜は終日無料</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">段差のない入口</h4><p style="font-size:0.88rem;color:#DDD">1階のダイニングとバリアフリートイレ</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">ファミリーテーブル</h4><p style="font-size:0.88rem;color:#DDD">最大12名様の円卓</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 18h22v10a10 10 0 0 1-10 10h-2A10 10 0 0 1 11 28z"/><path d="M33 21h3a4 4 0 0 1 0 8h-3"/><path d="M11 21 5 15"/><path d="M19 18v-4h6v4"/><path d="M22 14v-3"/></svg><h4 style="color:var(--light);margin-bottom:6px">辛さはお好みで</h4><p style="font-size:0.88rem;color:#DDD">マイルドから本場の辛さまで、すべて注文後に調理</p></div>
+  </div>
+</section>
+<section id="location_5" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">営業時間・アクセス</h2>
+      <p><b>住所：</b> 2210 Sample Way, Seattle, WA 98103</p>
+      <p><b>ランチ:</b> 月〜金 11:00〜15:00</p>
+      <p><b>ディナー:</b> 毎日 17:00〜22:00</p>
+      <p><b>週末:</b> 通し営業 12:00〜22:00</p>
+      <p><b>電話：</b> (206) 555-0158</p>
+    </div>
+    <div>
+      <a href="tel:+12065550158" class="lb lb1">📞 電話で予約する (206) 555-0158</a>
+      <span class="lb lb2" onclick="openMap()">📍 Google マップで道順を見る</span>
+      <span class="lb lb3" onclick="openPop()">団体のお食事・テイクアウトのご注文</span>
+    </div>
+  </div>
+</section>
+<div class="credit">これはサンプルのウェブサイトです。店名・住所・電話番号は架空のものであり、写真はイメージです。<br>料理写真：<a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a>（フリーライセンス） <a href="https://www.pexels.com/photo/34723306/" target="_blank" rel="noopener">pad thai</a> · <a href="https://www.pexels.com/photo/31029754/" target="_blank" rel="noopener">green curry</a> · <a href="https://www.pexels.com/photo/19992964/" target="_blank" rel="noopener">red curry</a> · <a href="https://www.pexels.com/photo/12561886/" target="_blank" rel="noopener">tom yum</a> · <a href="https://www.pexels.com/photo/19856579/" target="_blank" rel="noopener">mango sticky rice</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+12065550158">📞 電話</a>
+  <span class="ab-line" onclick="openMap()">📍 道順</span>
+  <span class="ab-main" onclick="openPop()">予約する</span>
+</div>
+<div id="pop_5" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>席を予約する</h3>
+    <p class="mp">ご希望の日時をお知らせください。すぐに予約を確定いたします。</p>
+    <label>お名前・電話番号</label>
+    <input type="text" placeholder="例： 山田 花子 / (206) 555-0199">
+    <label>ご希望の日時</label>
+    <input type="text" placeholder="例： 土曜日 18:30">
+    <label>人数</label>
+    <select><option>2〜4名様</option><option>5〜8名様</option><option>9〜12名様（ファミリーテーブル）</option></select>
+    <div class="send" onclick="sendForm()">予約リクエストを送信</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="fr" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SAENG DAO</span><span class="ko">แสงดาว · THAI KITCHEN</span></a>
+  <div class="nav">
+    <a href="#story_6">Notre Histoire</a>
+    <a href="#menu_6">La Carte</a>
+    <a href="#space_6">Le Lieu</a>
+    <a href="#location_6">Nous Trouver</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Français</span><span class="lc">FR</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="th" onclick="pickLang('th')">ภาษาไทย</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a class="on" lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Réserver</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">AU WOK · PARFUMÉ · STYLE BANGKOK</span>
+      <h1>Le feu du wok, <br>la chaleur d’une maison thaïe</h1>
+      <p>Saveurs de rue de Bangkok et recettes de famille à Fremont : <br>pad thaï fumé, currys mijotés et un tom yum qui réveille.</p>
+      <div class="cta"><span class="b1" onclick="openPop()">Réserver une Table</span><a class="b2" href="#menu_6">Voir la Carte</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">PÂTE DE CURRY PILÉE CHAQUE JOUR</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>Nouilles et Currys<span>★</span>Soupes et Desserts<span>★</span>SAENG DAO<span>★</span>Nouilles et Currys<span>★</span>Soupes et Desserts<span>★</span>SAENG DAO<span>★</span>Nouilles et Currys<span>★</span>Soupes et Desserts<span>★</span>SAENG DAO<span>★</span>Nouilles et Currys<span>★</span>Soupes et Desserts<span>★</span>SAENG DAO<span>★</span></div></div>
+<section id="story_6" class="sec">
+  <div><span class="tag">Notre Histoire</span><h2 class="big">Saveurs franches, accueil chaleureux <br>et de quoi partager</h2><p class="t">Saeng Dao signifie « lumière des étoiles » en thaï. Notre famille l’a ouvert pour partager les plats des marchés de nuit et de la table familiale de Bangkok.</p><p class="t">Commandez quelques plats pour la table, dites-nous votre niveau de piquant, et laissez-nous faire le reste.</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">PÂTE DE CURRY PILÉE CHAQUE JOUR</span><h3>Nos pâtes de curry sont pilées à la main au mortier chaque matin</h3><p>Citronnelle, galanga et combava arrivent frais chaque semaine, et chaque pad thaï est sauté à la commande dans un wok brûlant.</p></div>
+</section>
+<section id="menu_6" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">NOTRE CARTE</span><h2 class="big" style="margin-bottom:6px">De Notre Cuisine</h2><p class="hint">Touchez une catégorie pour découvrir la carte</p></div>
+    <div class="tabs">
+      <span id="t1_6" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 7.5 0 0 1-18 0z"/><path d="M6.5 12a5.5 3.6 0 0 1 11 0"/><path d="M9 21.5h6"/><path d="M15.5 2.5l-3 7"/><path d="M19.5 3l-4.5 6.5"/></svg>Nouilles et Currys</span>
+      <span id="t2_6" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>Soupes et Desserts</span>
+    </div>
+  </div>
+  <div id="m1_6"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34723306/pexels-photo-34723306.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Shrimp pad thai" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Pad Thaï aux Crevettes</b><span class="sub">Au Wok</span><p>Nouilles de riz, gambas, sauce tamarin, pousses de soja, cacahuètes et citron vert</p></div><div class="price">$18</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/31029754/pexels-photo-31029754.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Thai green curry" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Curry Vert</b><span class="sub">Gaeng Keow Wan</span><p>Poulet, aubergine thaïe et basilic doux, curry vert maison au lait de coco</p></div><div class="price">$17</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/19992964/pexels-photo-19992964.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Thai red curry with rice" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Curry Rouge et Riz Jasmin</b><span class="sub">Gaeng Daeng</span><p>Curry rouge mijoté au piment frais et herbes, servi avec riz jasmin</p></div><div class="price">$17</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/34723306/pexels-photo-34723306.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Pad thai" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/31029754/pexels-photo-31029754.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Green curry" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Festin Saeng Dao pour Deux</b><span class="sub">À Partager</span><p>Pad thaï, un curry au choix, tom yum et riz gluant à la mangue</p></div><div class="price">$62<small>pour deux</small></div></div>
+    </div></div>
+    <div id="m2_6" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/12561886/pexels-photo-12561886.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tom yum soup with shrimp" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Tom Yum Goong</b><span class="sub">Piquant et Acidulé</span><p>Soupe de crevettes piquante et acidulée, citronnelle, galanga, combava et champignons</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/19856579/pexels-photo-19856579.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mango sticky rice" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Riz Gluant à la Mangue</b><span class="sub">Dessert</span><p>Mangue mûre, riz gluant sucré au coco et crème de coco salée</p></div><div class="price">$10</div></div>
+      <div class="row"><div><b>Thé Glacé Thaï</b><span class="sub">Cha Yen</span><p>Thé thaï corsé, nuage de crème sucrée, sur glace</p></div><div class="price">$6</div></div>
+    </div></div>
+</div></section>
+<section id="space_6" class="sec">
+  <span class="tag">LE LIEU</span>
+  <h2 class="big" style="margin-bottom:34px">Votre Table Thaïe de Quartier</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Stationnement</h4><p style="font-size:0.88rem;color:#DDD">Gratuit après 18h et le dimanche</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Accès de Plain-Pied</h4><p style="font-size:0.88rem;color:#DDD">Salle au rez-de-chaussée et toilettes accessibles</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Tables Familiales</h4><p style="font-size:0.88rem;color:#DDD">Grandes tables rondes jusqu’à 12 personnes</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 18h22v10a10 10 0 0 1-10 10h-2A10 10 0 0 1 11 28z"/><path d="M33 21h3a4 4 0 0 1 0 8h-3"/><path d="M11 21 5 15"/><path d="M19 18v-4h6v4"/><path d="M22 14v-3"/></svg><h4 style="color:var(--light);margin-bottom:6px">Piquant à Votre Goût</h4><p style="font-size:0.88rem;color:#DDD">De doux à très épicé, tout est cuisiné minute</p></div>
+  </div>
+</section>
+<section id="location_6" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">Horaires et Adresse</h2>
+      <p><b>Adresse :</b> 2210 Sample Way, Seattle, WA 98103</p>
+      <p><b>Déjeuner:</b> lun–ven, 11h00 – 15h00</p>
+      <p><b>Dîner:</b> tous les jours, 17h00 – 22h00</p>
+      <p><b>Week-end:</b> ouvert toute la journée, 12h00 – 22h00</p>
+      <p><b>Téléphone :</b> (206) 555-0158</p>
+    </div>
+    <div>
+      <a href="tel:+12065550158" class="lb lb1">📞 Appeler le (206) 555-0158</a>
+      <span class="lb lb2" onclick="openMap()">📍 Itinéraire avec Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Dîners de Groupe et À Emporter</span>
+    </div>
+  </div>
+</section>
+<div class="credit">Site web d’exemple. Le restaurant, l’adresse et le numéro de téléphone sont fictifs ; les photos sont non contractuelles.<br>Photos de <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (licence gratuite) : <a href="https://www.pexels.com/photo/34723306/" target="_blank" rel="noopener">pad thai</a> · <a href="https://www.pexels.com/photo/31029754/" target="_blank" rel="noopener">green curry</a> · <a href="https://www.pexels.com/photo/19992964/" target="_blank" rel="noopener">red curry</a> · <a href="https://www.pexels.com/photo/12561886/" target="_blank" rel="noopener">tom yum</a> · <a href="https://www.pexels.com/photo/19856579/" target="_blank" rel="noopener">mango sticky rice</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+12065550158">📞 Appeler</a>
+  <span class="ab-line" onclick="openMap()">📍 Itinéraire</span>
+  <span class="ab-main" onclick="openPop()">Réserver</span>
+</div>
+<div id="pop_6" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Réserver une Table</h3>
+    <p class="mp">Indiquez-nous quand vous souhaitez venir, nous confirmerons rapidement.</p>
+    <label>Nom et téléphone</label>
+    <input type="text" placeholder="ex. Camille Martin / (206) 555-0199">
+    <label>Date et heure souhaitées</label>
+    <input type="text" placeholder="ex. samedi, 18h30">
+    <label>Nombre de personnes</label>
+    <select><option>2 – 4 personnes</option><option>5 – 8 personnes</option><option>9 – 12 personnes (table familiale)</option></select>
+    <div class="send" onclick="sendForm()">Envoyer la demande</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="de" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SAENG DAO</span><span class="ko">แสงดาว · THAI KITCHEN</span></a>
+  <div class="nav">
+    <a href="#story_7">Unsere Geschichte</a>
+    <a href="#menu_7">Speisekarte</a>
+    <a href="#space_7">Ambiente</a>
+    <a href="#location_7">Anfahrt</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Deutsch</span><span class="lc">DE</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="th" onclick="pickLang('th')">ภาษาไทย</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a class="on" lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Reservieren</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">AUS DEM WOK · AROMATISCH · BANGKOK-STIL</span>
+      <h1>Das Feuer des Woks, <br>die Wärme eines thailändischen Zuhauses</h1>
+      <p>Bangkoker Straßenküche und Familienrezepte in Fremont: <br>rauchiges Pad Thai, lange geköchelte Currys und ein Tom Yum, das wach macht.</p>
+      <div class="cta"><span class="b1" onclick="openPop()">Tisch reservieren</span><a class="b2" href="#menu_7">Zur Speisekarte</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">CURRYPASTE TÄGLICH FRISCH GESTAMPFT</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>Nudeln und Currys<span>★</span>Suppen und Desserts<span>★</span>SAENG DAO<span>★</span>Nudeln und Currys<span>★</span>Suppen und Desserts<span>★</span>SAENG DAO<span>★</span>Nudeln und Currys<span>★</span>Suppen und Desserts<span>★</span>SAENG DAO<span>★</span>Nudeln und Currys<span>★</span>Suppen und Desserts<span>★</span>SAENG DAO<span>★</span></div></div>
+<section id="story_7" class="sec">
+  <div><span class="tag">Unsere Geschichte</span><h2 class="big">Kräftige Aromen, herzlicher Empfang <br>und viel zum Teilen</h2><p class="t">Saeng Dao bedeutet auf Thai „Sternenlicht“. Unsere Familie hat es eröffnet, um das Essen der Nachtmärkte und des Familientisches in Bangkok zu teilen.</p><p class="t">Bestellen Sie ein paar Gerichte für den Tisch, sagen Sie uns, wie scharf Sie es mögen, und wir kümmern uns um den Rest.</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">CURRYPASTE TÄGLICH FRISCH GESTAMPFT</span><h3>Wir stampfen unsere Currypasten jeden Morgen im Steinmörser</h3><p>Zitronengras, Galgant und Kaffirlimette kommen jede Woche frisch, und jedes Pad Thai wird auf Bestellung im lodernden Wok geschwenkt.</p></div>
+</section>
+<section id="menu_7" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">SIGNATURE-GERICHTE</span><h2 class="big" style="margin-bottom:6px">Aus unserer Küche</h2><p class="hint">Tippen Sie auf eine Kategorie</p></div>
+    <div class="tabs">
+      <span id="t1_7" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 7.5 0 0 1-18 0z"/><path d="M6.5 12a5.5 3.6 0 0 1 11 0"/><path d="M9 21.5h6"/><path d="M15.5 2.5l-3 7"/><path d="M19.5 3l-4.5 6.5"/></svg>Nudeln und Currys</span>
+      <span id="t2_7" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>Suppen und Desserts</span>
+    </div>
+  </div>
+  <div id="m1_7"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34723306/pexels-photo-34723306.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Shrimp pad thai" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Pad Thai mit Garnelen</b><span class="sub">Aus dem Wok</span><p>Reisnudeln, Tigergarnelen, Tamarindensauce, Sojasprossen, Erdnüsse und Limette</p></div><div class="price">$18</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/31029754/pexels-photo-31029754.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Thai green curry" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Grünes Curry</b><span class="sub">Gaeng Keow Wan</span><p>Hähnchen, Thai-Aubergine und süßes Basilikum in hausgemachtem grünem Curry mit Kokosmilch</p></div><div class="price">$17</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/19992964/pexels-photo-19992964.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Thai red curry with rice" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Rotes Curry mit Jasminreis</b><span class="sub">Gaeng Daeng</span><p>Lange geköcheltes rotes Curry mit frischer Chili und Kräutern, dazu Jasminreis</p></div><div class="price">$17</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/34723306/pexels-photo-34723306.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Pad thai" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/31029754/pexels-photo-31029754.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Green curry" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Saeng-Dao-Festmahl für Zwei</b><span class="sub">Zum Teilen</span><p>Pad Thai, ein Curry nach Wahl, Tom Yum und Mango-Klebreis zum Teilen</p></div><div class="price">$62<small>für zwei</small></div></div>
+    </div></div>
+    <div id="m2_7" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/12561886/pexels-photo-12561886.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tom yum soup with shrimp" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Tom Yum Goong</b><span class="sub">Scharf-sauer</span><p>Scharf-saure Garnelensuppe mit Zitronengras, Galgant, Limettenblatt und Pilzen</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/19856579/pexels-photo-19856579.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mango sticky rice" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Mango-Klebreis</b><span class="sub">Dessert</span><p>Reife Mango mit süßem Kokos-Klebreis und gesalzener Kokoscreme</p></div><div class="price">$10</div></div>
+      <div class="row"><div><b>Thai-Eistee</b><span class="sub">Cha Yen</span><p>Kräftig aufgebrühter Thai-Tee mit süßer Sahne, auf Eis</p></div><div class="price">$6</div></div>
+    </div></div>
+</div></section>
+<section id="space_7" class="sec">
+  <span class="tag">UNSER LOKAL</span>
+  <h2 class="big" style="margin-bottom:34px">Ihr thailändischer Tisch um die Ecke</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Parken an der Straße</h4><p style="font-size:0.88rem;color:#DDD">Ab 18 Uhr und sonntags ganztags gratis</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Stufenloser Zugang</h4><p style="font-size:0.88rem;color:#DDD">Gastraum im Erdgeschoss und barrierefreie Toiletten</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Familientische</h4><p style="font-size:0.88rem;color:#DDD">Große runde Tische für bis zu 12 Personen</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 18h22v10a10 10 0 0 1-10 10h-2A10 10 0 0 1 11 28z"/><path d="M33 21h3a4 4 0 0 1 0 8h-3"/><path d="M11 21 5 15"/><path d="M19 18v-4h6v4"/><path d="M22 14v-3"/></svg><h4 style="color:var(--light);margin-bottom:6px">Schärfe nach Wahl</h4><p style="font-size:0.88rem;color:#DDD">Von mild bis thailändisch scharf, alles frisch gekocht</p></div>
+  </div>
+</section>
+<section id="location_7" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">Öffnungszeiten &amp; Anfahrt</h2>
+      <p><b>Adresse:</b> 2210 Sample Way, Seattle, WA 98103</p>
+      <p><b>Mittag:</b> Mo–Fr, 11:00 – 15:00</p>
+      <p><b>Abend:</b> täglich, 17:00 – 22:00</p>
+      <p><b>Wochenende:</b> durchgehend 12:00 – 22:00</p>
+      <p><b>Telefon:</b> (206) 555-0158</p>
+    </div>
+    <div>
+      <a href="tel:+12065550158" class="lb lb1">📞 Anrufen: (206) 555-0158</a>
+      <span class="lb lb2" onclick="openMap()">📍 Route in Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Gruppenessen und Bestellungen zum Mitnehmen</span>
+    </div>
+  </div>
+</section>
+<div class="credit">Beispiel-Website. Restaurant, Adresse und Telefonnummer sind fiktiv, die Fotos dienen nur zur Illustration.<br>Food-Fotos von <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (freie Lizenz): <a href="https://www.pexels.com/photo/34723306/" target="_blank" rel="noopener">pad thai</a> · <a href="https://www.pexels.com/photo/31029754/" target="_blank" rel="noopener">green curry</a> · <a href="https://www.pexels.com/photo/19992964/" target="_blank" rel="noopener">red curry</a> · <a href="https://www.pexels.com/photo/12561886/" target="_blank" rel="noopener">tom yum</a> · <a href="https://www.pexels.com/photo/19856579/" target="_blank" rel="noopener">mango sticky rice</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+12065550158">📞 Anrufen</a>
+  <span class="ab-line" onclick="openMap()">📍 Route</span>
+  <span class="ab-main" onclick="openPop()">Reservieren</span>
+</div>
+<div id="pop_7" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Tisch reservieren</h3>
+    <p class="mp">Sagen Sie uns, wann Sie kommen möchten, und wir bestätigen Ihre Reservierung umgehend.</p>
+    <label>Name &amp; Telefon</label>
+    <input type="text" placeholder="z. B. Anna Schmidt / (206) 555-0199">
+    <label>Wunschdatum &amp; Uhrzeit</label>
+    <input type="text" placeholder="z. B. Samstag, 18:30">
+    <label>Personenzahl</label>
+    <select><option>2 – 4 Personen</option><option>5 – 8 Personen</option><option>9 – 12 Personen (Familientisch)</option></select>
+    <div class="send" onclick="sendForm()">Anfrage senden</div>
+  </div>
+</div>
+</div>
+<script>
+  var C = {"codes": ["en", "th", "es", "zh", "ko", "ja", "fr", "de"], "idx": {"en": 0, "th": 1, "es": 2, "zh": 3, "ko": 4, "ja": 5, "fr": 6, "de": 7}, "T": {"en": "Saeng Dao | Thai Kitchen", "th": "แสงดาว | ครัวไทย", "es": "Saeng Dao | Cocina Tailandesa", "zh": "Saeng Dao 星光泰厨 | 泰式料理", "ko": "쌩다오 | 타이 키친", "ja": "セーンダーオ | タイキッチン", "fr": "Saeng Dao | Cuisine Thaïe", "de": "Saeng Dao | Thailändische Küche"}, "AL": {"en": "Thank you! Your request has been received. We will contact you shortly to confirm.", "th": "ขอบคุณค่ะ เราได้รับคำขอจองของคุณแล้ว ทางร้านจะติดต่อกลับเพื่อยืนยันโดยเร็วที่สุด", "es": "¡Gracias! Recibimos tu solicitud. Te contactaremos en breve para confirmar.", "zh": "感谢您的预订！我们已收到您的请求，将尽快与您联系确认。", "ko": "예약 문의가 접수되었습니다! 확인 후 연락드리겠습니다.", "ja": "ありがとうございます。ご予約リクエストを受け付けました。確認のため、折り返しご連絡いたします。", "fr": "Merci ! Nous avons bien reçu votre demande. Nous vous recontactons très vite pour la confirmer.", "de": "Vielen Dank! Ihre Anfrage ist eingegangen. Wir melden uns in Kürze zur Bestätigung."}, "AD": {"en": "2210 Sample Way, Seattle, WA 98103", "th": "2210 Sample Way, Seattle, WA 98103", "es": "2210 Sample Way, Seattle, WA 98103", "zh": "2210 Sample Way, Seattle, WA 98103", "ko": "2210 Sample Way, Seattle, WA 98103", "ja": "2210 Sample Way, Seattle, WA 98103", "fr": "2210 Sample Way, Seattle, WA 98103", "de": "2210 Sample Way, Seattle, WA 98103"}};
+  var CUR = 0;
+  function $i(id) { return document.getElementById(id + (CUR ? '_' + CUR : '')); }
+  function openPop() { $i('pop').style.display = 'flex'; }
+  function closePop() { $i('pop').style.display = 'none'; }
+  function code() { return C.codes[CUR]; }
+  function sendForm() { alert(C.AL[code()]); closePop(); }
+  function showTab(n) {
+    $i('m1').style.display = (n === 1) ? 'block' : 'none';
+    $i('m2').style.display = (n === 2) ? 'block' : 'none';
+    $i('t1').className = (n === 1) ? 'tab on' : 'tab';
+    $i('t2').className = (n === 2) ? 'tab on' : 'tab';
+  }
+  function openNaver() {
+    window.open('https://map.naver.com/p/search/' + encodeURIComponent(C.AD[code()]), '_blank');
+  }
+  function openMap() {
+    window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.AD[code()]), '_blank');
+  }
+  function closeMenus() {
+    var o = document.querySelectorAll('.lang.open');
+    for (var i = 0; i < o.length; i++) { o[i].classList.remove('open'); }
+  }
+  function langMenu(e, el) {
+    e.stopPropagation();
+    var p = el.parentNode, was = p.classList.contains('open');
+    closeMenus();
+    if (!was) { p.classList.add('open'); }
+  }
+  document.addEventListener('click', closeMenus);
+  function setLang(c) {
+    if (!(c in C.idx)) { c = C.codes[0]; }
+    CUR = C.idx[c];
+    var els = document.querySelectorAll('.L');
+    for (var i = 0; i < els.length; i++) { els[i].hidden = (els[i].getAttribute('data-l') !== c); }
+    document.documentElement.lang = c;
+    document.title = C.T[c];
+  }
+  function pickLang(c) {
+    var y = window.scrollY;
+    closeMenus();
+    setLang(c);
+    window.scrollTo(0, y);
+    try { localStorage.setItem('site-lang', c); } catch (e) {}
+  }
+  function detect() {
+    var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < ls.length; i++) {
+      var l = String(ls[i]).toLowerCase(), p = l.split('-')[0];
+      if (p === 'zh') {
+        var trad = /hant|tw|hk|mo/.test(l);
+        var pref = trad ? ['zh-Hant', 'zh'] : ['zh', 'zh-Hant'];
+        for (var k = 0; k < 2; k++) { if (pref[k] in C.idx) { return pref[k]; } }
+      } else {
+        for (var j = 0; j < C.codes.length; j++) { if (C.codes[j].split('-')[0] === p) { return C.codes[j]; } }
+      }
+    }
+    return C.codes[0];
+  }
+  (function () {
+    var s = null;
+    try { s = localStorage.getItem('site-lang'); } catch (e) {}
+    setLang(s && (s in C.idx) ? s : detect());
+  })();
+</script>
+</body>
+</html>

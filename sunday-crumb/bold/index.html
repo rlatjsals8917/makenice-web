@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunday Crumb | All-Day Brunch & Bakery</title>
+<meta name="description" content="All-day brunch, specialty coffee and pastries baked fresh every morning in San Francisco. Come hungry.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-jp@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-jp@5/700.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block}
+  header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:14px 5%}
+  .nav{display:flex;gap:22px;align-items:center}
+  .nav>a{text-decoration:none;color:inherit}
+  .logo{text-decoration:none;color:inherit;display:inline-flex;flex-direction:column;line-height:1}
+  .btn-dark{cursor:pointer;display:inline-block;white-space:nowrap}
+  h1,h2,h3,h4,.row b{font-family:var(--fh)}
+  .tab{cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+  .tab-ico{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .row b{display:block}
+  .thumb{object-fit:cover;flex-shrink:0;background:var(--soft)}
+  .thumb.combo{position:relative;overflow:hidden}
+  .thumb.combo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .thumb.combo img.right{clip-path:polygon(58% 0,100% 0,100% 100%,42% 100%);transition:clip-path .35s ease}
+  .thumb.combo::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 49.3%,#fff 49.6%,#fff 50.4%,transparent 50.7%);transition:opacity .25s;pointer-events:none}
+  .thumb.combo:hover::after{opacity:0}
+  .combo .zone{position:absolute;top:0;bottom:0;width:50%;z-index:3;cursor:pointer}
+  .combo .zl{left:0}.combo .zr{right:0}
+  .combo .zl:hover~img.right{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}
+  .combo .zr:hover~img.right{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  .picto{width:44px;height:44px;display:block;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .hrs p{margin-bottom:6px}
+  .box h4,.box p{color:inherit!important}
+  .box p{opacity:.78}
+  .lb{display:block;text-align:center;padding:13px;text-decoration:none;font-weight:700;margin-bottom:10px;cursor:pointer}
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:999;align-items:center;justify-content:center}
+  .modal-in{width:90%;max-width:400px;padding:28px;position:relative}
+  .modal-in .x{position:absolute;top:10px;right:16px;font-size:1.6rem;cursor:pointer;line-height:1}
+  .modal-in h3{margin-bottom:6px;font-size:1.35rem}
+  .modal-in .mp{font-size:.86rem;opacity:.75;margin-bottom:16px}
+  .modal-in label{display:block;font-size:.82rem;font-weight:700;margin-bottom:4px}
+  .modal-in input,.modal-in select{width:100%;padding:11px;margin-bottom:14px;font:inherit;font-size:.95rem}
+  .send{display:block;text-align:center;cursor:pointer;padding:14px;font-weight:700}
+  .credit{text-align:center;font-size:.72rem;padding:26px 20px 34px;line-height:1.7}
+  .credit a{color:inherit}
+  .actionbar{display:none}
+  @media(max-width:768px){
+    .nav>a{display:none}
+    .actionbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:150;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+    .actionbar a,.actionbar span{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 4px;font-weight:700;font-size:.88rem;text-decoration:none;cursor:pointer}
+    body{padding-bottom:72px}
+  }
+  :root{--bg:#FFF4DE;--text:#151515;--dark:#151515;--accent:#FF3E7F;--yel:#FFD23F;--teal:#00A19A;--ora:#FF6B1A;--line:#151515;--soft:#FFE7B3}
+  header{background:var(--yel);border-bottom:3px solid var(--text)}
+  .logo{background:var(--text);color:var(--yel);padding:8px 14px;transform:rotate(-2deg)}
+  .logo .en{font-family:var(--fh);font-size:1.3rem;letter-spacing:1.5px;text-transform:uppercase}
+  .logo .ko{font-size:.6rem;letter-spacing:2px;margin-top:3px;color:#fff}
+  .nav>a{font-weight:800;text-transform:uppercase;font-size:.86rem;letter-spacing:.5px}
+  .btn-dark{background:var(--accent);color:#fff;padding:10px 18px;font-weight:800;border:3px solid var(--text);box-shadow:4px 4px 0 var(--text);text-transform:uppercase;font-size:.88rem}
+  .lang-btn{border:3px solid var(--text)!important;border-radius:0!important}
+  .hero{padding:110px 5% 70px;background:var(--teal);color:#fff;position:relative;overflow:hidden;border-bottom:3px solid var(--text)}
+  .hero::before{content:"";position:absolute;right:-120px;top:-120px;width:460px;height:460px;border-radius:50%;background:var(--ora);opacity:.9}
+  .hero .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;position:relative}
+  .tag{display:inline-block;background:var(--yel);color:var(--text);font-weight:900;padding:6px 12px;border:3px solid var(--text);transform:rotate(-2deg);font-size:.8rem;letter-spacing:1px}
+  .hero h1{font-size:4.6rem;line-height:.98;text-transform:uppercase;margin:22px 0 20px;letter-spacing:.5px;text-shadow:4px 4px 0 var(--text)}
+  .hero p{font-size:1.1rem;max-width:520px;margin-bottom:30px;font-weight:500}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .b1,.b2{padding:15px 26px;font-weight:900;border:3px solid var(--text);box-shadow:5px 5px 0 var(--text);cursor:pointer;text-transform:uppercase;text-decoration:none;transition:transform .12s,box-shadow .12s}
+  .b1{background:var(--accent);color:#fff}.b2{background:#fff;color:var(--text)}
+  .b1:hover,.b2:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--text)}
+  .pic{position:relative}
+  .pic .ph{aspect-ratio:4/5;background:url('https://images.pexels.com/photos/2147490/pexels-photo-2147490.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover;border:4px solid var(--text);box-shadow:10px 10px 0 var(--text);transform:rotate(2.5deg)}
+  .burst{position:absolute;left:-40px;bottom:-30px;width:150px;height:150px;background:#111;isolation:isolate;word-break:keep-all;line-height:1.25;color:var(--text);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:.8rem;padding:24px;clip-path:polygon(50% 0,61% 13%,77% 6%,80% 22%,96% 24%,90% 39%,100% 50%,90% 61%,96% 76%,80% 78%,77% 94%,61% 87%,50% 100%,39% 87%,23% 94%,20% 78%,4% 76%,10% 61%,0 50%,10% 39%,4% 24%,20% 22%,23% 6%,39% 13%);transform:rotate(-8deg)}
+  .burst::before{content:"";position:absolute;inset:6px;background:var(--yel);clip-path:polygon(50% 0,61% 13%,77% 6%,80% 22%,96% 24%,90% 39%,100% 50%,90% 61%,96% 76%,80% 78%,77% 94%,61% 87%,50% 100%,39% 87%,23% 94%,20% 78%,4% 76%,10% 61%,0 50%,10% 39%,4% 24%,20% 22%,23% 6%,39% 13%);z-index:-1}
+  .marquee{background:var(--text);color:var(--yel);overflow:hidden;white-space:nowrap;border-bottom:3px solid var(--text);padding:12px 0}
+  .marquee div{display:inline-block;font-family:var(--fh);font-size:1.5rem;text-transform:uppercase;letter-spacing:1px;animation:mq 22s linear infinite}
+  .marquee span{margin:0 22px;color:var(--accent)}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.marquee div{animation:none}}
+  .sec{max-width:1180px;margin:0 auto;padding:80px 5%}
+  .big{font-size:3.2rem;text-transform:uppercase;line-height:1;margin:14px 0 20px;letter-spacing:.5px}
+  #story{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .blk{background:var(--text);color:#fff;padding:36px;border:3px solid var(--text);box-shadow:10px 10px 0 var(--accent)}
+  .blk h3{font-size:2rem;text-transform:uppercase;line-height:1.05;margin:16px 0 12px;color:var(--yel)}
+  #story p.t{font-size:1.05rem;margin-bottom:12px;font-weight:500}
+  .yel{background:var(--yel);border-top:3px solid var(--text);border-bottom:3px solid var(--text)}
+  .mtop{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+  .hint{font-weight:700;font-size:.9rem}
+  .tabs{display:flex;gap:12px;flex-wrap:wrap}
+  .tab{padding:12px 20px;background:#fff;border:3px solid var(--text);font-weight:900;text-transform:uppercase;font-size:.9rem;box-shadow:4px 4px 0 var(--text)}
+  .tab.on{background:var(--accent);color:#fff}
+  .mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .row{display:grid;grid-template-columns:130px 1fr;grid-template-rows:auto auto;column-gap:18px;background:#fff;border:3px solid var(--text);box-shadow:6px 6px 0 var(--text);padding:14px;transition:transform .15s}
+  .row:hover{transform:rotate(-.6deg) scale(1.01)}
+  .row .thumb{width:130px;height:130px;grid-row:1/3;border:3px solid var(--text)}
+  .row:not(:has(.thumb))>div{grid-column:1/3}
+  .row b{font-size:1.4rem;text-transform:uppercase;line-height:1.05;letter-spacing:.3px}
+  .row .sub{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:.72rem;padding:3px 8px;margin-top:6px;text-transform:uppercase;letter-spacing:.5px}
+  .row p{font-size:.9rem;margin-top:8px}
+  .price{font-family:var(--fh);font-size:2rem;color:var(--accent);align-self:end;line-height:1;margin-top:8px}
+  .price small{font-family:var(--fb);font-size:.75rem;color:var(--text);font-weight:800;margin-left:6px;text-transform:uppercase}
+  #space .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .box{padding:28px 20px;border:3px solid var(--text);box-shadow:6px 6px 0 var(--text);color:#fff}
+  .box:nth-child(1){background:var(--accent)}.box:nth-child(2){background:var(--teal)}.box:nth-child(3){background:var(--ora)}.box:nth-child(4){background:var(--text);color:var(--yel)}
+  .box .picto{stroke:currentColor;margin-bottom:14px;width:48px;height:48px;stroke-width:3}
+  .box h4{font-size:1.4rem;text-transform:uppercase;line-height:1.05;margin-bottom:8px}
+  .box p{font-size:.88rem;font-weight:500}
+  .loc{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;background:#fff;border:3px solid var(--text);box-shadow:10px 10px 0 var(--teal);padding:36px}
+  .hrs{font-weight:500}
+  .lb{border:3px solid var(--text);box-shadow:4px 4px 0 var(--text);text-transform:uppercase;background:var(--yel);color:var(--text)}
+  .lb2{background:var(--teal);color:#fff}.lb3{background:var(--accent);color:#fff}
+  .credit{font-weight:500}
+  .modal-in{background:#fff;border:4px solid var(--text);box-shadow:10px 10px 0 var(--accent)}
+  .modal-in h3{text-transform:uppercase;font-size:1.8rem}
+  .modal-in input,.modal-in select{border:3px solid var(--text)}
+  .send{background:var(--accent);color:#fff;border:3px solid var(--text);text-transform:uppercase}
+  .actionbar{background:var(--yel);border-top:3px solid var(--text)}
+  .actionbar a,.actionbar span{border:2px solid var(--text)}
+  .ab-line{background:#fff;color:var(--text)}.ab-main{background:var(--accent);color:#fff}
+  @media(max-width:900px){.hero .in{grid-template-columns:1fr;gap:34px}.pic{order:-1;width:100%;max-width:420px;margin:0 auto}.pic .ph{aspect-ratio:4/3}.hero{padding-top:96px}#story{grid-template-columns:1fr}#space .grid4{grid-template-columns:1fr 1fr}.loc{grid-template-columns:1fr}}
+  @media(max-width:768px){.hero h1{font-size:2.9rem}.hero br{display:none}.big{font-size:2.3rem}.mgrid{grid-template-columns:1fr}.burst{left:-10px;width:120px;height:120px;font-size:.66rem}.burst::before{inset:5px}}
+  @media(max-width:480px){.logo .ko{display:none}.logo .en{font-size:1.15rem!important;letter-spacing:1px!important}.row{grid-template-columns:96px 1fr}.row .thumb{width:96px;height:96px}.row b{font-size:1.15rem}.price{font-size:1.6rem}#space .grid4{grid-template-columns:1fr}}
+
+  .L[hidden]{display:none!important}
+  .L[data-l="en"]{--fb:'Rubik','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Impact',sans-serif;--fs:'Rubik',sans-serif;font-family:var(--fb)}
+  .L[data-l="es"]{--fb:'Rubik','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Impact',sans-serif;--fs:'Rubik',sans-serif;font-family:var(--fb)}
+  .L[data-l="zh"]{--fb:'Rubik','Noto Sans SC','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Noto Serif SC','Impact',sans-serif;--fs:'Rubik','Noto Serif SC',sans-serif;font-family:var(--fb)}
+  .L[data-l="zh"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="zh"] .hero br{display:inline}.L[data-l="zh"] .hero h1{font-size:1.5rem}.L[data-l="zh"] .hero p{font-size:0.92rem}}
+  .L[data-l="ko"]{--fb:'Rubik','Noto Sans KR','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Noto Serif KR','Impact',sans-serif;--fs:'Rubik','Noto Serif KR',sans-serif;font-family:var(--fb)}
+  .L[data-l="ko"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="ko"] .hero br{display:inline}.L[data-l="ko"] .hero h1{font-size:1.5rem}.L[data-l="ko"] .hero p{font-size:0.92rem}}
+  .L[data-l="ja"]{--fb:'Rubik','Noto Sans JP','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Noto Serif JP','Impact',sans-serif;--fs:'Rubik','Noto Serif JP',sans-serif;font-family:var(--fb)}
+  .L[data-l="ja"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="ja"] .hero br{display:inline}.L[data-l="ja"] .hero h1{font-size:1.5rem}.L[data-l="ja"] .hero p{font-size:0.92rem}}
+  .L[data-l="fr"]{--fb:'Rubik','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Impact',sans-serif;--fs:'Rubik',sans-serif;font-family:var(--fb)}
+  .L[data-l="de"]{--fb:'Rubik','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Impact',sans-serif;--fs:'Rubik',sans-serif;font-family:var(--fb)}
+  .lang{position:relative}
+  .lang-btn{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--dark);font-weight:bold;font-size:0.85rem;cursor:pointer;white-space:nowrap;user-select:none;transition:background .2s}
+  .lang-btn:hover,.lang.open .lang-btn{background:var(--soft)}
+  .lang-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;flex-shrink:0}
+  .lang-btn .car{font-size:0.65rem;opacity:.6}
+  .lang-btn .lc{display:none}
+  .lang-menu{display:none;position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.16);padding:6px;min-width:170px;z-index:300;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+  .lang.open .lang-menu{display:block}
+  .lang-menu a{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:9px;color:#2A2622;font-size:0.92rem;cursor:pointer;white-space:nowrap;text-decoration:none}
+  .lang-menu a:hover{background:var(--soft)}
+  .lang-menu a.on{font-weight:bold;background:var(--soft)}
+  .lang-menu a.on::after{content:"✓";color:var(--accent)}
+  @media(max-width:480px){.nav{gap:6px}.lang-btn{padding:7px 9px;font-size:0.76rem}.lang-btn svg{display:none}.lang-btn .ln{display:none}.lang-btn .lc{display:inline}}
+  @media(max-width:480px){.logo{flex-shrink:1;min-width:0}.logo .en{white-space:nowrap;font-size:0.82rem;letter-spacing:1.5px}.logo .ko{white-space:nowrap;font-size:0.56rem;letter-spacing:1px}header{gap:8px}.nav .btn-dark{white-space:nowrap}}
+  @media(max-width:360px){.logo .ko{display:none}}
+  @media(max-width:480px){.tabs{border-radius:22px}.tab{flex:1;justify-content:center;white-space:normal;text-align:center;line-height:1.25;border-radius:18px;padding:8px 10px}.tab-ico{display:none}}
+
+</style>
+</head>
+<body>
+<div class="L" data-l="en">
+<header>
+  <a href="#" class="logo"><span class="en">SUNDAY CRUMB</span><span class="ko">ALL-DAY CAFÉ</span></a>
+  <div class="nav">
+    <a href="#story">Our Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#space">The Space</a>
+    <a href="#location">Visit</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">English</span><span class="lc">EN</span><span class="car">▼</span></span><div class="lang-menu"><a class="on" lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Book a Table</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">ALL-DAY BRUNCH · SPECIALTY COFFEE · BAKERY</span>
+      <h1>Every day deserves <br>a slow Sunday morning</h1>
+      <p>Fluffy pancakes, perfectly poached eggs and pastries straight from our oven, <br>served all day in a sunny corner of the Mission.</p>
+      <div class="cta"><span class="b1" onclick="openPop()">Book a Table</span><a class="b2" href="#menu">View the Menu</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">BAKED FRESH AT 5 AM</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>All-Day Brunch<span>★</span>Coffee &amp; Pastries<span>★</span>SUNDAY CRUMB<span>★</span>All-Day Brunch<span>★</span>Coffee &amp; Pastries<span>★</span>SUNDAY CRUMB<span>★</span>All-Day Brunch<span>★</span>Coffee &amp; Pastries<span>★</span>SUNDAY CRUMB<span>★</span>All-Day Brunch<span>★</span>Coffee &amp; Pastries<span>★</span>SUNDAY CRUMB<span>★</span></div></div>
+<section id="story" class="sec">
+  <div><span class="tag">Our Story</span><h2 class="big">Come for the coffee, <br>stay for the second round</h2><p class="t">Sunday Crumb was inspired by the laneway cafés of Melbourne, where brunch is a ritual and the barista knows your order by your second visit.</p><p class="t">Bring your laptop on a weekday, your whole crew on the weekend, or your pup to our patio. There is always room for one more.</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">BAKED FRESH AT 5 AM</span><h3>Croissants laminated by hand over three days</h3><p>We bake in small batches all morning, roast our espresso blend locally and cook every egg to order. No shortcuts, no heat lamps.</p></div>
+</section>
+<section id="menu" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">SIGNATURE MENU</span><h2 class="big" style="margin-bottom:6px">What&#39;s Cooking</h2><p class="hint">Tap a category to explore the menu</p></div>
+    <div class="tabs">
+      <span id="t1" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a2 2 0 0 0 4 0V3"/><path d="M8 11v10"/><path d="M17 21V3c-2 1.5-3 4.5-3 8h3"/></svg>All-Day Brunch</span>
+      <span id="t2" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>Coffee &amp; Pastries</span>
+    </div>
+  </div>
+  <div id="m1"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/32520092/pexels-photo-32520092.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Eggs benedict with hollandaise" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Classic Eggs Benedict</b><span class="sub">House Favorite</span><p>Two poached eggs, honey-glazed ham and lemony hollandaise on a toasted English muffin</p></div><div class="price">$18</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37389028/pexels-photo-37389028.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Avocado toast with poached egg" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Smashed Avocado Toast</b><span class="sub">Plant-Forward</span><p>Sourdough, smashed avocado, poached egg, heirloom cherry tomatoes and chili flakes</p></div><div class="price">$16</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/7937526/pexels-photo-7937526.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Stack of pancakes with berries" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Buttermilk Pancakes</b><span class="sub">Sweet Stack</span><p>Three fluffy pancakes with fresh berries, whipped butter and real maple syrup</p></div><div class="price">$15</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/32520092/pexels-photo-32520092.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Eggs benedict" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/7937526/pexels-photo-7937526.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Pancakes" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Brunch Board for Two</b><span class="sub">Share It</span><p>Eggs Benedict and a pancake stack to share, with two coffees and fresh orange juice</p></div><div class="price">$44<small>serves two</small></div></div>
+    </div></div>
+    <div id="m2" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/33669421/pexels-photo-33669421.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Latte with latte art" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Signature Oat Latte</b><span class="sub">Specialty Coffee</span><p>Double shot of our seasonal blend with silky oat milk and a little cinnamon</p></div><div class="price">$6</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/30427445/pexels-photo-30427445.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Almond croissant with coffee" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Almond Croissant</b><span class="sub">From the Oven</span><p>Twice-baked butter croissant filled with almond frangipane and toasted almonds</p></div><div class="price">$6.50</div></div>
+      <div class="row"><div><b>Fresh Juices &amp; Teas</b><span class="sub">Cold-Pressed</span><p>Orange, green apple and ginger, or loose-leaf teas from a local blender</p></div><div class="price">from $5</div></div>
+    </div></div>
+</div></section>
+<section id="space" class="sec">
+  <span class="tag">OUR SPACE</span>
+  <h2 class="big" style="margin-bottom:34px">Your Sunny Neighborhood Café</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Easy Street Parking</h4><p style="font-size:0.88rem;color:#DDD">Plus bike racks right by the front door</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Step-Free Access</h4><p style="font-size:0.88rem;color:#DDD">Wide entrance, stroller and wheelchair friendly</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Group Brunch</h4><p style="font-size:0.88rem;color:#DDD">Long tables for up to 14 guests on weekends</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 18h26v10a10 10 0 0 1-10 10h-6A10 10 0 0 1 7 28z"/><path d="M33 21h3a5 5 0 0 1 0 10h-3"/><path d="M15 6c-2 3 2 5 0 8"/><path d="M22 6c-2 3 2 5 0 8"/><path d="M29 6c-2 3 2 5 0 8"/></svg><h4 style="color:var(--light);margin-bottom:6px">Dog-Friendly Patio</h4><p style="font-size:0.88rem;color:#DDD">Water bowls and treats for four-legged regulars</p></div>
+  </div>
+</section>
+<section id="location" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">Hours &amp; Location</h2>
+      <p><b>Address:</b> 77 Sample Lane, San Francisco, CA 94110</p>
+      <p><b>Weekdays:</b> Mon–Fri, 7:00 AM – 3:00 PM</p>
+      <p><b>Weekends:</b> Sat–Sun, 8:00 AM – 4:00 PM</p>
+      <p><b>Kitchen:</b> Brunch served all day until 30 minutes before close</p>
+      <p><b>Phone:</b> (415) 555-0123</p>
+    </div>
+    <div>
+      <a href="tel:+14155550123" class="lb lb1">📞 Call (415) 555-0123</a>
+      <span class="lb lb2" onclick="openMap()">📍 Get Directions on Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Group Brunch &amp; Catering Inquiry</span>
+    </div>
+  </div>
+</section>
+<div class="credit">Sample website design. The restaurant, address and phone number shown are fictional, and photos are for illustration only.<br>Food photography from <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (free license): <a href="https://www.pexels.com/photo/2147490/" target="_blank" rel="noopener">avocado toast spread</a> · <a href="https://www.pexels.com/photo/32520092/" target="_blank" rel="noopener">eggs benedict</a> · <a href="https://www.pexels.com/photo/4869424/" target="_blank" rel="noopener">brunch plate</a> · <a href="https://www.pexels.com/photo/37389028/" target="_blank" rel="noopener">avocado toast</a> · <a href="https://www.pexels.com/photo/7937526/" target="_blank" rel="noopener">pancakes</a> · <a href="https://www.pexels.com/photo/33669421/" target="_blank" rel="noopener">latte</a> · <a href="https://www.pexels.com/photo/30427445/" target="_blank" rel="noopener">croissant</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+14155550123">📞 Call</a>
+  <span class="ab-line" onclick="openMap()">📍 Directions</span>
+  <span class="ab-main" onclick="openPop()">Book a Table</span>
+</div>
+<div id="pop" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Book a Table</h3>
+    <p class="mp">Walk-ins are always welcome. For groups of 5 or more, let us know and we will save you a spot.</p>
+    <label>Name &amp; Phone</label>
+    <input type="text" placeholder="e.g. Jane Smith / (415) 555-0199">
+    <label>Preferred Date &amp; Time</label>
+    <input type="text" placeholder="e.g. Sunday, 10:30 AM">
+    <label>Party Size</label>
+    <select><option>1 – 4 guests</option><option>5 – 8 guests</option><option>9 – 14 guests (long table)</option></select>
+    <div class="send" onclick="sendForm()">Send Request</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="es" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SUNDAY CRUMB</span><span class="ko">CAFÉ TODO EL DÍA</span></a>
+  <div class="nav">
+    <a href="#story_1">Nuestra Historia</a>
+    <a href="#menu_1">Menú</a>
+    <a href="#space_1">El Café</a>
+    <a href="#location_1">Visítanos</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Español</span><span class="lc">ES</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a class="on" lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Reservar</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">BRUNCH TODO EL DÍA · CAFÉ DE ESPECIALIDAD · PANADERÍA</span>
+      <h1>Cada día merece <br>una mañana de domingo</h1>
+      <p>Hot cakes esponjosos, huevos pochados en su punto y pan recién salido del horno, <br>servidos todo el día en un rincón soleado del Mission.</p>
+      <div class="cta"><span class="b1" onclick="openPop()">Reservar Mesa</span><a class="b2" href="#menu_1">Ver el Menú</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">HORNEADO A LAS 5 AM</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>Brunch Todo el Día<span>★</span>Café y Panadería<span>★</span>SUNDAY CRUMB<span>★</span>Brunch Todo el Día<span>★</span>Café y Panadería<span>★</span>SUNDAY CRUMB<span>★</span>Brunch Todo el Día<span>★</span>Café y Panadería<span>★</span>SUNDAY CRUMB<span>★</span>Brunch Todo el Día<span>★</span>Café y Panadería<span>★</span>SUNDAY CRUMB<span>★</span></div></div>
+<section id="story_1" class="sec">
+  <div><span class="tag">Nuestra Historia</span><h2 class="big">Ven por el café, <br>quédate por la segunda ronda</h2><p class="t">Sunday Crumb se inspira en los cafés de Melbourne, donde el brunch es un ritual y el barista ya conoce tu pedido desde la segunda visita.</p><p class="t">Trae tu laptop entre semana, a toda tu familia el fin de semana o a tu perrito a la terraza. Siempre hay lugar para uno más.</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">HORNEADO A LAS 5 AM</span><h3>Croissants laminados a mano durante tres días</h3><p>Horneamos en tandas pequeñas toda la mañana, tostamos nuestro café con un tostador local y cocinamos cada huevo al momento.</p></div>
+</section>
+<section id="menu_1" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">NUESTRO MENÚ</span><h2 class="big" style="margin-bottom:6px">Lo Que Cocinamos</h2><p class="hint">Toca una categoría para ver el menú</p></div>
+    <div class="tabs">
+      <span id="t1_1" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a2 2 0 0 0 4 0V3"/><path d="M8 11v10"/><path d="M17 21V3c-2 1.5-3 4.5-3 8h3"/></svg>Brunch Todo el Día</span>
+      <span id="t2_1" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>Café y Panadería</span>
+    </div>
+  </div>
+  <div id="m1_1"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/32520092/pexels-photo-32520092.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Huevos benedictinos" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Huevos Benedictinos</b><span class="sub">El favorito</span><p>Dos huevos pochados, jamón glaseado con miel y salsa holandesa sobre muffin inglés tostado</p></div><div class="price">$18</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37389028/pexels-photo-37389028.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Pan con aguacate y huevo" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Pan con Aguacate</b><span class="sub">Vegetariano</span><p>Pan de masa madre, aguacate machacado, huevo pochado, tomates cherry y chile en hojuelas</p></div><div class="price">$16</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/7937526/pexels-photo-7937526.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Hot cakes con frutos rojos" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Hot Cakes de Buttermilk</b><span class="sub">Dulce</span><p>Tres hot cakes esponjosos con frutos rojos, mantequilla batida y miel de maple</p></div><div class="price">$15</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/32520092/pexels-photo-32520092.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Huevos benedictinos" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/7937526/pexels-photo-7937526.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Hot cakes" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Tabla de Brunch para Dos</b><span class="sub">Para compartir</span><p>Huevos benedictinos y hot cakes para compartir, con dos cafés y jugo de naranja natural</p></div><div class="price">$44<small>para dos</small></div></div>
+    </div></div>
+    <div id="m2_1" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/33669421/pexels-photo-33669421.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Latte con arte" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Latte de Avena de la Casa</b><span class="sub">Café de especialidad</span><p>Doble espresso de nuestra mezcla de temporada con leche de avena y un toque de canela</p></div><div class="price">$6</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/30427445/pexels-photo-30427445.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Croissant de almendra" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Croissant de Almendra</b><span class="sub">Del horno</span><p>Croissant de mantequilla horneado dos veces, relleno de crema de almendra</p></div><div class="price">$6.50</div></div>
+      <div class="row"><div><b>Jugos y Tés</b><span class="sub">Recién hechos</span><p>Naranja, manzana verde y jengibre, o tés a granel de una casa local</p></div><div class="price">desde $5</div></div>
+    </div></div>
+</div></section>
+<section id="space_1" class="sec">
+  <span class="tag">EL CAFÉ</span>
+  <h2 class="big" style="margin-bottom:34px">Tu Café Soleado del Barrio</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Estacionamiento en la Calle</h4><p style="font-size:0.88rem;color:#DDD">Y estacionamiento para bicicletas en la entrada</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Acceso sin Escalones</h4><p style="font-size:0.88rem;color:#DDD">Entrada amplia, apta para carriolas y sillas de ruedas</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Brunch en Grupo</h4><p style="font-size:0.88rem;color:#DDD">Mesas largas para hasta 14 personas los fines de semana</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 18h26v10a10 10 0 0 1-10 10h-6A10 10 0 0 1 7 28z"/><path d="M33 21h3a5 5 0 0 1 0 10h-3"/><path d="M15 6c-2 3 2 5 0 8"/><path d="M22 6c-2 3 2 5 0 8"/><path d="M29 6c-2 3 2 5 0 8"/></svg><h4 style="color:var(--light);margin-bottom:6px">Terraza Pet Friendly</h4><p style="font-size:0.88rem;color:#DDD">Agua y premios para los clientes de cuatro patas</p></div>
+  </div>
+</section>
+<section id="location_1" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">Horario y Ubicación</h2>
+      <p><b>Dirección:</b> 77 Sample Lane, San Francisco, CA 94110</p>
+      <p><b>Entre semana:</b> Lun–Vie, 7:00 – 15:00</p>
+      <p><b>Fin de semana:</b> Sáb–Dom, 8:00 – 16:00</p>
+      <p><b>Cocina:</b> Brunch todo el día hasta 30 minutos antes del cierre</p>
+      <p><b>Teléfono:</b> (415) 555-0123</p>
+    </div>
+    <div>
+      <a href="tel:+14155550123" class="lb lb1">📞 Llamar al (415) 555-0123</a>
+      <span class="lb lb2" onclick="openMap()">📍 Cómo llegar con Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Brunch en Grupo y Catering</span>
+    </div>
+  </div>
+</section>
+<div class="credit">Sitio web de muestra. El café, la dirección y el teléfono son ficticios; las fotos son solo ilustrativas.<br>Fotos de <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (licencia gratuita): <a href="https://www.pexels.com/photo/2147490/" target="_blank" rel="noopener">pan con aguacate</a> · <a href="https://www.pexels.com/photo/32520092/" target="_blank" rel="noopener">huevos benedictinos</a> · <a href="https://www.pexels.com/photo/4869424/" target="_blank" rel="noopener">brunch</a> · <a href="https://www.pexels.com/photo/37389028/" target="_blank" rel="noopener">aguacate</a> · <a href="https://www.pexels.com/photo/7937526/" target="_blank" rel="noopener">hot cakes</a> · <a href="https://www.pexels.com/photo/33669421/" target="_blank" rel="noopener">latte</a> · <a href="https://www.pexels.com/photo/30427445/" target="_blank" rel="noopener">croissant</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+14155550123">📞 Llamar</a>
+  <span class="ab-line" onclick="openMap()">📍 Ubicación</span>
+  <span class="ab-main" onclick="openPop()">Reservar</span>
+</div>
+<div id="pop_1" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Reservar Mesa</h3>
+    <p class="mp">Sin reservación también eres bienvenido. Para grupos de 5 o más, avísanos y te apartamos lugar.</p>
+    <label>Nombre y teléfono</label>
+    <input type="text" placeholder="ej. Ana García / (415) 555-0199">
+    <label>Fecha y hora</label>
+    <input type="text" placeholder="ej. domingo, 10:30">
+    <label>Número de personas</label>
+    <select><option>1 – 4 personas</option><option>5 – 8 personas</option><option>9 – 14 personas (mesa larga)</option></select>
+    <div class="send" onclick="sendForm()">Enviar solicitud</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="zh" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SUNDAY CRUMB</span><span class="ko">ALL-DAY CAFÉ</span></a>
+  <div class="nav">
+    <a href="#story_2">品牌故事</a>
+    <a href="#menu_2">菜单</a>
+    <a href="#space_2">用餐环境</a>
+    <a href="#location_2">到店指南</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">简体中文</span><span class="lc">中文</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a class="on" lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">预订</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">全日早午餐 · 精品咖啡 · 烘焙坊</span>
+      <h1>每一天，<br>都值得一个慢悠悠的周日早晨</h1>
+      <p>松软煎饼、完美水波蛋和刚出炉的酥皮点心，<br>在 Mission 区阳光满溢的角落全天供应。</p>
+      <div class="cta"><span class="b1" onclick="openPop()">在线订座</span><a class="b2" href="#menu_2">查看菜单</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">凌晨5点开始烘焙</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>全日早午餐<span>★</span>咖啡与烘焙<span>★</span>SUNDAY CRUMB<span>★</span>全日早午餐<span>★</span>咖啡与烘焙<span>★</span>SUNDAY CRUMB<span>★</span>全日早午餐<span>★</span>咖啡与烘焙<span>★</span>SUNDAY CRUMB<span>★</span>全日早午餐<span>★</span>咖啡与烘焙<span>★</span>SUNDAY CRUMB<span>★</span></div></div>
+<section id="story_2" class="sec">
+  <div><span class="tag">品牌故事</span><h2 class="big">为咖啡而来，<br>为第二轮留下</h2><p class="t">Sunday Crumb 的灵感来自墨尔本的巷弄咖啡馆：早午餐是一种仪式，第二次来咖啡师就记得你的口味。</p><p class="t">平日带上电脑，周末带上全家，或带着狗狗坐露台。这里永远多留一个位子。</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">凌晨5点开始烘焙</span><h3>可颂需要三天，全程手工开酥</h3><p>我们整个早上小批量烘焙，与本地烘豆坊合作拼配咖啡，每颗鸡蛋都现点现做。</p></div>
+</section>
+<section id="menu_2" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">招牌菜单</span><h2 class="big" style="margin-bottom:6px">今日菜单</h2><p class="hint">点击分类查看菜单</p></div>
+    <div class="tabs">
+      <span id="t1_2" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a2 2 0 0 0 4 0V3"/><path d="M8 11v10"/><path d="M17 21V3c-2 1.5-3 4.5-3 8h3"/></svg>全日早午餐</span>
+      <span id="t2_2" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>咖啡与烘焙</span>
+    </div>
+  </div>
+  <div id="m1_2"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/32520092/pexels-photo-32520092.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Eggs benedict with hollandaise" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>经典班尼迪克蛋</b><span class="sub">招牌人气</span><p>两颗水波蛋、蜂蜜火腿与柠檬荷兰酱，配烤英式松饼</p></div><div class="price">$18</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37389028/pexels-photo-37389028.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Avocado toast with poached egg" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>牛油果吐司</b><span class="sub">蔬食之选</span><p>酸种面包、牛油果泥、水波蛋、传家宝小番茄与辣椒碎</p></div><div class="price">$16</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/7937526/pexels-photo-7937526.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Stack of pancakes with berries" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>酪乳松饼</b><span class="sub">甜蜜叠叠</span><p>三片松软煎饼，配新鲜莓果、打发黄油与纯枫糖浆</p></div><div class="price">$15</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/32520092/pexels-photo-32520092.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Eggs benedict" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/7937526/pexels-photo-7937526.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Pancakes" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>双人早午餐拼盘</b><span class="sub">分享装</span><p>班尼迪克蛋与松饼一同分享，配两杯咖啡与鲜榨橙汁</p></div><div class="price">$44<small>两人份</small></div></div>
+    </div></div>
+    <div id="m2_2" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/33669421/pexels-photo-33669421.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Latte with latte art" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>招牌燕麦拿铁</b><span class="sub">精品咖啡</span><p>当季拼配双份浓缩，加入丝滑燕麦奶与少许肉桂</p></div><div class="price">$6</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/30427445/pexels-photo-30427445.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Almond croissant with coffee" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>杏仁可颂</b><span class="sub">新鲜出炉</span><p>二次烘烤的黄油可颂，夹入杏仁奶油与烤杏仁片</p></div><div class="price">$6.50</div></div>
+      <div class="row"><div><b>鲜榨果汁与茶</b><span class="sub">冷压鲜榨</span><p>橙汁、青苹果姜汁，或本地调配的散叶茶</p></div><div class="price">$5起</div></div>
+    </div></div>
+</div></section>
+<section id="space_2" class="sec">
+  <span class="tag">用餐环境</span>
+  <h2 class="big" style="margin-bottom:34px">街坊里的阳光咖啡馆</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">路边停车方便</h4><p style="font-size:0.88rem;color:#DDD">门口还设有自行车停放架</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">无障碍通行</h4><p style="font-size:0.88rem;color:#DDD">宽敞入口，婴儿车与轮椅均可通行</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">团体早午餐</h4><p style="font-size:0.88rem;color:#DDD">周末长桌最多可坐14位</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 18h26v10a10 10 0 0 1-10 10h-6A10 10 0 0 1 7 28z"/><path d="M33 21h3a5 5 0 0 1 0 10h-3"/><path d="M15 6c-2 3 2 5 0 8"/><path d="M22 6c-2 3 2 5 0 8"/><path d="M29 6c-2 3 2 5 0 8"/></svg><h4 style="color:var(--light);margin-bottom:6px">宠物友好露台</h4><p style="font-size:0.88rem;color:#DDD">为四脚常客准备了水碗和零食</p></div>
+  </div>
+</section>
+<section id="location_2" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">营业时间与地址</h2>
+      <p><b>地址：</b> 77 Sample Lane, San Francisco, CA 94110</p>
+      <p><b>平日:</b> 周一至周五 7:00 – 15:00</p>
+      <p><b>周末:</b> 周六、周日 8:00 – 16:00</p>
+      <p><b>厨房:</b> 早午餐全天供应，至打烊前30分钟</p>
+      <p><b>电话：</b> (415) 555-0123</p>
+    </div>
+    <div>
+      <a href="tel:+14155550123" class="lb lb1">📞 致电订座 (415) 555-0123</a>
+      <span class="lb lb2" onclick="openMap()">📍 在 Google 地图中查看路线</span>
+      <span class="lb lb3" onclick="openPop()">团体早午餐与外烩咨询</span>
+    </div>
+  </div>
+</section>
+<div class="credit">本网站为示例设计，餐厅名称、地址和电话均为虚构，图片仅供参考。<br>美食图片来自 <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a>（免费授权）： <a href="https://www.pexels.com/photo/2147490/" target="_blank" rel="noopener">avocado toast spread</a> · <a href="https://www.pexels.com/photo/32520092/" target="_blank" rel="noopener">eggs benedict</a> · <a href="https://www.pexels.com/photo/4869424/" target="_blank" rel="noopener">brunch plate</a> · <a href="https://www.pexels.com/photo/37389028/" target="_blank" rel="noopener">avocado toast</a> · <a href="https://www.pexels.com/photo/7937526/" target="_blank" rel="noopener">pancakes</a> · <a href="https://www.pexels.com/photo/33669421/" target="_blank" rel="noopener">latte</a> · <a href="https://www.pexels.com/photo/30427445/" target="_blank" rel="noopener">croissant</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+14155550123">📞 致电</a>
+  <span class="ab-line" onclick="openMap()">📍 导航</span>
+  <span class="ab-main" onclick="openPop()">预订</span>
+</div>
+<div id="pop_2" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>在线订座</h3>
+    <p class="mp">随时欢迎直接到店。5位以上请提前告知，我们为您留位。</p>
+    <label>姓名及电话</label>
+    <input type="text" placeholder="例： 王小明 / (415) 555-0199">
+    <label>希望到店日期和时间</label>
+    <input type="text" placeholder="例： 周日 上午10:30">
+    <label>用餐人数</label>
+    <select><option>1 – 4 位</option><option>5 – 8 位</option><option>9 – 14 位（长桌）</option></select>
+    <div class="send" onclick="sendForm()">提交预订</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="ko" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SUNDAY CRUMB</span><span class="ko">ALL-DAY CAFÉ</span></a>
+  <div class="nav">
+    <a href="#story_3">스토리</a>
+    <a href="#menu_3">메뉴</a>
+    <a href="#space_3">매장 안내</a>
+    <a href="#location_3">오시는 길</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">한국어</span><span class="lc">한국어</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a class="on" lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">예약하기</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">올데이 브런치 · 스페셜티 커피 · 베이커리</span>
+      <h1>매일이<br>느긋한 일요일 아침처럼</h1>
+      <p>폭신한 팬케이크, 완벽한 수란, 오븐에서 막 나온 페이스트리를<br>미션 지구의 햇살 가득한 코너에서 하루 종일 즐기세요.</p>
+      <div class="cta"><span class="b1" onclick="openPop()">테이블 예약하기</span><a class="b2" href="#menu_3">메뉴 보기</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">새벽 5시부터 굽습니다</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>올데이 브런치<span>★</span>커피 & 페이스트리<span>★</span>SUNDAY CRUMB<span>★</span>올데이 브런치<span>★</span>커피 & 페이스트리<span>★</span>SUNDAY CRUMB<span>★</span>올데이 브런치<span>★</span>커피 & 페이스트리<span>★</span>SUNDAY CRUMB<span>★</span>올데이 브런치<span>★</span>커피 & 페이스트리<span>★</span>SUNDAY CRUMB<span>★</span></div></div>
+<section id="story_3" class="sec">
+  <div><span class="tag">스토리</span><h2 class="big">커피 마시러 왔다가<br>한 잔 더 하게 되는 곳</h2><p class="t">선데이 크럼은 멜버른 골목 카페에서 영감을 받았습니다. 브런치가 일상의 의식이고, 두 번째 방문이면 바리스타가 내 주문을 기억하는 곳이죠.</p><p class="t">평일엔 노트북과 함께, 주말엔 친구들과, 강아지와는 테라스에서. 언제나 한 자리 더 있습니다.</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">새벽 5시부터 굽습니다</span><h3>크루아상은 사흘 동안 손으로 접어 만듭니다</h3><p>아침 내내 소량씩 굽고, 에스프레소 블렌드는 동네 로스터리와 함께 볶으며, 달걀 요리는 모두 주문 즉시 만듭니다.</p></div>
+</section>
+<section id="menu_3" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">SIGNATURE MENU</span><h2 class="big" style="margin-bottom:6px">오늘의 메뉴</h2><p class="hint">카테고리를 눌러 메뉴를 확인해 보세요</p></div>
+    <div class="tabs">
+      <span id="t1_3" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a2 2 0 0 0 4 0V3"/><path d="M8 11v10"/><path d="M17 21V3c-2 1.5-3 4.5-3 8h3"/></svg>올데이 브런치</span>
+      <span id="t2_3" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>커피 & 페이스트리</span>
+    </div>
+  </div>
+  <div id="m1_3"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/32520092/pexels-photo-32520092.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Eggs benedict with hollandaise" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>클래식 에그 베네딕트</b><span class="sub">하우스 인기 메뉴</span><p>수란 두 개, 허니 글레이즈 햄, 레몬 홀랜다이즈를 구운 잉글리시 머핀 위에</p></div><div class="price">$18</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37389028/pexels-photo-37389028.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Avocado toast with poached egg" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>아보카도 토스트</b><span class="sub">채식 메뉴</span><p>사워도우, 으깬 아보카도, 수란, 에어룸 방울토마토와 칠리 플레이크</p></div><div class="price">$16</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/7937526/pexels-photo-7937526.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Stack of pancakes with berries" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>버터밀크 팬케이크</b><span class="sub">달콤한 한 접시</span><p>폭신한 팬케이크 세 장에 생과일, 휘핑 버터, 메이플 시럽</p></div><div class="price">$15</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/32520092/pexels-photo-32520092.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Eggs benedict" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/7937526/pexels-photo-7937526.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Pancakes" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>2인 브런치 보드</b><span class="sub">함께 나눠요</span><p>에그 베네딕트와 팬케이크를 나눠 드시고, 커피 두 잔과 생오렌지 주스까지</p></div><div class="price">$44<small>2인</small></div></div>
+    </div></div>
+    <div id="m2_3" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/33669421/pexels-photo-33669421.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Latte with latte art" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>시그니처 오트 라테</b><span class="sub">스페셜티 커피</span><p>시즌 블렌드 더블샷에 부드러운 오트밀크와 시나몬 한 꼬집</p></div><div class="price">$6</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/30427445/pexels-photo-30427445.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Almond croissant with coffee" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>아몬드 크루아상</b><span class="sub">오븐에서 바로</span><p>두 번 구운 버터 크루아상에 아몬드 크림과 구운 아몬드</p></div><div class="price">$6.50</div></div>
+      <div class="row"><div><b>생과일 주스 & 티</b><span class="sub">콜드프레스</span><p>오렌지, 청사과 진저, 또는 동네 블렌더의 잎차</p></div><div class="price">$5~</div></div>
+    </div></div>
+</div></section>
+<section id="space_3" class="sec">
+  <span class="tag">OUR SPACE</span>
+  <h2 class="big" style="margin-bottom:34px">햇살 좋은 동네 카페</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">편한 노상 주차</h4><p style="font-size:0.88rem;color:#DDD">입구 바로 앞 자전거 거치대</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">계단 없는 출입</h4><p style="font-size:0.88rem;color:#DDD">넓은 입구, 유모차·휠체어 이용 가능</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">단체 브런치</h4><p style="font-size:0.88rem;color:#DDD">주말 최대 14명 롱테이블</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 18h26v10a10 10 0 0 1-10 10h-6A10 10 0 0 1 7 28z"/><path d="M33 21h3a5 5 0 0 1 0 10h-3"/><path d="M15 6c-2 3 2 5 0 8"/><path d="M22 6c-2 3 2 5 0 8"/><path d="M29 6c-2 3 2 5 0 8"/></svg><h4 style="color:var(--light);margin-bottom:6px">반려견 동반 테라스</h4><p style="font-size:0.88rem;color:#DDD">네 발 단골을 위한 물그릇과 간식</p></div>
+  </div>
+</section>
+<section id="location_3" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">영업시간 및 위치</h2>
+      <p><b>주소:</b> 77 Sample Lane, San Francisco, CA 94110</p>
+      <p><b>평일:</b> 월~금 오전 7시 ~ 오후 3시</p>
+      <p><b>주말:</b> 토~일 오전 8시 ~ 오후 4시</p>
+      <p><b>주방:</b> 마감 30분 전까지 브런치 종일 제공</p>
+      <p><b>전화:</b> (415) 555-0123</p>
+    </div>
+    <div>
+      <a href="tel:+14155550123" class="lb lb1">📞 전화 예약 (415) 555-0123</a>
+      <span class="lb lb2" style="background:#03C75A;color:#fff" onclick="openNaver()">📍 네이버 지도로 길찾기</span> <span class="lb lb2" onclick="openMap()">📍 Google 지도로 길찾기</span>
+      <span class="lb lb3" onclick="openPop()">단체 브런치 · 케이터링 문의</span>
+    </div>
+  </div>
+</section>
+<div class="credit">샘플 홈페이지입니다. 가게 이름, 주소, 전화번호는 가상이며 사진은 참고용 이미지입니다.<br>음식 사진 출처: <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (무료 라이선스) <a href="https://www.pexels.com/photo/2147490/" target="_blank" rel="noopener">avocado toast spread</a> · <a href="https://www.pexels.com/photo/32520092/" target="_blank" rel="noopener">eggs benedict</a> · <a href="https://www.pexels.com/photo/4869424/" target="_blank" rel="noopener">brunch plate</a> · <a href="https://www.pexels.com/photo/37389028/" target="_blank" rel="noopener">avocado toast</a> · <a href="https://www.pexels.com/photo/7937526/" target="_blank" rel="noopener">pancakes</a> · <a href="https://www.pexels.com/photo/33669421/" target="_blank" rel="noopener">latte</a> · <a href="https://www.pexels.com/photo/30427445/" target="_blank" rel="noopener">croissant</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+14155550123">📞 전화</a>
+  <span class="ab-line" onclick="openNaver()">📍 길찾기</span>
+  <span class="ab-main" onclick="openPop()">예약하기</span>
+</div>
+<div id="pop_3" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>테이블 예약</h3>
+    <p class="mp">예약 없이도 언제든 환영합니다. 5명 이상이면 미리 알려주세요. 자리를 맡아 둘게요.</p>
+    <label>성함 / 연락처</label>
+    <input type="text" placeholder="예: 홍길동 / (415) 555-0199">
+    <label>방문 희망 날짜 및 시간</label>
+    <input type="text" placeholder="예: 일요일 오전 10시 30분">
+    <label>방문 인원</label>
+    <select><option>1 ~ 4명</option><option>5 ~ 8명</option><option>9 ~ 14명 (롱테이블)</option></select>
+    <div class="send" onclick="sendForm()">예약 문의 보내기</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="ja" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SUNDAY CRUMB</span><span class="ko">ALL-DAY CAFÉ</span></a>
+  <div class="nav">
+    <a href="#story_4">私たちについて</a>
+    <a href="#menu_4">お品書き</a>
+    <a href="#space_4">店内のご案内</a>
+    <a href="#location_4">アクセス</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">日本語</span><span class="lc">日本語</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a class="on" lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">予約する</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">オールデイ・ブランチ · スペシャルティコーヒー · ベーカリー</span>
+      <h1>毎日を、<br>のんびりした日曜の朝に</h1>
+      <p>ふわふわのパンケーキ、完璧なポーチドエッグ、焼きたてのペストリーを、<br>ミッション地区の陽だまりの一角で一日中どうぞ。</p>
+      <div class="cta"><span class="b1" onclick="openPop()">席を予約する</span><a class="b2" href="#menu_4">お品書きを見る</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">朝5時から焼いています</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>オールデイ・ブランチ<span>★</span>コーヒー＆ペストリー<span>★</span>SUNDAY CRUMB<span>★</span>オールデイ・ブランチ<span>★</span>コーヒー＆ペストリー<span>★</span>SUNDAY CRUMB<span>★</span>オールデイ・ブランチ<span>★</span>コーヒー＆ペストリー<span>★</span>SUNDAY CRUMB<span>★</span>オールデイ・ブランチ<span>★</span>コーヒー＆ペストリー<span>★</span>SUNDAY CRUMB<span>★</span></div></div>
+<section id="story_4" class="sec">
+  <div><span class="tag">私たちについて</span><h2 class="big">コーヒーを飲みに来て、<br>おかわりまで居たくなる</h2><p class="t">サンデー・クラムはメルボルンの路地裏カフェがモデル。ブランチは毎日の儀式で、2回目にはバリスタが注文を覚えてくれる場所です。</p><p class="t">平日はノートPCと、週末は仲間と、テラスでは愛犬と。いつでももう一席ご用意しています。</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">朝5時から焼いています</span><h3>クロワッサンは3日かけて手で折り込みます</h3><p>朝のあいだ少しずつ焼き上げ、エスプレッソは地元のロースターと焙煎。卵料理はすべて注文を受けてから作ります。</p></div>
+</section>
+<section id="menu_4" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">SIGNATURE MENU</span><h2 class="big" style="margin-bottom:6px">本日のメニュー</h2><p class="hint">カテゴリーをタップしてメニューをご覧ください</p></div>
+    <div class="tabs">
+      <span id="t1_4" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a2 2 0 0 0 4 0V3"/><path d="M8 11v10"/><path d="M17 21V3c-2 1.5-3 4.5-3 8h3"/></svg>オールデイ・ブランチ</span>
+      <span id="t2_4" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>コーヒー＆ペストリー</span>
+    </div>
+  </div>
+  <div id="m1_4"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/32520092/pexels-photo-32520092.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Eggs benedict with hollandaise" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>クラシック・エッグベネディクト</b><span class="sub">一番人気</span><p>ポーチドエッグ2個、ハニーグレーズハム、レモン風味のオランデーズをイングリッシュマフィンに</p></div><div class="price">$18</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37389028/pexels-photo-37389028.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Avocado toast with poached egg" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>アボカドトースト</b><span class="sub">プラントフォワード</span><p>サワードウ、潰したアボカド、ポーチドエッグ、エアルームミニトマト、チリフレーク</p></div><div class="price">$16</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/7937526/pexels-photo-7937526.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Stack of pancakes with berries" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>バターミルク・パンケーキ</b><span class="sub">スイート</span><p>ふわふわパンケーキ3枚にベリー、ホイップバター、メープルシロップ</p></div><div class="price">$15</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/32520092/pexels-photo-32520092.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Eggs benedict" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/7937526/pexels-photo-7937526.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Pancakes" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>ブランチボード 2名様用</b><span class="sub">シェアして</span><p>エッグベネディクトとパンケーキをシェア。コーヒー2杯と搾りたてオレンジジュース付き</p></div><div class="price">$44<small>2名様</small></div></div>
+    </div></div>
+    <div id="m2_4" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/33669421/pexels-photo-33669421.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Latte with latte art" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>シグネチャー・オーツラテ</b><span class="sub">スペシャルティコーヒー</span><p>季節のブレンドのダブルショットに、なめらかなオーツミルクとシナモンを少し</p></div><div class="price">$6</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/30427445/pexels-photo-30427445.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Almond croissant with coffee" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>アーモンドクロワッサン</b><span class="sub">焼きたて</span><p>二度焼きしたバタークロワッサンにアーモンドクリームとローストアーモンド</p></div><div class="price">$6.50</div></div>
+      <div class="row"><div><b>フレッシュジュース＆ティー</b><span class="sub">コールドプレス</span><p>オレンジ、青りんごジンジャー、または地元ブレンドの茶葉</p></div><div class="price">$5〜</div></div>
+    </div></div>
+</div></section>
+<section id="space_4" class="sec">
+  <span class="tag">OUR SPACE</span>
+  <h2 class="big" style="margin-bottom:34px">日当たりのいい街角カフェ</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">路上駐車しやすい立地</h4><p style="font-size:0.88rem;color:#DDD">入口すぐに駐輪ラックあり</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">段差のない入口</h4><p style="font-size:0.88rem;color:#DDD">広い入口でベビーカーや車いすも安心</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">グループブランチ</h4><p style="font-size:0.88rem;color:#DDD">週末は最大14名様のロングテーブル</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 18h26v10a10 10 0 0 1-10 10h-6A10 10 0 0 1 7 28z"/><path d="M33 21h3a5 5 0 0 1 0 10h-3"/><path d="M15 6c-2 3 2 5 0 8"/><path d="M22 6c-2 3 2 5 0 8"/><path d="M29 6c-2 3 2 5 0 8"/></svg><h4 style="color:var(--light);margin-bottom:6px">ドッグフレンドリーなテラス</h4><p style="font-size:0.88rem;color:#DDD">四本足の常連さんにお水とおやつ</p></div>
+  </div>
+</section>
+<section id="location_4" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">営業時間・アクセス</h2>
+      <p><b>住所：</b> 77 Sample Lane, San Francisco, CA 94110</p>
+      <p><b>平日:</b> 月〜金 7:00〜15:00</p>
+      <p><b>週末:</b> 土・日 8:00〜16:00</p>
+      <p><b>キッチン:</b> 閉店30分前までブランチを終日提供</p>
+      <p><b>電話：</b> (415) 555-0123</p>
+    </div>
+    <div>
+      <a href="tel:+14155550123" class="lb lb1">📞 電話で予約する (415) 555-0123</a>
+      <span class="lb lb2" onclick="openMap()">📍 Google マップで道順を見る</span>
+      <span class="lb lb3" onclick="openPop()">グループブランチ・ケータリングのご相談</span>
+    </div>
+  </div>
+</section>
+<div class="credit">これはサンプルのウェブサイトです。店名・住所・電話番号は架空のものであり、写真はイメージです。<br>料理写真：<a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a>（フリーライセンス） <a href="https://www.pexels.com/photo/2147490/" target="_blank" rel="noopener">avocado toast spread</a> · <a href="https://www.pexels.com/photo/32520092/" target="_blank" rel="noopener">eggs benedict</a> · <a href="https://www.pexels.com/photo/4869424/" target="_blank" rel="noopener">brunch plate</a> · <a href="https://www.pexels.com/photo/37389028/" target="_blank" rel="noopener">avocado toast</a> · <a href="https://www.pexels.com/photo/7937526/" target="_blank" rel="noopener">pancakes</a> · <a href="https://www.pexels.com/photo/33669421/" target="_blank" rel="noopener">latte</a> · <a href="https://www.pexels.com/photo/30427445/" target="_blank" rel="noopener">croissant</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+14155550123">📞 電話</a>
+  <span class="ab-line" onclick="openMap()">📍 道順</span>
+  <span class="ab-main" onclick="openPop()">予約する</span>
+</div>
+<div id="pop_4" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>席を予約する</h3>
+    <p class="mp">予約なしでもいつでも歓迎です。5名様以上の場合はお知らせいただければお席をご用意します。</p>
+    <label>お名前・電話番号</label>
+    <input type="text" placeholder="例： 山田 花子 / (415) 555-0199">
+    <label>ご希望の日時</label>
+    <input type="text" placeholder="例： 日曜日 10:30">
+    <label>人数</label>
+    <select><option>1〜4名様</option><option>5〜8名様</option><option>9〜14名様（ロングテーブル）</option></select>
+    <div class="send" onclick="sendForm()">予約リクエストを送信</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="fr" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SUNDAY CRUMB</span><span class="ko">ALL-DAY CAFÉ</span></a>
+  <div class="nav">
+    <a href="#story_5">Notre Histoire</a>
+    <a href="#menu_5">La Carte</a>
+    <a href="#space_5">Le Lieu</a>
+    <a href="#location_5">Nous Trouver</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Français</span><span class="lc">FR</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a class="on" lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Réserver</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">BRUNCH TOUTE LA JOURNÉE · CAFÉ DE SPÉCIALITÉ · BOULANGERIE</span>
+      <h1>Chaque jour mérite <br>un dimanche matin tranquille</h1>
+      <p>Pancakes moelleux, œufs pochés parfaits et viennoiseries sorties du four, <br>servis toute la journée dans un coin ensoleillé du Mission.</p>
+      <div class="cta"><span class="b1" onclick="openPop()">Réserver une Table</span><a class="b2" href="#menu_5">Voir la Carte</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">CUIT DÈS 5 H DU MATIN</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>Brunch Toute la Journée<span>★</span>Cafés et Viennoiseries<span>★</span>SUNDAY CRUMB<span>★</span>Brunch Toute la Journée<span>★</span>Cafés et Viennoiseries<span>★</span>SUNDAY CRUMB<span>★</span>Brunch Toute la Journée<span>★</span>Cafés et Viennoiseries<span>★</span>SUNDAY CRUMB<span>★</span>Brunch Toute la Journée<span>★</span>Cafés et Viennoiseries<span>★</span>SUNDAY CRUMB<span>★</span></div></div>
+<section id="story_5" class="sec">
+  <div><span class="tag">Notre Histoire</span><h2 class="big">Venez pour le café, <br>restez pour la deuxième tasse</h2><p class="t">Sunday Crumb s’inspire des cafés de ruelle de Melbourne, où le brunch est un rituel et où le barista connaît votre commande dès la deuxième visite.</p><p class="t">Votre ordinateur en semaine, toute la bande le week-end ou votre chien en terrasse : il y a toujours de la place.</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">CUIT DÈS 5 H DU MATIN</span><h3>Des croissants feuilletés à la main pendant trois jours</h3><p>Nous cuisons par petites fournées toute la matinée, torréfions notre café localement et cuisinons chaque œuf à la commande.</p></div>
+</section>
+<section id="menu_5" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">NOTRE CARTE</span><h2 class="big" style="margin-bottom:6px">Au Menu</h2><p class="hint">Touchez une catégorie pour découvrir la carte</p></div>
+    <div class="tabs">
+      <span id="t1_5" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a2 2 0 0 0 4 0V3"/><path d="M8 11v10"/><path d="M17 21V3c-2 1.5-3 4.5-3 8h3"/></svg>Brunch Toute la Journée</span>
+      <span id="t2_5" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>Cafés et Viennoiseries</span>
+    </div>
+  </div>
+  <div id="m1_5"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/32520092/pexels-photo-32520092.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Eggs benedict with hollandaise" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Œufs Bénédicte Classiques</b><span class="sub">Le Favori</span><p>Deux œufs pochés, jambon glacé au miel et hollandaise citronnée sur muffin grillé</p></div><div class="price">$18</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37389028/pexels-photo-37389028.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Avocado toast with poached egg" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Tartine d’Avocat</b><span class="sub">Végétarien</span><p>Pain au levain, avocat écrasé, œuf poché, tomates cerises anciennes et piment</p></div><div class="price">$16</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/7937526/pexels-photo-7937526.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Stack of pancakes with berries" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Pancakes au Babeurre</b><span class="sub">Gourmand</span><p>Trois pancakes moelleux, fruits rouges, beurre fouetté et vrai sirop d’érable</p></div><div class="price">$15</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/32520092/pexels-photo-32520092.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Eggs benedict" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/7937526/pexels-photo-7937526.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Pancakes" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Planche Brunch pour Deux</b><span class="sub">À Partager</span><p>Œufs Bénédicte et pancakes à partager, deux cafés et jus d’orange pressé</p></div><div class="price">$44<small>pour deux</small></div></div>
+    </div></div>
+    <div id="m2_5" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/33669421/pexels-photo-33669421.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Latte with latte art" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Latte à l’Avoine Signature</b><span class="sub">Café de Spécialité</span><p>Double espresso de saison, lait d’avoine soyeux et une pointe de cannelle</p></div><div class="price">$6</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/30427445/pexels-photo-30427445.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Almond croissant with coffee" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Croissant aux Amandes</b><span class="sub">Sorti du Four</span><p>Croissant au beurre recuit, crème d’amande et amandes grillées</p></div><div class="price">$6.50</div></div>
+      <div class="row"><div><b>Jus Frais et Thés</b><span class="sub">Pressés à Froid</span><p>Orange, pomme verte-gingembre ou thés en vrac d’un artisan local</p></div><div class="price">dès $5</div></div>
+    </div></div>
+</div></section>
+<section id="space_5" class="sec">
+  <span class="tag">LE LIEU</span>
+  <h2 class="big" style="margin-bottom:34px">Votre Café de Quartier Ensoleillé</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Stationnement Facile</h4><p style="font-size:0.88rem;color:#DDD">Et des arceaux vélo devant la porte</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Accès de Plain-Pied</h4><p style="font-size:0.88rem;color:#DDD">Large entrée, poussettes et fauteuils bienvenus</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Brunch en Groupe</h4><p style="font-size:0.88rem;color:#DDD">Grandes tables jusqu’à 14 personnes le week-end</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 18h26v10a10 10 0 0 1-10 10h-6A10 10 0 0 1 7 28z"/><path d="M33 21h3a5 5 0 0 1 0 10h-3"/><path d="M15 6c-2 3 2 5 0 8"/><path d="M22 6c-2 3 2 5 0 8"/><path d="M29 6c-2 3 2 5 0 8"/></svg><h4 style="color:var(--light);margin-bottom:6px">Terrasse Chiens Bienvenus</h4><p style="font-size:0.88rem;color:#DDD">Gamelles et friandises pour nos habitués à quatre pattes</p></div>
+  </div>
+</section>
+<section id="location_5" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">Horaires et Adresse</h2>
+      <p><b>Adresse :</b> 77 Sample Lane, San Francisco, CA 94110</p>
+      <p><b>En semaine:</b> lun–ven, 7h00 – 15h00</p>
+      <p><b>Week-end:</b> sam–dim, 8h00 – 16h00</p>
+      <p><b>Cuisine:</b> Brunch servi jusqu’à 30 minutes avant la fermeture</p>
+      <p><b>Téléphone :</b> (415) 555-0123</p>
+    </div>
+    <div>
+      <a href="tel:+14155550123" class="lb lb1">📞 Appeler le (415) 555-0123</a>
+      <span class="lb lb2" onclick="openMap()">📍 Itinéraire avec Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Brunch de Groupe et Traiteur</span>
+    </div>
+  </div>
+</section>
+<div class="credit">Site web d’exemple. Le restaurant, l’adresse et le numéro de téléphone sont fictifs ; les photos sont non contractuelles.<br>Photos de <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (licence gratuite) : <a href="https://www.pexels.com/photo/2147490/" target="_blank" rel="noopener">avocado toast spread</a> · <a href="https://www.pexels.com/photo/32520092/" target="_blank" rel="noopener">eggs benedict</a> · <a href="https://www.pexels.com/photo/4869424/" target="_blank" rel="noopener">brunch plate</a> · <a href="https://www.pexels.com/photo/37389028/" target="_blank" rel="noopener">avocado toast</a> · <a href="https://www.pexels.com/photo/7937526/" target="_blank" rel="noopener">pancakes</a> · <a href="https://www.pexels.com/photo/33669421/" target="_blank" rel="noopener">latte</a> · <a href="https://www.pexels.com/photo/30427445/" target="_blank" rel="noopener">croissant</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+14155550123">📞 Appeler</a>
+  <span class="ab-line" onclick="openMap()">📍 Itinéraire</span>
+  <span class="ab-main" onclick="openPop()">Réserver</span>
+</div>
+<div id="pop_5" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Réserver une Table</h3>
+    <p class="mp">Sans réservation aussi, bienvenue. Pour 5 personnes ou plus, prévenez-nous et on vous garde une place.</p>
+    <label>Nom et téléphone</label>
+    <input type="text" placeholder="ex. Camille Martin / (415) 555-0199">
+    <label>Date et heure souhaitées</label>
+    <input type="text" placeholder="ex. dimanche, 10h30">
+    <label>Nombre de personnes</label>
+    <select><option>1 – 4 personnes</option><option>5 – 8 personnes</option><option>9 – 14 personnes (grande table)</option></select>
+    <div class="send" onclick="sendForm()">Envoyer la demande</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="de" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SUNDAY CRUMB</span><span class="ko">ALL-DAY CAFÉ</span></a>
+  <div class="nav">
+    <a href="#story_6">Unsere Geschichte</a>
+    <a href="#menu_6">Speisekarte</a>
+    <a href="#space_6">Ambiente</a>
+    <a href="#location_6">Anfahrt</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Deutsch</span><span class="lc">DE</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a class="on" lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Reservieren</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">BRUNCH DEN GANZEN TAG · SPECIALTY COFFEE · BÄCKEREI</span>
+      <h1>Jeder Tag verdient <br>einen gemütlichen Sonntagmorgen</h1>
+      <p>Fluffige Pancakes, perfekt pochierte Eier und Gebäck frisch aus dem Ofen, <br>den ganzen Tag in einer sonnigen Ecke im Mission District.</p>
+      <div class="cta"><span class="b1" onclick="openPop()">Tisch reservieren</span><a class="b2" href="#menu_6">Zur Speisekarte</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">AB 5 UHR FRISCH GEBACKEN</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>Brunch den ganzen Tag<span>★</span>Kaffee und Gebäck<span>★</span>SUNDAY CRUMB<span>★</span>Brunch den ganzen Tag<span>★</span>Kaffee und Gebäck<span>★</span>SUNDAY CRUMB<span>★</span>Brunch den ganzen Tag<span>★</span>Kaffee und Gebäck<span>★</span>SUNDAY CRUMB<span>★</span>Brunch den ganzen Tag<span>★</span>Kaffee und Gebäck<span>★</span>SUNDAY CRUMB<span>★</span></div></div>
+<section id="story_6" class="sec">
+  <div><span class="tag">Unsere Geschichte</span><h2 class="big">Wegen des Kaffees gekommen, <br>für die zweite Runde geblieben</h2><p class="t">Sunday Crumb ist inspiriert von den Gassen-Cafés Melbournes, wo Brunch ein Ritual ist und der Barista Ihre Bestellung schon beim zweiten Besuch kennt.</p><p class="t">Unter der Woche mit Laptop, am Wochenende mit der ganzen Clique oder mit Hund auf der Terrasse: Für einen mehr ist immer Platz.</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">AB 5 UHR FRISCH GEBACKEN</span><h3>Croissants, drei Tage lang von Hand gefaltet</h3><p>Wir backen den ganzen Morgen in kleinen Mengen, rösten unseren Espresso lokal und bereiten jedes Ei frisch zu.</p></div>
+</section>
+<section id="menu_6" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">SIGNATURE-GERICHTE</span><h2 class="big" style="margin-bottom:6px">Was wir kochen</h2><p class="hint">Tippen Sie auf eine Kategorie</p></div>
+    <div class="tabs">
+      <span id="t1_6" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a2 2 0 0 0 4 0V3"/><path d="M8 11v10"/><path d="M17 21V3c-2 1.5-3 4.5-3 8h3"/></svg>Brunch den ganzen Tag</span>
+      <span id="t2_6" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>Kaffee und Gebäck</span>
+    </div>
+  </div>
+  <div id="m1_6"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/32520092/pexels-photo-32520092.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Eggs benedict with hollandaise" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Klassische Eggs Benedict</b><span class="sub">Hausfavorit</span><p>Zwei pochierte Eier, honigglasierter Schinken und Zitronen-Hollandaise auf getoastetem Muffin</p></div><div class="price">$18</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37389028/pexels-photo-37389028.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Avocado toast with poached egg" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Avocado-Toast</b><span class="sub">Vegetarisch</span><p>Sauerteig, zerdrückte Avocado, pochiertes Ei, Kirschtomaten und Chiliflocken</p></div><div class="price">$16</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/7937526/pexels-photo-7937526.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Stack of pancakes with berries" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Buttermilch-Pancakes</b><span class="sub">Süß</span><p>Drei fluffige Pancakes mit Beeren, geschlagener Butter und echtem Ahornsirup</p></div><div class="price">$15</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/32520092/pexels-photo-32520092.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Eggs benedict" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/7937526/pexels-photo-7937526.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Pancakes" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Brunch-Brett für Zwei</b><span class="sub">Zum Teilen</span><p>Eggs Benedict und Pancakes zum Teilen, zwei Kaffee und frischer Orangensaft</p></div><div class="price">$44<small>für zwei</small></div></div>
+    </div></div>
+    <div id="m2_6" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/33669421/pexels-photo-33669421.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Latte with latte art" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Signature Hafer-Latte</b><span class="sub">Specialty Coffee</span><p>Doppelter Espresso unserer Saisonmischung mit Hafermilch und etwas Zimt</p></div><div class="price">$6</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/30427445/pexels-photo-30427445.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Almond croissant with coffee" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Mandel-Croissant</b><span class="sub">Frisch aus dem Ofen</span><p>Zweimal gebackenes Buttercroissant mit Mandelcreme und gerösteten Mandeln</p></div><div class="price">$6.50</div></div>
+      <div class="row"><div><b>Frische Säfte und Tees</b><span class="sub">Kaltgepresst</span><p>Orange, grüner Apfel mit Ingwer oder loser Tee einer lokalen Manufaktur</p></div><div class="price">ab $5</div></div>
+    </div></div>
+</div></section>
+<section id="space_6" class="sec">
+  <span class="tag">UNSER LOKAL</span>
+  <h2 class="big" style="margin-bottom:34px">Ihr sonniges Café um die Ecke</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Einfaches Parken</h4><p style="font-size:0.88rem;color:#DDD">Fahrradständer direkt vor der Tür</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Stufenloser Zugang</h4><p style="font-size:0.88rem;color:#DDD">Breiter Eingang, kinderwagen- und rollstuhlgerecht</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Gruppen-Brunch</h4><p style="font-size:0.88rem;color:#DDD">Lange Tische für bis zu 14 Personen am Wochenende</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 18h26v10a10 10 0 0 1-10 10h-6A10 10 0 0 1 7 28z"/><path d="M33 21h3a5 5 0 0 1 0 10h-3"/><path d="M15 6c-2 3 2 5 0 8"/><path d="M22 6c-2 3 2 5 0 8"/><path d="M29 6c-2 3 2 5 0 8"/></svg><h4 style="color:var(--light);margin-bottom:6px">Hundefreundliche Terrasse</h4><p style="font-size:0.88rem;color:#DDD">Wassernäpfe und Leckerlis für vierbeinige Stammgäste</p></div>
+  </div>
+</section>
+<section id="location_6" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">Öffnungszeiten &amp; Anfahrt</h2>
+      <p><b>Adresse:</b> 77 Sample Lane, San Francisco, CA 94110</p>
+      <p><b>Wochentags:</b> Mo–Fr, 7:00 – 15:00</p>
+      <p><b>Wochenende:</b> Sa–So, 8:00 – 16:00</p>
+      <p><b>Küche:</b> Brunch bis 30 Minuten vor Schluss</p>
+      <p><b>Telefon:</b> (415) 555-0123</p>
+    </div>
+    <div>
+      <a href="tel:+14155550123" class="lb lb1">📞 Anrufen: (415) 555-0123</a>
+      <span class="lb lb2" onclick="openMap()">📍 Route in Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Gruppen-Brunch und Catering</span>
+    </div>
+  </div>
+</section>
+<div class="credit">Beispiel-Website. Restaurant, Adresse und Telefonnummer sind fiktiv, die Fotos dienen nur zur Illustration.<br>Food-Fotos von <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (freie Lizenz): <a href="https://www.pexels.com/photo/2147490/" target="_blank" rel="noopener">avocado toast spread</a> · <a href="https://www.pexels.com/photo/32520092/" target="_blank" rel="noopener">eggs benedict</a> · <a href="https://www.pexels.com/photo/4869424/" target="_blank" rel="noopener">brunch plate</a> · <a href="https://www.pexels.com/photo/37389028/" target="_blank" rel="noopener">avocado toast</a> · <a href="https://www.pexels.com/photo/7937526/" target="_blank" rel="noopener">pancakes</a> · <a href="https://www.pexels.com/photo/33669421/" target="_blank" rel="noopener">latte</a> · <a href="https://www.pexels.com/photo/30427445/" target="_blank" rel="noopener">croissant</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+14155550123">📞 Anrufen</a>
+  <span class="ab-line" onclick="openMap()">📍 Route</span>
+  <span class="ab-main" onclick="openPop()">Reservieren</span>
+</div>
+<div id="pop_6" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Tisch reservieren</h3>
+    <p class="mp">Auch ohne Reservierung willkommen. Ab 5 Personen sagen Sie uns Bescheid, dann halten wir Plätze frei.</p>
+    <label>Name &amp; Telefon</label>
+    <input type="text" placeholder="z. B. Anna Schmidt / (415) 555-0199">
+    <label>Wunschdatum &amp; Uhrzeit</label>
+    <input type="text" placeholder="z. B. Sonntag, 10:30">
+    <label>Personenzahl</label>
+    <select><option>1 – 4 Personen</option><option>5 – 8 Personen</option><option>9 – 14 Personen (lange Tafel)</option></select>
+    <div class="send" onclick="sendForm()">Anfrage senden</div>
+  </div>
+</div>
+</div>
+<script>
+  var C = {"codes": ["en", "es", "zh", "ko", "ja", "fr", "de"], "idx": {"en": 0, "es": 1, "zh": 2, "ko": 3, "ja": 4, "fr": 5, "de": 6}, "T": {"en": "Sunday Crumb | All-Day Brunch & Bakery", "es": "Sunday Crumb | Brunch Todo el Día y Panadería", "zh": "Sunday Crumb | 全日早午餐与烘焙坊", "ko": "선데이 크럼 | 올데이 브런치 & 베이커리", "ja": "サンデー・クラム | オールデイ・ブランチ＆ベーカリー", "fr": "Sunday Crumb | Brunch Toute la Journée et Boulangerie", "de": "Sunday Crumb | Ganztägiger Brunch und Bäckerei"}, "AL": {"en": "Thank you! Your request has been received. We will contact you shortly to confirm.", "es": "¡Gracias! Recibimos tu solicitud. Te contactaremos en breve para confirmar.", "zh": "感谢您的预订！我们已收到您的请求，将尽快与您联系确认。", "ko": "예약 문의가 접수되었습니다! 확인 후 연락드리겠습니다.", "ja": "ありがとうございます。ご予約リクエストを受け付けました。確認のため、折り返しご連絡いたします。", "fr": "Merci ! Nous avons bien reçu votre demande. Nous vous recontactons très vite pour la confirmer.", "de": "Vielen Dank! Ihre Anfrage ist eingegangen. Wir melden uns in Kürze zur Bestätigung."}, "AD": {"en": "77 Sample Lane, San Francisco, CA 94110", "es": "77 Sample Lane, San Francisco, CA 94110", "zh": "77 Sample Lane, San Francisco, CA 94110", "ko": "77 Sample Lane, San Francisco, CA 94110", "ja": "77 Sample Lane, San Francisco, CA 94110", "fr": "77 Sample Lane, San Francisco, CA 94110", "de": "77 Sample Lane, San Francisco, CA 94110"}};
+  var CUR = 0;
+  function $i(id) { return document.getElementById(id + (CUR ? '_' + CUR : '')); }
+  function openPop() { $i('pop').style.display = 'flex'; }
+  function closePop() { $i('pop').style.display = 'none'; }
+  function code() { return C.codes[CUR]; }
+  function sendForm() { alert(C.AL[code()]); closePop(); }
+  function showTab(n) {
+    $i('m1').style.display = (n === 1) ? 'block' : 'none';
+    $i('m2').style.display = (n === 2) ? 'block' : 'none';
+    $i('t1').className = (n === 1) ? 'tab on' : 'tab';
+    $i('t2').className = (n === 2) ? 'tab on' : 'tab';
+  }
+  function openNaver() {
+    window.open('https://map.naver.com/p/search/' + encodeURIComponent(C.AD[code()]), '_blank');
+  }
+  function openMap() {
+    window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.AD[code()]), '_blank');
+  }
+  function closeMenus() {
+    var o = document.querySelectorAll('.lang.open');
+    for (var i = 0; i < o.length; i++) { o[i].classList.remove('open'); }
+  }
+  function langMenu(e, el) {
+    e.stopPropagation();
+    var p = el.parentNode, was = p.classList.contains('open');
+    closeMenus();
+    if (!was) { p.classList.add('open'); }
+  }
+  document.addEventListener('click', closeMenus);
+  function setLang(c) {
+    if (!(c in C.idx)) { c = C.codes[0]; }
+    CUR = C.idx[c];
+    var els = document.querySelectorAll('.L');
+    for (var i = 0; i < els.length; i++) { els[i].hidden = (els[i].getAttribute('data-l') !== c); }
+    document.documentElement.lang = c;
+    document.title = C.T[c];
+  }
+  function pickLang(c) {
+    var y = window.scrollY;
+    closeMenus();
+    setLang(c);
+    window.scrollTo(0, y);
+    try { localStorage.setItem('site-lang', c); } catch (e) {}
+  }
+  function detect() {
+    var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < ls.length; i++) {
+      var l = String(ls[i]).toLowerCase(), p = l.split('-')[0];
+      if (p === 'zh') {
+        var trad = /hant|tw|hk|mo/.test(l);
+        var pref = trad ? ['zh-Hant', 'zh'] : ['zh', 'zh-Hant'];
+        for (var k = 0; k < 2; k++) { if (pref[k] in C.idx) { return pref[k]; } }
+      } else {
+        for (var j = 0; j < C.codes.length; j++) { if (C.codes[j].split('-')[0] === p) { return C.codes[j]; } }
+      }
+    }
+    return C.codes[0];
+  }
+  (function () {
+    var s = null;
+    try { s = localStorage.getItem('site-lang'); } catch (e) {}
+    setLang(s && (s in C.idx) ? s : detect());
+  })();
+</script>
+</body>
+</html>

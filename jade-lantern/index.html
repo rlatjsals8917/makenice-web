@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jade Lantern | Dim Sum & Roast House</title>
+<meta name="description" content="Handmade dim sum, Peking duck and tea service in San Francisco’s Chinatown.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lato@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lato@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-jp@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-jp@5/700.css">
+<style>
+  :root{--dark:#2A0F10;--card:#3A1517;--accent:#B8292F;--light:#E8C77A;--bg:#FAF5EC;--tabon:#5A1A1D;--line:#DFD7C8;--soft:#EFECE6}
+  *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+  body{background:var(--bg);color:#232220;line-height:1.6}
+  header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:15px 5%;background:var(--bg);border-bottom:1px solid var(--line)}
+  .nav{display:flex;gap:22px;align-items:center}
+  .nav a{text-decoration:none;color:#232220;font-size:0.95rem;font-weight:bold}
+  .btn-dark{background:var(--dark);color:#fff;padding:10px 18px;border-radius:4px;font-weight:bold;cursor:pointer;display:inline-block;white-space:nowrap}
+  .hero{min-height:75vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 20px 80px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(rgba(20,16,12,0.30),rgba(20,16,12,0.60)),url('https://images.pexels.com/photos/30708205/pexels-photo-30708205.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover no-repeat,var(--dark)}
+  .hero h1{font-size:2.3rem;line-height:1.3;margin:14px 0 18px}
+  .hero p{color:#ECE7DF;margin-bottom:30px;font-size:1.05rem}
+  .hero h1,.hero p,.hero span{text-shadow:0 2px 10px rgba(0,0,0,0.55)}
+  .hero-in{position:relative;z-index:2}
+  .slides{position:absolute;inset:0;z-index:1}
+  .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:heroFade 18s infinite}
+  .slide::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(20,16,12,0.30),rgba(20,16,12,0.60))}
+  .slide:nth-child(1){background-image:url('https://images.pexels.com/photos/30708205/pexels-photo-30708205.jpeg?auto=compress&cs=tinysrgb&w=1920');animation-delay:0s}
+  .slide:nth-child(2){background-image:url('https://images.pexels.com/photos/30116650/pexels-photo-30116650.jpeg?auto=compress&cs=tinysrgb&w=1920');animation-delay:6s}
+  .slide:nth-child(3){background-image:url('https://images.pexels.com/photos/32149257/pexels-photo-32149257.jpeg?auto=compress&cs=tinysrgb&w=1920');animation-delay:12s}
+  @keyframes heroFade{0%{opacity:0;transform:scale(1)}5%{opacity:1}33%{opacity:1}38%{opacity:0;transform:scale(1.08)}100%{opacity:0;transform:scale(1.08)}}
+  @media(prefers-reduced-motion:reduce){.slide{animation:none}.slide:nth-child(1){opacity:1}}
+  .btn-gold{background:var(--accent);color:#fff;padding:14px 28px;border-radius:4px;font-size:1rem;font-weight:bold;cursor:pointer;display:inline-block}
+  .btn-line{border:1px solid #fff;color:#fff;text-decoration:none;padding:14px 28px;border-radius:4px;font-size:1rem;display:inline-block}
+  .wrap{max-width:880px;margin:0 auto;padding:75px 20px}
+  .title{text-align:center;margin-bottom:32px}
+  .title span{color:var(--accent);font-size:0.85rem;font-weight:bold;letter-spacing:1.5px}
+  .title h2{font-size:1.9rem;color:var(--dark);margin-top:5px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+  .card-dark{background:var(--card);color:#fff;padding:36px 24px;border-radius:8px;text-align:center}
+  .badge{display:inline-block;background:var(--accent);color:#fff;padding:5px 14px;border-radius:4px;font-size:0.85rem;font-weight:bold;margin-bottom:14px;letter-spacing:0.5px}
+  .white-bg{background:#fff;border-top:1px solid #E5DEC9;border-bottom:1px solid #E5DEC9}
+  .tab-hint{text-align:center;font-size:0.85rem;color:#9A948A;margin-bottom:10px}
+  .tabs{display:flex;width:max-content;max-width:100%;margin:0 auto 28px;background:var(--soft);padding:6px;border-radius:999px;gap:4px}
+  .tab{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border:none;background:transparent;color:#5A544B;border-radius:999px;font-weight:bold;cursor:pointer;white-space:nowrap;user-select:none;transition:background .2s,color .2s}
+  .tab:hover:not(.on){background:#E2DBCD;color:#232220}
+  .tab.on{background:var(--tabon);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.18)}
+  .tab-ico{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  @media(max-width:480px){.tabs{padding:5px;gap:2px}.tab{padding:9px 11px;font-size:0.82rem}}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--soft);gap:15px}
+  .row>div:not(.price):not(.thumb){flex:1}
+  .row b{font-size:1.05rem}
+  .row .sub{font-family:var(--fs);font-weight:400;color:var(--accent);font-size:0.85rem;margin-left:6px;font-style:italic}
+  .row p{font-size:0.9rem;color:#666}
+  .price{font-weight:bold;color:var(--accent);white-space:nowrap;font-size:1.1rem;text-align:right}
+  .price small{display:block;font-size:0.72rem;color:#9A948A;font-weight:normal;font-family:var(--fb)}
+  .thumb{width:120px;height:90px;object-fit:cover;border-radius:6px;flex-shrink:0;background:var(--soft)}
+  .thumb.combo{position:relative;overflow:hidden}
+  .thumb.combo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .thumb.combo img.right{clip-path:polygon(58% 0,100% 0,100% 100%,42% 100%);transition:clip-path .35s ease}
+  .thumb.combo::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 49.3%,#fff 49.6%,#fff 50.4%,transparent 50.7%);transition:opacity .25s}
+  .thumb.combo:hover::after{opacity:0}
+  .combo .zone{position:absolute;top:0;bottom:0;width:50%;z-index:3;cursor:pointer}
+  .combo .zl{left:0}.combo .zr{right:0}
+  .combo .zl:hover~img.right{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}
+  .combo .zr:hover~img.right{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  #m1 .thumb{position:relative;transform-origin:left center;transition:transform .3s ease,box-shadow .3s ease}
+  #m1 .thumb:hover{transform:scale(1.6);z-index:20;box-shadow:0 10px 28px rgba(0,0,0,0.28)}
+  .space-bg{background:var(--dark);color:#fff}
+  .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;text-align:center}
+  .box{border:1px solid rgba(255,255,255,0.25);padding:20px 14px;border-radius:6px}
+  .picto{width:46px;height:46px;display:block;margin:0 auto 12px;fill:none;stroke:var(--light);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .loc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px;display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+  .loc p{margin-bottom:8px}
+  .link-btn{display:block;text-align:center;padding:12px;border-radius:6px;text-decoration:none;font-weight:bold;margin-bottom:8px;cursor:pointer}
+  .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:999;align-items:center;justify-content:center}
+  .modal-in{background:var(--bg);width:90%;max-width:380px;padding:26px;border-radius:8px;border:2px solid var(--accent);position:relative}
+  .modal-in input,.modal-in select{width:100%;padding:10px;margin:6px 0 14px;border:1px solid #CCC;border-radius:4px;font-family:inherit}
+  h1,h2,h3,h4,.row b,.price{font-family:var(--fh)}
+  .logo{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--dark);border:2px solid var(--dark);padding:7px 14px 6px;box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4px rgba(0,0,0,0.3);line-height:1}
+  .logo .en{font-family:var(--fh);font-weight:700;font-size:1.15rem;letter-spacing:4px}
+  .logo .ko{font-family:var(--fs);font-size:0.7rem;letter-spacing:3px;margin-top:4px;color:#5A544B}
+  .credit{text-align:center;font-size:0.72rem;color:#8A847A;padding:22px 20px 30px;line-height:1.7}
+  .credit a{color:#8A847A}
+  .actionbar{display:none}
+  @media(max-width:768px){.grid2,.loc{grid-template-columns:1fr}.nav a{display:none}.thumb{width:84px;height:66px}.hero h1{font-size:1.8rem}.hero br{display:none}
+    .actionbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:150;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,0.08);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+    .actionbar a,.actionbar span{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 4px;border-radius:6px;font-weight:bold;font-size:0.88rem;text-decoration:none;cursor:pointer}
+    .actionbar .ab-line{border:1px solid var(--line);color:var(--dark);background:#fff}
+    .actionbar .ab-main{background:var(--accent);color:#fff}
+    body{padding-bottom:70px}}
+  @media(max-width:480px){.row{gap:12px}.row .sub{display:block;margin:2px 0 0}.price{font-size:1rem}.price small{white-space:normal;max-width:64px;margin-left:auto;line-height:1.3;margin-top:2px}.logo .en{font-size:0.95rem;letter-spacing:3px}.logo{padding:6px 10px 5px}.btn-dark{padding:9px 12px;font-size:0.88rem}}
+
+  .L[hidden]{display:none!important}
+  .L[data-l="en"]{--fb:'Lato','Noto Sans TC',sans-serif;--fh:'Playfair Display','Noto Serif TC',serif;--fs:'Noto Serif TC','Playfair Display',serif;font-family:var(--fb)}
+  .L[data-l="zh-Hant"]{--fb:'Lato','Noto Sans TC','Noto Sans TC',sans-serif;--fh:'Playfair Display','Noto Serif TC','Noto Serif TC',serif;--fs:'Noto Serif TC','Noto Serif TC','Playfair Display',serif;font-family:var(--fb)}
+  .L[data-l="zh-Hant"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="zh-Hant"] .hero br{display:inline}.L[data-l="zh-Hant"] .hero h1{font-size:1.5rem}.L[data-l="zh-Hant"] .hero p{font-size:0.92rem}}
+  .L[data-l="es"]{--fb:'Lato','Noto Sans TC',sans-serif;--fh:'Playfair Display','Noto Serif TC',serif;--fs:'Noto Serif TC','Playfair Display',serif;font-family:var(--fb)}
+  .L[data-l="ko"]{--fb:'Lato','Noto Sans KR','Noto Sans TC',sans-serif;--fh:'Playfair Display','Noto Serif KR','Noto Serif TC',serif;--fs:'Noto Serif TC','Noto Serif KR','Playfair Display',serif;font-family:var(--fb)}
+  .L[data-l="ko"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="ko"] .hero br{display:inline}.L[data-l="ko"] .hero h1{font-size:1.5rem}.L[data-l="ko"] .hero p{font-size:0.92rem}}
+  .L[data-l="ja"]{--fb:'Lato','Noto Sans JP','Noto Sans TC',sans-serif;--fh:'Playfair Display','Noto Serif JP','Noto Serif TC',serif;--fs:'Noto Serif TC','Noto Serif JP','Playfair Display',serif;font-family:var(--fb)}
+  .L[data-l="ja"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="ja"] .hero br{display:inline}.L[data-l="ja"] .hero h1{font-size:1.5rem}.L[data-l="ja"] .hero p{font-size:0.92rem}}
+  .L[data-l="fr"]{--fb:'Lato','Noto Sans TC',sans-serif;--fh:'Playfair Display','Noto Serif TC',serif;--fs:'Noto Serif TC','Playfair Display',serif;font-family:var(--fb)}
+  .L[data-l="de"]{--fb:'Lato','Noto Sans TC',sans-serif;--fh:'Playfair Display','Noto Serif TC',serif;--fs:'Noto Serif TC','Playfair Display',serif;font-family:var(--fb)}
+  .lang{position:relative}
+  .lang-btn{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--dark);font-weight:bold;font-size:0.85rem;cursor:pointer;white-space:nowrap;user-select:none;transition:background .2s}
+  .lang-btn:hover,.lang.open .lang-btn{background:var(--soft)}
+  .lang-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;flex-shrink:0}
+  .lang-btn .car{font-size:0.65rem;opacity:.6}
+  .lang-btn .lc{display:none}
+  .lang-menu{display:none;position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.16);padding:6px;min-width:170px;z-index:300;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+  .lang.open .lang-menu{display:block}
+  .lang-menu a{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:9px;color:#2A2622;font-size:0.92rem;cursor:pointer;white-space:nowrap;text-decoration:none}
+  .lang-menu a:hover{background:var(--soft)}
+  .lang-menu a.on{font-weight:bold;background:var(--soft)}
+  .lang-menu a.on::after{content:"✓";color:var(--accent)}
+  @media(max-width:480px){.nav{gap:6px}.lang-btn{padding:7px 9px;font-size:0.76rem}.lang-btn svg{display:none}.lang-btn .ln{display:none}.lang-btn .lc{display:inline}}
+  @media(max-width:480px){.logo{flex-shrink:1;min-width:0}.logo .en{white-space:nowrap;font-size:0.82rem;letter-spacing:1.5px}.logo .ko{white-space:nowrap;font-size:0.56rem;letter-spacing:1px}header{gap:8px}.nav .btn-dark{white-space:nowrap}}
+  @media(max-width:360px){.logo .ko{display:none}}
+  @media(max-width:480px){.tabs{border-radius:22px}.tab{flex:1;justify-content:center;white-space:normal;text-align:center;line-height:1.25;border-radius:18px;padding:8px 10px}.tab-ico{display:none}}
+
+</style>
+</head>
+<body>
+<div class="L" data-l="en">
+<header>
+  <a href="#" class="logo"><span class="en">JADE LANTERN</span><span class="ko">玉燈點心 · DIM SUM</span></a>
+  <div class="nav">
+    <a href="#story">Our Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#space">The Space</a>
+    <a href="#location">Visit</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">English</span><span class="lc">EN</span><span class="car">▼</span></span><div class="lang-menu"><a class="on" lang="en" onclick="pickLang('en')">English</a><a lang="zh-Hant" onclick="pickLang('zh-Hant')">繁體中文</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Reserve</span>
+  </div>
+</header>
+<div class="hero">
+  <div class="slides"><div class="slide"></div><div class="slide"></div><div class="slide"></div></div>
+  <div class="hero-in" style="max-width:680px">
+    <span style="color:var(--light);font-size:0.85rem;letter-spacing:2px">HANDMADE DIM SUM · ROAST DUCK · TEA</span>
+    <h1>Bamboo baskets, fragrant tea <br>and a table full of family</h1>
+    <p>Cantonese dim sum folded by hand every morning in Chinatown, <br>with lacquered Peking duck and fine teas to share.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <span class="btn-gold" onclick="openPop()">Reserve a Table</span>
+      <a href="#menu" class="btn-line">View the Menu</a>
+    </div>
+  </div>
+</div>
+<div id="story" class="wrap">
+  <div class="grid2">
+    <div class="card-dark">
+      <span class="badge">FOLDED BY HAND AT DAWN</span>
+      <h3 style="color:var(--light);margin-bottom:10px">Our chefs pleat every har gow and xiao long bao by hand</h3>
+      <p style="font-size:0.92rem;color:#DDD">Dumpling wrappers are rolled to order, our ducks are air-dried for 24 hours, and our teas come straight from small farms in Fujian and Yunnan.</p>
+    </div>
+    <div>
+      <h3 style="font-size:1.5rem;margin-bottom:12px;line-height:1.4">Yum cha the way it is meant to be: <br>loud, generous and shared</h3>
+      <p style="color:#555;margin-bottom:10px">Jade Lantern brings the bustle of a Hong Kong teahouse to San Francisco: steamers stacked high, tea poured freely and plates passed around the table.</p>
+      <p style="color:#555">Come for a quick weekday lunch, a weekend family yum cha, or a banquet dinner with Peking duck carved tableside.</p>
+    </div>
+  </div>
+</div>
+<div id="menu" class="white-bg">
+  <div class="wrap">
+    <div class="title"><span>SIGNATURE MENU</span><h2>The Jade Lantern Menu</h2></div>
+    <p class="tab-hint">Tap a category to explore the menu</p>
+    <div class="tabs">
+      <span id="t1" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="9" ry="3"/><path d="M3 9v6c0 1.7 4 3 9 3s9-1.3 9-3V9"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>Dim Sum &amp; Roasts</span>
+      <span id="t2" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h11v5a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path d="M17 11h1.5a2 2 0 0 1 0 4H17"/><path d="M6 12 3 9"/><path d="M10 10V8h3v2"/><path d="M11.5 8V6.5"/></svg>Small Plates &amp; Tea</span>
+    </div>
+    <div id="m1">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/30116650/pexels-photo-30116650.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Sliced Peking duck with pancakes" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Peking Duck</b><span class="sub">Chef’s Signature</span><p>Crisp lacquered duck carved tableside with pancakes, cucumber, scallion and hoisin</p></div><div class="price">$58<small>whole duck</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/32860331/pexels-photo-32860331.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Dim sum in bamboo steamers" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Dim Sum Platter</b><span class="sub">Chef’s Selection</span><p>A steamer tower of har gow, siu mai, char siu bao and seasonal specials</p></div><div class="price">$32</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/15915267/pexels-photo-15915267.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Xiao long bao soup dumplings" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Xiao Long Bao</b><span class="sub">Soup Dumplings</span><p>Delicate pork soup dumplings with ginger-black vinegar dip</p></div><div class="price">$14<small>6 pieces</small></div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/30116650/pexels-photo-30116650.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Peking duck" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/32393811/pexels-photo-32393811.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Siu mai" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Banquet for Two</b><span class="sub">Share It</span><p>Half Peking duck, a dim sum platter, seasonal greens and a pot of tea</p></div><div class="price">$78<small>serves two</small></div></div>
+    </div>
+    <div id="m2" style="display:none">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/32393811/pexels-photo-32393811.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Siu mai dumplings" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Pork &amp; Shrimp Siu Mai</b><span class="sub">Steamed</span><p>Open-topped dumplings of pork and shrimp with a touch of roe</p></div><div class="price">$9<small>4 pieces</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34315410/pexels-photo-34315410.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Egg tarts" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Baked Egg Tarts</b><span class="sub">Sweet</span><p>Flaky pastry with silky golden custard, baked fresh every hour</p></div><div class="price">$7<small>3 pieces</small></div></div>
+      <div class="row"><div><b>Tea Service</b><span class="sub">Cha</span><p>Jasmine, tieguanyin, pu’er or chrysanthemum, refilled all meal long</p></div><div class="price">$4<small>per guest</small></div></div>
+    </div>
+  </div>
+</div>
+<div id="space" class="space-bg">
+  <div class="wrap">
+    <div class="title"><span>OUR SPACE</span><h2 style="color:#fff">Made for Big Tables and Bigger Families</h2></div>
+    <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Validated Parking</h4><p style="font-size:0.88rem;color:#DDD">Two free hours at the Portsmouth Square garage</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Elevator Access</h4><p style="font-size:0.88rem;color:#DDD">Elevator to our second-floor dining hall</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Banquet Rooms</h4><p style="font-size:0.88rem;color:#DDD">Round tables and private rooms for up to 40</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 18h22v10a10 10 0 0 1-10 10h-2A10 10 0 0 1 11 28z"/><path d="M33 21h3a4 4 0 0 1 0 8h-3"/><path d="M11 21 5 15"/><path d="M19 18v-4h6v4"/><path d="M22 14v-3"/></svg><h4 style="color:var(--light);margin-bottom:6px">Fine Tea Service</h4><p style="font-size:0.88rem;color:#DDD">Over 20 Chinese teas, poured all meal long</p></div>
+    </div>
+  </div>
+</div>
+<div id="location" class="wrap">
+  <div class="loc">
+    <div>
+      <h3 style="margin-bottom:14px">Hours &amp; Location</h3>
+      <p><b>Address:</b> 650 Sample Street, San Francisco, CA 94108</p>
+      <p><b>Dim Sum:</b> Daily, 9:00 AM – 3:00 PM</p>
+      <p><b>Dinner:</b> Daily, 5:00 PM – 9:30 PM</p>
+      <p><b>Weekends:</b> Yum cha from 8:30 AM</p>
+      <p><b>Phone:</b> (415) 555-0145</p>
+    </div>
+    <div>
+      <a href="tel:+14155550145" class="link-btn" style="background:var(--dark);color:#fff">📞 Call (415) 555-0145</a>
+      <span class="link-btn" style="background:#4285F4;color:#fff" onclick="openMap()">Get Directions on Google Maps</span>
+      <span class="link-btn" style="background:var(--accent);color:#fff" onclick="openPop()">Banquets &amp; Celebrations</span>
+    </div>
+  </div>
+</div>
+<div class="credit">Sample website design. The restaurant, address and phone number shown are fictional, and photos are for illustration only.<br>Food photography from <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (free license): <a href="https://www.pexels.com/photo/30708205/" target="_blank" rel="noopener">dim sum</a> · <a href="https://www.pexels.com/photo/30116650/" target="_blank" rel="noopener">peking duck</a> · <a href="https://www.pexels.com/photo/32149257/" target="_blank" rel="noopener">steamers</a> · <a href="https://www.pexels.com/photo/32860331/" target="_blank" rel="noopener">platter</a> · <a href="https://www.pexels.com/photo/15915267/" target="_blank" rel="noopener">xiao long bao</a> · <a href="https://www.pexels.com/photo/32393811/" target="_blank" rel="noopener">siu mai</a> · <a href="https://www.pexels.com/photo/34315410/" target="_blank" rel="noopener">egg tarts</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+14155550145">📞 Call</a>
+  <span class="ab-line" onclick="openMap()">📍 Directions</span>
+  <span class="ab-main" onclick="openPop()">Reserve</span>
+</div>
+<div id="pop" class="modal">
+  <div class="modal-in">
+    <span onclick="closePop()" style="position:absolute;top:10px;right:14px;font-size:1.5rem;cursor:pointer">&times;</span>
+    <h3 style="margin-bottom:6px">Reserve a Table</h3>
+    <p style="font-size:0.85rem;color:#666;margin-bottom:14px">Weekend yum cha fills up fast. Let us know when you are coming and we will hold a table.</p>
+    <label style="font-size:0.85rem;font-weight:bold">Name &amp; Phone</label>
+    <input type="text" placeholder="e.g. Jane Smith / (415) 555-0199">
+    <label style="font-size:0.85rem;font-weight:bold">Preferred Date &amp; Time</label>
+    <input type="text" placeholder="e.g. Sunday, 11:00 AM">
+    <label style="font-size:0.85rem;font-weight:bold">Party Size</label>
+    <select><option>2 – 4 guests</option><option>5 – 10 guests (round table)</option><option>11+ guests (banquet room)</option></select>
+    <div class="btn-gold" style="width:100%;text-align:center" onclick="sendForm()">Send Request</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="zh-Hant" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">JADE LANTERN</span><span class="ko">玉燈點心</span></a>
+  <div class="nav">
+    <a href="#story_1">品牌故事</a>
+    <a href="#menu_1">菜單</a>
+    <a href="#space_1">用餐環境</a>
+    <a href="#location_1">交通位置</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">繁體中文</span><span class="lc">中文</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a class="on" lang="zh-Hant" onclick="pickLang('zh-Hant')">繁體中文</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">訂座</span>
+  </div>
+</header>
+<div class="hero">
+  <div class="slides"><div class="slide"></div><div class="slide"></div><div class="slide"></div></div>
+  <div class="hero-in" style="max-width:680px">
+    <span style="color:var(--light);font-size:0.85rem;letter-spacing:2px">人手點心 · 燒味 · 好茶</span>
+    <h1>一籠點心，一壺好茶，<br>一家人圍坐一桌。</h1>
+    <p>每朝人手包製的廣式點心，<br>配上即場片皮的北京填鴨與精選好茶。</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <span class="btn-gold" onclick="openPop()">立即訂座</span>
+      <a href="#menu_1" class="btn-line">查看菜單</a>
+    </div>
+  </div>
+</div>
+<div id="story_1" class="wrap">
+  <div class="grid2">
+    <div class="card-dark">
+      <span class="badge">每朝人手包製</span>
+      <h3 style="color:var(--light);margin-bottom:10px">每一隻蝦餃、小籠包，都由師傅親手摺製</h3>
+      <p style="font-size:0.92rem;color:#DDD">點心皮即叫即擀，填鴨風乾二十四小時，茶葉直接來自福建及雲南的小茶園。</p>
+    </div>
+    <div>
+      <h3 style="font-size:1.5rem;margin-bottom:12px;line-height:1.4">飲茶，就應該熱熱鬧鬧、<br>大家一齊分享</h3>
+      <p style="color:#555;margin-bottom:10px">玉燈點心重現傳統茶樓的熱鬧：蒸籠疊得高高，茶水任添，一碟碟點心在枱上傳來傳去。</p>
+      <p style="color:#555">平日午市快快飲餐茶、週末一家大細飲早茶，或者訂一圍晚宴，即場欣賞片皮鴨，都一樣啱。</p>
+    </div>
+  </div>
+</div>
+<div id="menu_1" class="white-bg">
+  <div class="wrap">
+    <div class="title"><span>招牌菜單</span><h2>玉燈點心菜單</h2></div>
+    <p class="tab-hint">點選分類查看菜單</p>
+    <div class="tabs">
+      <span id="t1_1" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="9" ry="3"/><path d="M3 9v6c0 1.7 4 3 9 3s9-1.3 9-3V9"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>點心及燒味</span>
+      <span id="t2_1" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h11v5a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path d="M17 11h1.5a2 2 0 0 1 0 4H17"/><path d="M6 12 3 9"/><path d="M10 10V8h3v2"/><path d="M11.5 8V6.5"/></svg>小菜及茶</span>
+    </div>
+    <div id="m1_1">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/30116650/pexels-photo-30116650.jpeg?auto=compress&cs=tinysrgb&w=480" alt="北京填鴨配薄餅" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>北京填鴨</b><span class="sub">主廚招牌</span><p>即場片皮，配薄餅、青瓜、京葱及海鮮醬</p></div><div class="price">$58<small>全隻</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/32860331/pexels-photo-32860331.jpeg?auto=compress&cs=tinysrgb&w=480" alt="蒸籠點心" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>點心拼盤</b><span class="sub">主廚精選</span><p>蝦餃、燒賣、叉燒包及時令點心，一籠籠疊起上枱</p></div><div class="price">$32</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/15915267/pexels-photo-15915267.jpeg?auto=compress&cs=tinysrgb&w=480" alt="小籠包" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>小籠包</b><span class="sub">湯包</span><p>皮薄湯多的豬肉小籠包，配薑絲黑醋</p></div><div class="price">$14<small>6隻</small></div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/30116650/pexels-photo-30116650.jpeg?auto=compress&cs=tinysrgb&w=480" alt="北京填鴨" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/32393811/pexels-photo-32393811.jpeg?auto=compress&cs=tinysrgb&w=480" alt="燒賣" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>二人茶宴套餐</b><span class="sub">二人分享</span><p>半隻北京填鴨、點心拼盤、時令蔬菜及一壺好茶</p></div><div class="price">$78<small>二人份量</small></div></div>
+    </div>
+    <div id="m2_1" style="display:none">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/32393811/pexels-photo-32393811.jpeg?auto=compress&cs=tinysrgb&w=480" alt="燒賣" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>蟹籽燒賣</b><span class="sub">蒸點</span><p>豬肉鮮蝦燒賣，面舖蟹籽</p></div><div class="price">$9<small>4粒</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34315410/pexels-photo-34315410.jpeg?auto=compress&cs=tinysrgb&w=480" alt="蛋撻" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>酥皮蛋撻</b><span class="sub">甜點</span><p>酥皮層層，蛋漿嫩滑，每小時新鮮出爐</p></div><div class="price">$7<small>3件</small></div></div>
+      <div class="row"><div><b>茶芥</b><span class="sub">茶</span><p>茉莉、鐵觀音、普洱或菊花，全餐任添</p></div><div class="price">$4<small>每位</small></div></div>
+    </div>
+  </div>
+</div>
+<div id="space_1" class="space-bg">
+  <div class="wrap">
+    <div class="title"><span>用餐環境</span><h2 style="color:#fff">適合一家大細、大枱聚會</h2></div>
+    <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">泊車優惠</h4><p style="font-size:0.88rem;color:#DDD">於 Portsmouth Square 停車場享兩小時免費泊車</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">升降機直達</h4><p style="font-size:0.88rem;color:#DDD">升降機直達二樓餐廳，輪椅可通行</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">宴會廳及貴賓房</h4><p style="font-size:0.88rem;color:#DDD">大圓枱及獨立房間，最多容納40位</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 18h22v10a10 10 0 0 1-10 10h-2A10 10 0 0 1 11 28z"/><path d="M33 21h3a4 4 0 0 1 0 8h-3"/><path d="M11 21 5 15"/><path d="M19 18v-4h6v4"/><path d="M22 14v-3"/></svg><h4 style="color:var(--light);margin-bottom:6px">精選茗茶</h4><p style="font-size:0.88rem;color:#DDD">逾二十款中國名茶，全餐任添</p></div>
+    </div>
+  </div>
+</div>
+<div id="location_1" class="wrap">
+  <div class="loc">
+    <div>
+      <h3 style="margin-bottom:14px">營業時間及地址</h3>
+      <p><b>地址：</b> 650 Sample Street, San Francisco, CA 94108</p>
+      <p><b>點心:</b> 每日 早上9時 至 下午3時</p>
+      <p><b>晚市:</b> 每日 下午5時 至 晚上9時半</p>
+      <p><b>週末早茶:</b> 早上8時半起</p>
+      <p><b>電話：</b> (415) 555-0145</p>
+    </div>
+    <div>
+      <a href="tel:+14155550145" class="link-btn" style="background:var(--dark);color:#fff">📞 致電訂座 (415) 555-0145</a>
+      <span class="link-btn" style="background:#4285F4;color:#fff" onclick="openMap()">以 Google 地圖查看路線</span>
+      <span class="link-btn" style="background:var(--accent);color:#fff" onclick="openPop()">宴會及喜慶訂座</span>
+    </div>
+  </div>
+</div>
+<div class="credit">此為示範網站。餐廳名稱、地址及電話號碼均為虛構，相片僅供參考。<br>美食相片來自 <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a>（免費授權）： <a href="https://www.pexels.com/photo/30708205/" target="_blank" rel="noopener">點心</a> · <a href="https://www.pexels.com/photo/30116650/" target="_blank" rel="noopener">填鴨</a> · <a href="https://www.pexels.com/photo/32149257/" target="_blank" rel="noopener">蒸籠</a> · <a href="https://www.pexels.com/photo/32860331/" target="_blank" rel="noopener">拼盤</a> · <a href="https://www.pexels.com/photo/15915267/" target="_blank" rel="noopener">小籠包</a> · <a href="https://www.pexels.com/photo/32393811/" target="_blank" rel="noopener">燒賣</a> · <a href="https://www.pexels.com/photo/34315410/" target="_blank" rel="noopener">蛋撻</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+14155550145">📞 致電</a>
+  <span class="ab-line" onclick="openMap()">📍 路線</span>
+  <span class="ab-main" onclick="openPop()">訂座</span>
+</div>
+<div id="pop_1" class="modal">
+  <div class="modal-in">
+    <span onclick="closePop()" style="position:absolute;top:10px;right:14px;font-size:1.5rem;cursor:pointer">&times;</span>
+    <h3 style="margin-bottom:6px">網上訂座</h3>
+    <p style="font-size:0.85rem;color:#666;margin-bottom:14px">週末早茶較為繁忙，請預先告知到訪時間，我們會為您留座。</p>
+    <label style="font-size:0.85rem;font-weight:bold">姓名及電話</label>
+    <input type="text" placeholder="例： 陳小姐 / (415) 555-0199">
+    <label style="font-size:0.85rem;font-weight:bold">希望日期及時間</label>
+    <input type="text" placeholder="例： 星期日 上午11時">
+    <label style="font-size:0.85rem;font-weight:bold">人數</label>
+    <select><option>2 – 4 位</option><option>5 – 10 位（大圓枱）</option><option>11 位或以上（宴會廳）</option></select>
+    <div class="btn-gold" style="width:100%;text-align:center" onclick="sendForm()">送出訂座</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="es" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">JADE LANTERN</span><span class="ko">玉燈點心 · DIM SUM</span></a>
+  <div class="nav">
+    <a href="#story_2">Nuestra Historia</a>
+    <a href="#menu_2">Menú</a>
+    <a href="#space_2">El Lugar</a>
+    <a href="#location_2">Visítanos</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Español</span><span class="lc">ES</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="zh-Hant" onclick="pickLang('zh-Hant')">繁體中文</a><a class="on" lang="es" onclick="pickLang('es')">Español</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Reservar</span>
+  </div>
+</header>
+<div class="hero">
+  <div class="slides"><div class="slide"></div><div class="slide"></div><div class="slide"></div></div>
+  <div class="hero-in" style="max-width:680px">
+    <span style="color:var(--light);font-size:0.85rem;letter-spacing:2px">DIM SUM ARTESANAL · PATO ASADO · TÉ</span>
+    <h1>Vaporeras de bambú, té aromático <br>y una mesa llena de familia</h1>
+    <p>Dim sum cantonés doblado a mano cada mañana en el Barrio Chino, <br>con pato pekinés laqueado y tés finos para compartir.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <span class="btn-gold" onclick="openPop()">Reservar Mesa</span>
+      <a href="#menu_2" class="btn-line">Ver el Menú</a>
+    </div>
+  </div>
+</div>
+<div id="story_2" class="wrap">
+  <div class="grid2">
+    <div class="card-dark">
+      <span class="badge">DOBLADO A MANO AL AMANECER</span>
+      <h3 style="color:var(--light);margin-bottom:10px">Nuestros chefs plisan a mano cada har gow y xiao long bao</h3>
+      <p style="font-size:0.92rem;color:#DDD">La masa de las empanadillas se estira al momento, los patos se secan al aire 24 horas y nuestros tés vienen de pequeñas fincas de Fujian y Yunnan.</p>
+    </div>
+    <div>
+      <h3 style="font-size:1.5rem;margin-bottom:12px;line-height:1.4">Yum cha como debe ser: <br>ruidoso, generoso y compartido</h3>
+      <p style="color:#555;margin-bottom:10px">Jade Lantern trae a San Francisco el bullicio de una casa de té de Hong Kong: vaporeras apiladas, té servido sin parar y platos que pasan de mano en mano.</p>
+      <p style="color:#555">Ven a una comida rápida entre semana, un yum cha familiar el fin de semana o un banquete con pato pekinés trinchado en la mesa.</p>
+    </div>
+  </div>
+</div>
+<div id="menu_2" class="white-bg">
+  <div class="wrap">
+    <div class="title"><span>NUESTRO MENÚ</span><h2>El Menú de Jade Lantern</h2></div>
+    <p class="tab-hint">Toca una categoría para ver el menú</p>
+    <div class="tabs">
+      <span id="t1_2" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="9" ry="3"/><path d="M3 9v6c0 1.7 4 3 9 3s9-1.3 9-3V9"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>Dim Sum y Asados</span>
+      <span id="t2_2" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h11v5a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path d="M17 11h1.5a2 2 0 0 1 0 4H17"/><path d="M6 12 3 9"/><path d="M10 10V8h3v2"/><path d="M11.5 8V6.5"/></svg>Platos Pequeños y Té</span>
+    </div>
+    <div id="m1_2">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/30116650/pexels-photo-30116650.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Sliced Peking duck with pancakes" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Pato Pekinés</b><span class="sub">Especialidad del Chef</span><p>Pato laqueado y crujiente trinchado en la mesa, con crepas, pepino, cebollín y hoisin</p></div><div class="price">$58<small>pato entero</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/32860331/pexels-photo-32860331.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Dim sum in bamboo steamers" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Selección de Dim Sum</b><span class="sub">Selección del Chef</span><p>Torre de vaporeras con har gow, siu mai, char siu bao y especiales de temporada</p></div><div class="price">$32</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/15915267/pexels-photo-15915267.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Xiao long bao soup dumplings" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Xiao Long Bao</b><span class="sub">Empanadillas de Sopa</span><p>Delicadas empanadillas de cerdo con caldo, con salsa de jengibre y vinagre negro</p></div><div class="price">$14<small>6 piezas</small></div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/30116650/pexels-photo-30116650.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Peking duck" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/32393811/pexels-photo-32393811.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Siu mai" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Banquete para Dos</b><span class="sub">Para Compartir</span><p>Medio pato pekinés, selección de dim sum, verduras de temporada y una tetera</p></div><div class="price">$78<small>para dos</small></div></div>
+    </div>
+    <div id="m2_2" style="display:none">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/32393811/pexels-photo-32393811.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Siu mai dumplings" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Siu Mai de Cerdo y Camarón</b><span class="sub">Al Vapor</span><p>Empanadillas abiertas de cerdo y camarón con un toque de hueva</p></div><div class="price">$9<small>4 piezas</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34315410/pexels-photo-34315410.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Egg tarts" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Tartaletas de Huevo</b><span class="sub">Dulce</span><p>Masa hojaldrada con crema dorada y sedosa, horneadas cada hora</p></div><div class="price">$7<small>3 piezas</small></div></div>
+      <div class="row"><div><b>Servicio de Té</b><span class="sub">Cha</span><p>Jazmín, tieguanyin, pu’er o crisantemo, rellenado durante toda la comida</p></div><div class="price">$4<small>por persona</small></div></div>
+    </div>
+  </div>
+</div>
+<div id="space_2" class="space-bg">
+  <div class="wrap">
+    <div class="title"><span>EL LUGAR</span><h2 style="color:#fff">Para Mesas Grandes y Familias Aún Más Grandes</h2></div>
+    <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Estacionamiento Validado</h4><p style="font-size:0.88rem;color:#DDD">Dos horas gratis en el garaje de Portsmouth Square</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Acceso por Elevador</h4><p style="font-size:0.88rem;color:#DDD">Elevador a nuestro comedor del segundo piso</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Salones de Banquete</h4><p style="font-size:0.88rem;color:#DDD">Mesas redondas y salas privadas para hasta 40 personas</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 18h22v10a10 10 0 0 1-10 10h-2A10 10 0 0 1 11 28z"/><path d="M33 21h3a4 4 0 0 1 0 8h-3"/><path d="M11 21 5 15"/><path d="M19 18v-4h6v4"/><path d="M22 14v-3"/></svg><h4 style="color:var(--light);margin-bottom:6px">Servicio de Té</h4><p style="font-size:0.88rem;color:#DDD">Más de 20 tés chinos servidos toda la comida</p></div>
+    </div>
+  </div>
+</div>
+<div id="location_2" class="wrap">
+  <div class="loc">
+    <div>
+      <h3 style="margin-bottom:14px">Horario y Ubicación</h3>
+      <p><b>Dirección:</b> 650 Sample Street, San Francisco, CA 94108</p>
+      <p><b>Dim Sum:</b> todos los días, 9:00 – 15:00</p>
+      <p><b>Cena:</b> todos los días, 17:00 – 21:30</p>
+      <p><b>Fin de semana:</b> yum cha desde las 8:30</p>
+      <p><b>Teléfono:</b> (415) 555-0145</p>
+    </div>
+    <div>
+      <a href="tel:+14155550145" class="link-btn" style="background:var(--dark);color:#fff">📞 Llamar al (415) 555-0145</a>
+      <span class="link-btn" style="background:#4285F4;color:#fff" onclick="openMap()">Cómo llegar con Google Maps</span>
+      <span class="link-btn" style="background:var(--accent);color:#fff" onclick="openPop()">Banquetes y Celebraciones</span>
+    </div>
+  </div>
+</div>
+<div class="credit">Sitio web de muestra. El restaurante, la dirección y el teléfono son ficticios; las fotos son solo ilustrativas.<br>Fotos de <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (licencia gratuita): <a href="https://www.pexels.com/photo/30708205/" target="_blank" rel="noopener">dim sum</a> · <a href="https://www.pexels.com/photo/30116650/" target="_blank" rel="noopener">peking duck</a> · <a href="https://www.pexels.com/photo/32149257/" target="_blank" rel="noopener">steamers</a> · <a href="https://www.pexels.com/photo/32860331/" target="_blank" rel="noopener">platter</a> · <a href="https://www.pexels.com/photo/15915267/" target="_blank" rel="noopener">xiao long bao</a> · <a href="https://www.pexels.com/photo/32393811/" target="_blank" rel="noopener">siu mai</a> · <a href="https://www.pexels.com/photo/34315410/" target="_blank" rel="noopener">egg tarts</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+14155550145">📞 Llamar</a>
+  <span class="ab-line" onclick="openMap()">📍 Ubicación</span>
+  <span class="ab-main" onclick="openPop()">Reservar</span>
+</div>
+<div id="pop_2" class="modal">
+  <div class="modal-in">
+    <span onclick="closePop()" style="position:absolute;top:10px;right:14px;font-size:1.5rem;cursor:pointer">&times;</span>
+    <h3 style="margin-bottom:6px">Reservar Mesa</h3>
+    <p style="font-size:0.85rem;color:#666;margin-bottom:14px">El yum cha del fin de semana se llena rápido. Dinos cuándo vienes y te guardamos una mesa.</p>
+    <label style="font-size:0.85rem;font-weight:bold">Nombre y teléfono</label>
+    <input type="text" placeholder="ej. María López / (415) 555-0199">
+    <label style="font-size:0.85rem;font-weight:bold">Fecha y hora</label>
+    <input type="text" placeholder="ej. domingo, 11:00">
+    <label style="font-size:0.85rem;font-weight:bold">Número de personas</label>
+    <select><option>2 – 4 personas</option><option>5 – 10 personas (mesa redonda)</option><option>11+ personas (salón de banquete)</option></select>
+    <div class="btn-gold" style="width:100%;text-align:center" onclick="sendForm()">Enviar solicitud</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="ko" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">JADE LANTERN</span><span class="ko">玉燈點心 · DIM SUM</span></a>
+  <div class="nav">
+    <a href="#story_3">스토리</a>
+    <a href="#menu_3">메뉴</a>
+    <a href="#space_3">매장 안내</a>
+    <a href="#location_3">오시는 길</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">한국어</span><span class="lc">한국어</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="zh-Hant" onclick="pickLang('zh-Hant')">繁體中文</a><a lang="es" onclick="pickLang('es')">Español</a><a class="on" lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">예약하기</span>
+  </div>
+</header>
+<div class="hero">
+  <div class="slides"><div class="slide"></div><div class="slide"></div><div class="slide"></div></div>
+  <div class="hero-in" style="max-width:680px">
+    <span style="color:var(--light);font-size:0.85rem;letter-spacing:2px">수제 딤섬 · 로스트 덕 · 차</span>
+    <h1>대나무 찜기, 향긋한 차,<br>가족으로 가득한 원탁</h1>
+    <p>차이나타운에서 매일 아침 손으로 빚는 광둥식 딤섬,<br>윤기 나는 베이징 덕과 좋은 차를 함께 나누세요.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <span class="btn-gold" onclick="openPop()">테이블 예약하기</span>
+      <a href="#menu_3" class="btn-line">메뉴 보기</a>
+    </div>
+  </div>
+</div>
+<div id="story_3" class="wrap">
+  <div class="grid2">
+    <div class="card-dark">
+      <span class="badge">새벽부터 손으로 빚습니다</span>
+      <h3 style="color:var(--light);margin-bottom:10px">하가우와 샤오롱바오는 셰프가 하나하나 손으로 주름을 잡습니다</h3>
+      <p style="font-size:0.92rem;color:#DDD">만두피는 주문 즉시 밀고, 오리는 24시간 말리며, 차는 푸젠과 윈난의 작은 농장에서 직접 들여옵니다.</p>
+    </div>
+    <div>
+      <h3 style="font-size:1.5rem;margin-bottom:12px;line-height:1.4">얌차는 원래 이래야죠:<br>시끌벅적하고 넉넉하게 나눠 먹기</h3>
+      <p style="color:#555;margin-bottom:10px">옥등 딤섬은 홍콩 찻집의 활기를 샌프란시스코로 옮겨왔습니다. 높이 쌓인 찜기, 끊임없이 따르는 차, 테이블을 도는 접시들.</p>
+      <p style="color:#555">평일 간단한 점심, 주말 가족 얌차, 테이블에서 바로 썰어주는 베이징 덕 연회까지 언제든 오세요.</p>
+    </div>
+  </div>
+</div>
+<div id="menu_3" class="white-bg">
+  <div class="wrap">
+    <div class="title"><span>SIGNATURE MENU</span><h2>옥등 딤섬 메뉴</h2></div>
+    <p class="tab-hint">카테고리를 눌러 메뉴를 확인해 보세요</p>
+    <div class="tabs">
+      <span id="t1_3" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="9" ry="3"/><path d="M3 9v6c0 1.7 4 3 9 3s9-1.3 9-3V9"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>딤섬 & 로스트</span>
+      <span id="t2_3" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h11v5a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path d="M17 11h1.5a2 2 0 0 1 0 4H17"/><path d="M6 12 3 9"/><path d="M10 10V8h3v2"/><path d="M11.5 8V6.5"/></svg>요리 & 차</span>
+    </div>
+    <div id="m1_3">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/30116650/pexels-photo-30116650.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Sliced Peking duck with pancakes" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>베이징 덕</b><span class="sub">셰프 시그니처</span><p>바삭하게 구운 오리를 테이블에서 썰어 전병, 오이, 파, 해선장과 함께</p></div><div class="price">$58<small>한 마리</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/32860331/pexels-photo-32860331.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Dim sum in bamboo steamers" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>딤섬 모둠</b><span class="sub">셰프 셀렉션</span><p>하가우, 시우마이, 차슈바오와 계절 딤섬을 찜기 탑으로</p></div><div class="price">$32</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/15915267/pexels-photo-15915267.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Xiao long bao soup dumplings" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>샤오롱바오</b><span class="sub">육즙 만두</span><p>육즙 가득한 돼지고기 만두와 생강 흑식초 소스</p></div><div class="price">$14<small>6개</small></div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/30116650/pexels-photo-30116650.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Peking duck" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/32393811/pexels-photo-32393811.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Siu mai" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>2인 연회 세트</b><span class="sub">함께 나눠요</span><p>베이징 덕 반 마리, 딤섬 모둠, 제철 채소, 차 한 주전자</p></div><div class="price">$78<small>2인</small></div></div>
+    </div>
+    <div id="m2_3" style="display:none">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/32393811/pexels-photo-32393811.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Siu mai dumplings" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>돼지고기 새우 시우마이</b><span class="sub">찜</span><p>돼지고기와 새우를 넣고 위를 열어 빚은 만두, 생선알 토핑</p></div><div class="price">$9<small>4개</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34315410/pexels-photo-34315410.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Egg tarts" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>에그타르트</b><span class="sub">디저트</span><p>바삭한 페이스트리에 부드러운 커스터드, 매시간 새로 구움</p></div><div class="price">$7<small>3개</small></div></div>
+      <div class="row"><div><b>차 서비스</b><span class="sub">Cha</span><p>자스민, 철관음, 보이차, 국화차를 식사 내내 리필</p></div><div class="price">$4<small>1인</small></div></div>
+    </div>
+  </div>
+</div>
+<div id="space_3" class="space-bg">
+  <div class="wrap">
+    <div class="title"><span>OUR SPACE</span><h2 style="color:#fff">큰 테이블과 대가족을 위한 공간</h2></div>
+    <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">주차 지원</h4><p style="font-size:0.88rem;color:#DDD">포츠머스 스퀘어 주차장 2시간 무료</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">엘리베이터</h4><p style="font-size:0.88rem;color:#DDD">2층 연회장까지 엘리베이터 운행</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">연회장</h4><p style="font-size:0.88rem;color:#DDD">원탁과 프라이빗 룸, 최대 40명</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 18h22v10a10 10 0 0 1-10 10h-2A10 10 0 0 1 11 28z"/><path d="M33 21h3a4 4 0 0 1 0 8h-3"/><path d="M11 21 5 15"/><path d="M19 18v-4h6v4"/><path d="M22 14v-3"/></svg><h4 style="color:var(--light);margin-bottom:6px">중국차 서비스</h4><p style="font-size:0.88rem;color:#DDD">20여 종의 중국차를 식사 내내</p></div>
+    </div>
+  </div>
+</div>
+<div id="location_3" class="wrap">
+  <div class="loc">
+    <div>
+      <h3 style="margin-bottom:14px">영업시간 및 위치</h3>
+      <p><b>주소:</b> 650 Sample Street, San Francisco, CA 94108</p>
+      <p><b>딤섬:</b> 매일 오전 9시 ~ 오후 3시</p>
+      <p><b>저녁:</b> 매일 오후 5시 ~ 9시 30분</p>
+      <p><b>주말:</b> 얌차 오전 8시 30분부터</p>
+      <p><b>전화:</b> (415) 555-0145</p>
+    </div>
+    <div>
+      <a href="tel:+14155550145" class="link-btn" style="background:var(--dark);color:#fff">📞 전화 예약 (415) 555-0145</a>
+      <span class="link-btn" style="background:#03C75A;color:#fff" onclick="openNaver()">네이버 지도로 길찾기</span> <span class="link-btn" style="background:#4285F4;color:#fff" onclick="openMap()">Google 지도로 길찾기</span>
+      <span class="link-btn" style="background:var(--accent);color:#fff" onclick="openPop()">연회 · 기념일 예약</span>
+    </div>
+  </div>
+</div>
+<div class="credit">샘플 홈페이지입니다. 가게 이름, 주소, 전화번호는 가상이며 사진은 참고용 이미지입니다.<br>음식 사진 출처: <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (무료 라이선스) <a href="https://www.pexels.com/photo/30708205/" target="_blank" rel="noopener">dim sum</a> · <a href="https://www.pexels.com/photo/30116650/" target="_blank" rel="noopener">peking duck</a> · <a href="https://www.pexels.com/photo/32149257/" target="_blank" rel="noopener">steamers</a> · <a href="https://www.pexels.com/photo/32860331/" target="_blank" rel="noopener">platter</a> · <a href="https://www.pexels.com/photo/15915267/" target="_blank" rel="noopener">xiao long bao</a> · <a href="https://www.pexels.com/photo/32393811/" target="_blank" rel="noopener">siu mai</a> · <a href="https://www.pexels.com/photo/34315410/" target="_blank" rel="noopener">egg tarts</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+14155550145">📞 전화</a>
+  <span class="ab-line" onclick="openNaver()">📍 길찾기</span>
+  <span class="ab-main" onclick="openPop()">예약하기</span>
+</div>
+<div id="pop_3" class="modal">
+  <div class="modal-in">
+    <span onclick="closePop()" style="position:absolute;top:10px;right:14px;font-size:1.5rem;cursor:pointer">&times;</span>
+    <h3 style="margin-bottom:6px">테이블 예약</h3>
+    <p style="font-size:0.85rem;color:#666;margin-bottom:14px">주말 얌차는 금방 자리가 찹니다. 방문 시간을 알려주시면 자리를 맡아 둘게요.</p>
+    <label style="font-size:0.85rem;font-weight:bold">성함 / 연락처</label>
+    <input type="text" placeholder="예: 홍길동 / (415) 555-0199">
+    <label style="font-size:0.85rem;font-weight:bold">방문 희망 날짜 및 시간</label>
+    <input type="text" placeholder="예: 일요일 오전 11시">
+    <label style="font-size:0.85rem;font-weight:bold">방문 인원</label>
+    <select><option>2 ~ 4명</option><option>5 ~ 10명 (원탁)</option><option>11명 이상 (연회장)</option></select>
+    <div class="btn-gold" style="width:100%;text-align:center" onclick="sendForm()">예약 문의 보내기</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="ja" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">JADE LANTERN</span><span class="ko">玉燈點心 · DIM SUM</span></a>
+  <div class="nav">
+    <a href="#story_4">私たちについて</a>
+    <a href="#menu_4">お品書き</a>
+    <a href="#space_4">店内のご案内</a>
+    <a href="#location_4">アクセス</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">日本語</span><span class="lc">日本語</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="zh-Hant" onclick="pickLang('zh-Hant')">繁體中文</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a class="on" lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">予約する</span>
+  </div>
+</header>
+<div class="hero">
+  <div class="slides"><div class="slide"></div><div class="slide"></div><div class="slide"></div></div>
+  <div class="hero-in" style="max-width:680px">
+    <span style="color:var(--light);font-size:0.85rem;letter-spacing:2px">手づくり点心 · ローストダック · 中国茶</span>
+    <h1>竹のせいろ、香り高いお茶、<br>家族でいっぱいの円卓</h1>
+    <p>チャイナタウンで毎朝手で包む広東点心と、<br>つややかな北京ダック、上質なお茶をみんなで。</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <span class="btn-gold" onclick="openPop()">席を予約する</span>
+      <a href="#menu_4" class="btn-line">お品書きを見る</a>
+    </div>
+  </div>
+</div>
+<div id="story_4" class="wrap">
+  <div class="grid2">
+    <div class="card-dark">
+      <span class="badge">夜明けから手で包んでいます</span>
+      <h3 style="color:var(--light);margin-bottom:10px">ハーガウも小籠包も、料理人がひとつずつ手でひだを寄せます</h3>
+      <p style="font-size:0.92rem;color:#DDD">皮は注文ごとにのばし、鴨は24時間風干し。お茶は福建や雲南の小さな農園から届きます。</p>
+    </div>
+    <div>
+      <h3 style="font-size:1.5rem;margin-bottom:12px;line-height:1.4">飲茶はこうでなくちゃ。<br>にぎやかに、たっぷり、みんなで</h3>
+      <p style="color:#555;margin-bottom:10px">ジェイド・ランタンは香港の茶楼の活気をサンフランシスコへ。高く積まれたせいろ、注がれ続けるお茶、テーブルを回る料理。</p>
+      <p style="color:#555">平日のさっとランチ、週末の家族飲茶、テーブルで切り分ける北京ダックの宴会まで。</p>
+    </div>
+  </div>
+</div>
+<div id="menu_4" class="white-bg">
+  <div class="wrap">
+    <div class="title"><span>SIGNATURE MENU</span><h2>ジェイド・ランタンのメニュー</h2></div>
+    <p class="tab-hint">カテゴリーをタップしてメニューをご覧ください</p>
+    <div class="tabs">
+      <span id="t1_4" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="9" ry="3"/><path d="M3 9v6c0 1.7 4 3 9 3s9-1.3 9-3V9"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>点心＆ロースト</span>
+      <span id="t2_4" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h11v5a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path d="M17 11h1.5a2 2 0 0 1 0 4H17"/><path d="M6 12 3 9"/><path d="M10 10V8h3v2"/><path d="M11.5 8V6.5"/></svg>一品料理＆お茶</span>
+    </div>
+    <div id="m1_4">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/30116650/pexels-photo-30116650.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Sliced Peking duck with pancakes" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>北京ダック</b><span class="sub">シェフのスペシャリテ</span><p>パリッと焼いた鴨をテーブルで切り分け、薄餅、きゅうり、ねぎ、甜麺醤と</p></div><div class="price">$58<small>1羽</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/32860331/pexels-photo-32860331.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Dim sum in bamboo steamers" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>点心盛り合わせ</b><span class="sub">シェフのおまかせ</span><p>ハーガウ、焼売、チャーシューまんと季節の点心をせいろの塔で</p></div><div class="price">$32</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/15915267/pexels-photo-15915267.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Xiao long bao soup dumplings" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>小籠包</b><span class="sub">スープ入り小籠包</span><p>スープたっぷりの豚肉の小籠包、生姜と黒酢のたれで</p></div><div class="price">$14<small>6個</small></div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/30116650/pexels-photo-30116650.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Peking duck" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/32393811/pexels-photo-32393811.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Siu mai" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>2名様の宴席セット</b><span class="sub">シェアして</span><p>北京ダック半羽、点心盛り合わせ、季節の青菜、お茶1ポット</p></div><div class="price">$78<small>2名様</small></div></div>
+    </div>
+    <div id="m2_4" style="display:none">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/32393811/pexels-photo-32393811.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Siu mai dumplings" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>豚肉とエビの焼売</b><span class="sub">蒸し点心</span><p>豚肉とエビを包んだ焼売に魚卵をのせて</p></div><div class="price">$9<small>4個</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34315410/pexels-photo-34315410.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Egg tarts" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>エッグタルト</b><span class="sub">スイーツ</span><p>サクサクの生地になめらかなカスタード、毎時焼きたて</p></div><div class="price">$7<small>3個</small></div></div>
+      <div class="row"><div><b>中国茶サービス</b><span class="sub">Cha</span><p>ジャスミン、鉄観音、プーアル、菊花茶。お食事中おかわり自由</p></div><div class="price">$4<small>お一人様</small></div></div>
+    </div>
+  </div>
+</div>
+<div id="space_4" class="space-bg">
+  <div class="wrap">
+    <div class="title"><span>OUR SPACE</span><h2 style="color:#fff">大人数のテーブルと大家族のために</h2></div>
+    <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">駐車サービス</h4><p style="font-size:0.88rem;color:#DDD">ポーツマス・スクエア駐車場2時間無料</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">エレベーター完備</h4><p style="font-size:0.88rem;color:#DDD">2階のダイニングホールまでエレベーターで</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">宴会場</h4><p style="font-size:0.88rem;color:#DDD">円卓と個室で最大40名様</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 18h22v10a10 10 0 0 1-10 10h-2A10 10 0 0 1 11 28z"/><path d="M33 21h3a4 4 0 0 1 0 8h-3"/><path d="M11 21 5 15"/><path d="M19 18v-4h6v4"/><path d="M22 14v-3"/></svg><h4 style="color:var(--light);margin-bottom:6px">中国茶サービス</h4><p style="font-size:0.88rem;color:#DDD">20種以上の中国茶をお食事中ずっと</p></div>
+    </div>
+  </div>
+</div>
+<div id="location_4" class="wrap">
+  <div class="loc">
+    <div>
+      <h3 style="margin-bottom:14px">営業時間・アクセス</h3>
+      <p><b>住所：</b> 650 Sample Street, San Francisco, CA 94108</p>
+      <p><b>点心:</b> 毎日 9:00〜15:00</p>
+      <p><b>ディナー:</b> 毎日 17:00〜21:30</p>
+      <p><b>週末:</b> 飲茶は8:30から</p>
+      <p><b>電話：</b> (415) 555-0145</p>
+    </div>
+    <div>
+      <a href="tel:+14155550145" class="link-btn" style="background:var(--dark);color:#fff">📞 電話で予約する (415) 555-0145</a>
+      <span class="link-btn" style="background:#4285F4;color:#fff" onclick="openMap()">Google マップで道順を見る</span>
+      <span class="link-btn" style="background:var(--accent);color:#fff" onclick="openPop()">宴会・お祝いのご予約</span>
+    </div>
+  </div>
+</div>
+<div class="credit">これはサンプルのウェブサイトです。店名・住所・電話番号は架空のものであり、写真はイメージです。<br>料理写真：<a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a>（フリーライセンス） <a href="https://www.pexels.com/photo/30708205/" target="_blank" rel="noopener">dim sum</a> · <a href="https://www.pexels.com/photo/30116650/" target="_blank" rel="noopener">peking duck</a> · <a href="https://www.pexels.com/photo/32149257/" target="_blank" rel="noopener">steamers</a> · <a href="https://www.pexels.com/photo/32860331/" target="_blank" rel="noopener">platter</a> · <a href="https://www.pexels.com/photo/15915267/" target="_blank" rel="noopener">xiao long bao</a> · <a href="https://www.pexels.com/photo/32393811/" target="_blank" rel="noopener">siu mai</a> · <a href="https://www.pexels.com/photo/34315410/" target="_blank" rel="noopener">egg tarts</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+14155550145">📞 電話</a>
+  <span class="ab-line" onclick="openMap()">📍 道順</span>
+  <span class="ab-main" onclick="openPop()">予約する</span>
+</div>
+<div id="pop_4" class="modal">
+  <div class="modal-in">
+    <span onclick="closePop()" style="position:absolute;top:10px;right:14px;font-size:1.5rem;cursor:pointer">&times;</span>
+    <h3 style="margin-bottom:6px">席を予約する</h3>
+    <p style="font-size:0.85rem;color:#666;margin-bottom:14px">週末の飲茶はすぐに満席になります。ご来店時間をお知らせいただければお席をご用意します。</p>
+    <label style="font-size:0.85rem;font-weight:bold">お名前・電話番号</label>
+    <input type="text" placeholder="例： 山田 花子 / (415) 555-0199">
+    <label style="font-size:0.85rem;font-weight:bold">ご希望の日時</label>
+    <input type="text" placeholder="例： 日曜日 11:00">
+    <label style="font-size:0.85rem;font-weight:bold">人数</label>
+    <select><option>2〜4名様</option><option>5〜10名様（円卓）</option><option>11名様以上（宴会場）</option></select>
+    <div class="btn-gold" style="width:100%;text-align:center" onclick="sendForm()">予約リクエストを送信</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="fr" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">JADE LANTERN</span><span class="ko">玉燈點心 · DIM SUM</span></a>
+  <div class="nav">
+    <a href="#story_5">Notre Histoire</a>
+    <a href="#menu_5">La Carte</a>
+    <a href="#space_5">Le Lieu</a>
+    <a href="#location_5">Nous Trouver</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Français</span><span class="lc">FR</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="zh-Hant" onclick="pickLang('zh-Hant')">繁體中文</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a class="on" lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Réserver</span>
+  </div>
+</header>
+<div class="hero">
+  <div class="slides"><div class="slide"></div><div class="slide"></div><div class="slide"></div></div>
+  <div class="hero-in" style="max-width:680px">
+    <span style="color:var(--light);font-size:0.85rem;letter-spacing:2px">DIM SUM FAITS MAIN · CANARD RÔTI · THÉ</span>
+    <h1>Paniers en bambou, thé parfumé <br>et une table pleine de famille</h1>
+    <p>Dim sum cantonais pliés à la main chaque matin à Chinatown, <br>avec canard laqué de Pékin et grands thés à partager.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <span class="btn-gold" onclick="openPop()">Réserver une Table</span>
+      <a href="#menu_5" class="btn-line">Voir la Carte</a>
+    </div>
+  </div>
+</div>
+<div id="story_5" class="wrap">
+  <div class="grid2">
+    <div class="card-dark">
+      <span class="badge">PLIÉS À LA MAIN À L’AUBE</span>
+      <h3 style="color:var(--light);margin-bottom:10px">Nos chefs plissent à la main chaque har gow et xiao long bao</h3>
+      <p style="font-size:0.92rem;color:#DDD">La pâte est abaissée à la commande, les canards sèchent 24 heures et nos thés viennent de petites fermes du Fujian et du Yunnan.</p>
+    </div>
+    <div>
+      <h3 style="font-size:1.5rem;margin-bottom:12px;line-height:1.4">Le yum cha comme il se doit : <br>bruyant, généreux et partagé</h3>
+      <p style="color:#555;margin-bottom:10px">Jade Lantern apporte à San Francisco l’animation d’une maison de thé de Hong Kong : paniers empilés, thé servi à volonté et plats qui circulent.</p>
+      <p style="color:#555">Un déjeuner rapide en semaine, un yum cha en famille le week-end ou un banquet avec canard découpé à table.</p>
+    </div>
+  </div>
+</div>
+<div id="menu_5" class="white-bg">
+  <div class="wrap">
+    <div class="title"><span>NOTRE CARTE</span><h2>La Carte Jade Lantern</h2></div>
+    <p class="tab-hint">Touchez une catégorie pour découvrir la carte</p>
+    <div class="tabs">
+      <span id="t1_5" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="9" ry="3"/><path d="M3 9v6c0 1.7 4 3 9 3s9-1.3 9-3V9"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>Dim Sum et Rôtis</span>
+      <span id="t2_5" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h11v5a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path d="M17 11h1.5a2 2 0 0 1 0 4H17"/><path d="M6 12 3 9"/><path d="M10 10V8h3v2"/><path d="M11.5 8V6.5"/></svg>Petites Assiettes et Thé</span>
+    </div>
+    <div id="m1_5">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/30116650/pexels-photo-30116650.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Sliced Peking duck with pancakes" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Canard Laqué de Pékin</b><span class="sub">Signature du Chef</span><p>Canard croustillant découpé à table, crêpes, concombre, ciboule et sauce hoisin</p></div><div class="price">$58<small>canard entier</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/32860331/pexels-photo-32860331.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Dim sum in bamboo steamers" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Assortiment de Dim Sum</b><span class="sub">Sélection du Chef</span><p>Tour de paniers : har gow, siu mai, char siu bao et spécialités de saison</p></div><div class="price">$32</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/15915267/pexels-photo-15915267.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Xiao long bao soup dumplings" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Xiao Long Bao</b><span class="sub">Raviolis à Soupe</span><p>Délicats raviolis au porc et bouillon, sauce gingembre-vinaigre noir</p></div><div class="price">$14<small>6 pièces</small></div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/30116650/pexels-photo-30116650.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Peking duck" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/32393811/pexels-photo-32393811.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Siu mai" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Banquet pour Deux</b><span class="sub">À Partager</span><p>Demi-canard laqué, assortiment de dim sum, légumes de saison et une théière</p></div><div class="price">$78<small>pour deux</small></div></div>
+    </div>
+    <div id="m2_5" style="display:none">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/32393811/pexels-photo-32393811.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Siu mai dumplings" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Siu Mai Porc et Crevette</b><span class="sub">Vapeur</span><p>Raviolis ouverts au porc et à la crevette, touche d’œufs de poisson</p></div><div class="price">$9<small>4 pièces</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34315410/pexels-photo-34315410.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Egg tarts" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Tartelettes aux Œufs</b><span class="sub">Sucré</span><p>Pâte feuilletée et crème dorée soyeuse, cuites toutes les heures</p></div><div class="price">$7<small>3 pièces</small></div></div>
+      <div class="row"><div><b>Service de Thé</b><span class="sub">Cha</span><p>Jasmin, tieguanyin, pu’er ou chrysanthème, resservi tout le repas</p></div><div class="price">$4<small>par personne</small></div></div>
+    </div>
+  </div>
+</div>
+<div id="space_5" class="space-bg">
+  <div class="wrap">
+    <div class="title"><span>LE LIEU</span><h2 style="color:#fff">Pour les Grandes Tables et les Grandes Familles</h2></div>
+    <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Parking Validé</h4><p style="font-size:0.88rem;color:#DDD">Deux heures gratuites au parking Portsmouth Square</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Ascenseur</h4><p style="font-size:0.88rem;color:#DDD">Ascenseur jusqu’à notre salle au premier étage</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Salles de Banquet</h4><p style="font-size:0.88rem;color:#DDD">Tables rondes et salons privés jusqu’à 40 personnes</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 18h22v10a10 10 0 0 1-10 10h-2A10 10 0 0 1 11 28z"/><path d="M33 21h3a4 4 0 0 1 0 8h-3"/><path d="M11 21 5 15"/><path d="M19 18v-4h6v4"/><path d="M22 14v-3"/></svg><h4 style="color:var(--light);margin-bottom:6px">Service de Thé</h4><p style="font-size:0.88rem;color:#DDD">Plus de 20 thés chinois servis tout le repas</p></div>
+    </div>
+  </div>
+</div>
+<div id="location_5" class="wrap">
+  <div class="loc">
+    <div>
+      <h3 style="margin-bottom:14px">Horaires et Adresse</h3>
+      <p><b>Adresse :</b> 650 Sample Street, San Francisco, CA 94108</p>
+      <p><b>Dim sum:</b> tous les jours, 9h00 – 15h00</p>
+      <p><b>Dîner:</b> tous les jours, 17h00 – 21h30</p>
+      <p><b>Week-end:</b> yum cha dès 8h30</p>
+      <p><b>Téléphone :</b> (415) 555-0145</p>
+    </div>
+    <div>
+      <a href="tel:+14155550145" class="link-btn" style="background:var(--dark);color:#fff">📞 Appeler le (415) 555-0145</a>
+      <span class="link-btn" style="background:#4285F4;color:#fff" onclick="openMap()">Itinéraire avec Google Maps</span>
+      <span class="link-btn" style="background:var(--accent);color:#fff" onclick="openPop()">Banquets et Célébrations</span>
+    </div>
+  </div>
+</div>
+<div class="credit">Site web d’exemple. Le restaurant, l’adresse et le numéro de téléphone sont fictifs ; les photos sont non contractuelles.<br>Photos de <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (licence gratuite) : <a href="https://www.pexels.com/photo/30708205/" target="_blank" rel="noopener">dim sum</a> · <a href="https://www.pexels.com/photo/30116650/" target="_blank" rel="noopener">peking duck</a> · <a href="https://www.pexels.com/photo/32149257/" target="_blank" rel="noopener">steamers</a> · <a href="https://www.pexels.com/photo/32860331/" target="_blank" rel="noopener">platter</a> · <a href="https://www.pexels.com/photo/15915267/" target="_blank" rel="noopener">xiao long bao</a> · <a href="https://www.pexels.com/photo/32393811/" target="_blank" rel="noopener">siu mai</a> · <a href="https://www.pexels.com/photo/34315410/" target="_blank" rel="noopener">egg tarts</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+14155550145">📞 Appeler</a>
+  <span class="ab-line" onclick="openMap()">📍 Itinéraire</span>
+  <span class="ab-main" onclick="openPop()">Réserver</span>
+</div>
+<div id="pop_5" class="modal">
+  <div class="modal-in">
+    <span onclick="closePop()" style="position:absolute;top:10px;right:14px;font-size:1.5rem;cursor:pointer">&times;</span>
+    <h3 style="margin-bottom:6px">Réserver une Table</h3>
+    <p style="font-size:0.85rem;color:#666;margin-bottom:14px">Le yum cha du week-end se remplit vite. Dites-nous quand vous venez, on vous garde une table.</p>
+    <label style="font-size:0.85rem;font-weight:bold">Nom et téléphone</label>
+    <input type="text" placeholder="ex. Camille Martin / (415) 555-0199">
+    <label style="font-size:0.85rem;font-weight:bold">Date et heure souhaitées</label>
+    <input type="text" placeholder="ex. dimanche, 11h00">
+    <label style="font-size:0.85rem;font-weight:bold">Nombre de personnes</label>
+    <select><option>2 – 4 personnes</option><option>5 – 10 personnes (table ronde)</option><option>11+ personnes (salle de banquet)</option></select>
+    <div class="btn-gold" style="width:100%;text-align:center" onclick="sendForm()">Envoyer la demande</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="de" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">JADE LANTERN</span><span class="ko">玉燈點心 · DIM SUM</span></a>
+  <div class="nav">
+    <a href="#story_6">Unsere Geschichte</a>
+    <a href="#menu_6">Speisekarte</a>
+    <a href="#space_6">Ambiente</a>
+    <a href="#location_6">Anfahrt</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Deutsch</span><span class="lc">DE</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="zh-Hant" onclick="pickLang('zh-Hant')">繁體中文</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a class="on" lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Reservieren</span>
+  </div>
+</header>
+<div class="hero">
+  <div class="slides"><div class="slide"></div><div class="slide"></div><div class="slide"></div></div>
+  <div class="hero-in" style="max-width:680px">
+    <span style="color:var(--light);font-size:0.85rem;letter-spacing:2px">HANDGEMACHTE DIM SUM · GEBRATENE ENTE · TEE</span>
+    <h1>Bambuskörbe, duftender Tee <br>und ein Tisch voller Familie</h1>
+    <p>Kantonesische Dim Sum, jeden Morgen in Chinatown von Hand gefaltet, <br>mit glasierter Pekingente und feinen Tees zum Teilen.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <span class="btn-gold" onclick="openPop()">Tisch reservieren</span>
+      <a href="#menu_6" class="btn-line">Zur Speisekarte</a>
+    </div>
+  </div>
+</div>
+<div id="story_6" class="wrap">
+  <div class="grid2">
+    <div class="card-dark">
+      <span class="badge">IM MORGENGRAUEN VON HAND GEFALTET</span>
+      <h3 style="color:var(--light);margin-bottom:10px">Unsere Köche falten jedes Har Gow und Xiao Long Bao von Hand</h3>
+      <p style="font-size:0.92rem;color:#DDD">Der Teig wird auf Bestellung ausgerollt, die Enten trocknen 24 Stunden an der Luft, und unsere Tees kommen von kleinen Farmen in Fujian und Yunnan.</p>
+    </div>
+    <div>
+      <h3 style="font-size:1.5rem;margin-bottom:12px;line-height:1.4">Yum Cha, wie es sein soll: <br>laut, großzügig und geteilt</h3>
+      <p style="color:#555;margin-bottom:10px">Jade Lantern bringt das Treiben eines Hongkonger Teehauses nach San Francisco: hoch gestapelte Dampfkörbe, unbegrenzt Tee und Teller, die die Runde machen.</p>
+      <p style="color:#555">Ein schnelles Mittagessen unter der Woche, Yum Cha mit der Familie am Wochenende oder ein Bankett mit am Tisch tranchierter Pekingente.</p>
+    </div>
+  </div>
+</div>
+<div id="menu_6" class="white-bg">
+  <div class="wrap">
+    <div class="title"><span>SIGNATURE-GERICHTE</span><h2>Die Jade-Lantern-Karte</h2></div>
+    <p class="tab-hint">Tippen Sie auf eine Kategorie</p>
+    <div class="tabs">
+      <span id="t1_6" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="9" ry="3"/><path d="M3 9v6c0 1.7 4 3 9 3s9-1.3 9-3V9"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>Dim Sum und Braten</span>
+      <span id="t2_6" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h11v5a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path d="M17 11h1.5a2 2 0 0 1 0 4H17"/><path d="M6 12 3 9"/><path d="M10 10V8h3v2"/><path d="M11.5 8V6.5"/></svg>Kleine Gerichte und Tee</span>
+    </div>
+    <div id="m1_6">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/30116650/pexels-photo-30116650.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Sliced Peking duck with pancakes" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Pekingente</b><span class="sub">Signature des Chefs</span><p>Knusprig glasierte Ente, am Tisch tranchiert, mit Pfannkuchen, Gurke, Lauchzwiebel und Hoisin</p></div><div class="price">$58<small>ganze Ente</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/32860331/pexels-photo-32860331.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Dim sum in bamboo steamers" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Dim-Sum-Platte</b><span class="sub">Auswahl des Chefs</span><p>Ein Turm aus Dampfkörben mit Har Gow, Siu Mai, Char Siu Bao und Saisonspezialitäten</p></div><div class="price">$32</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/15915267/pexels-photo-15915267.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Xiao long bao soup dumplings" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Xiao Long Bao</b><span class="sub">Suppen-Teigtaschen</span><p>Zarte Schweinefleisch-Suppentaschen mit Ingwer-Schwarzessig-Dip</p></div><div class="price">$14<small>6 Stück</small></div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/30116650/pexels-photo-30116650.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Peking duck" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/32393811/pexels-photo-32393811.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Siu mai" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Bankett für Zwei</b><span class="sub">Zum Teilen</span><p>Halbe Pekingente, Dim-Sum-Platte, Saisongemüse und eine Kanne Tee</p></div><div class="price">$78<small>für zwei</small></div></div>
+    </div>
+    <div id="m2_6" style="display:none">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/32393811/pexels-photo-32393811.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Siu mai dumplings" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Siu Mai mit Schwein und Garnele</b><span class="sub">Gedämpft</span><p>Offene Teigtaschen mit Schwein und Garnele, ein Hauch Fischrogen</p></div><div class="price">$9<small>4 Stück</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34315410/pexels-photo-34315410.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Egg tarts" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Eiertörtchen</b><span class="sub">Süß</span><p>Blätterteig mit seidiger goldener Creme, stündlich frisch gebacken</p></div><div class="price">$7<small>3 Stück</small></div></div>
+      <div class="row"><div><b>Teeservice</b><span class="sub">Cha</span><p>Jasmin, Tieguanyin, Pu’er oder Chrysantheme, das ganze Essen über nachgeschenkt</p></div><div class="price">$4<small>pro Person</small></div></div>
+    </div>
+  </div>
+</div>
+<div id="space_6" class="space-bg">
+  <div class="wrap">
+    <div class="title"><span>UNSER LOKAL</span><h2 style="color:#fff">Für große Tische und noch größere Familien</h2></div>
+    <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Parkservice</h4><p style="font-size:0.88rem;color:#DDD">Zwei Stunden gratis in der Portsmouth-Square-Garage</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Aufzug</h4><p style="font-size:0.88rem;color:#DDD">Aufzug zu unserem Speisesaal im ersten Stock</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Bankettsäle</h4><p style="font-size:0.88rem;color:#DDD">Runde Tische und private Räume für bis zu 40 Personen</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 18h22v10a10 10 0 0 1-10 10h-2A10 10 0 0 1 11 28z"/><path d="M33 21h3a4 4 0 0 1 0 8h-3"/><path d="M11 21 5 15"/><path d="M19 18v-4h6v4"/><path d="M22 14v-3"/></svg><h4 style="color:var(--light);margin-bottom:6px">Feiner Teeservice</h4><p style="font-size:0.88rem;color:#DDD">Über 20 chinesische Tees, das ganze Essen über</p></div>
+    </div>
+  </div>
+</div>
+<div id="location_6" class="wrap">
+  <div class="loc">
+    <div>
+      <h3 style="margin-bottom:14px">Öffnungszeiten &amp; Anfahrt</h3>
+      <p><b>Adresse:</b> 650 Sample Street, San Francisco, CA 94108</p>
+      <p><b>Dim Sum:</b> täglich, 9:00 – 15:00</p>
+      <p><b>Abend:</b> täglich, 17:00 – 21:30</p>
+      <p><b>Wochenende:</b> Yum Cha ab 8:30</p>
+      <p><b>Telefon:</b> (415) 555-0145</p>
+    </div>
+    <div>
+      <a href="tel:+14155550145" class="link-btn" style="background:var(--dark);color:#fff">📞 Anrufen: (415) 555-0145</a>
+      <span class="link-btn" style="background:#4285F4;color:#fff" onclick="openMap()">Route in Google Maps</span>
+      <span class="link-btn" style="background:var(--accent);color:#fff" onclick="openPop()">Bankette und Feiern</span>
+    </div>
+  </div>
+</div>
+<div class="credit">Beispiel-Website. Restaurant, Adresse und Telefonnummer sind fiktiv, die Fotos dienen nur zur Illustration.<br>Food-Fotos von <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (freie Lizenz): <a href="https://www.pexels.com/photo/30708205/" target="_blank" rel="noopener">dim sum</a> · <a href="https://www.pexels.com/photo/30116650/" target="_blank" rel="noopener">peking duck</a> · <a href="https://www.pexels.com/photo/32149257/" target="_blank" rel="noopener">steamers</a> · <a href="https://www.pexels.com/photo/32860331/" target="_blank" rel="noopener">platter</a> · <a href="https://www.pexels.com/photo/15915267/" target="_blank" rel="noopener">xiao long bao</a> · <a href="https://www.pexels.com/photo/32393811/" target="_blank" rel="noopener">siu mai</a> · <a href="https://www.pexels.com/photo/34315410/" target="_blank" rel="noopener">egg tarts</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+14155550145">📞 Anrufen</a>
+  <span class="ab-line" onclick="openMap()">📍 Route</span>
+  <span class="ab-main" onclick="openPop()">Reservieren</span>
+</div>
+<div id="pop_6" class="modal">
+  <div class="modal-in">
+    <span onclick="closePop()" style="position:absolute;top:10px;right:14px;font-size:1.5rem;cursor:pointer">&times;</span>
+    <h3 style="margin-bottom:6px">Tisch reservieren</h3>
+    <p style="font-size:0.85rem;color:#666;margin-bottom:14px">Yum Cha am Wochenende ist schnell ausgebucht. Sagen Sie uns, wann Sie kommen, wir halten einen Tisch frei.</p>
+    <label style="font-size:0.85rem;font-weight:bold">Name &amp; Telefon</label>
+    <input type="text" placeholder="z. B. Anna Schmidt / (415) 555-0199">
+    <label style="font-size:0.85rem;font-weight:bold">Wunschdatum &amp; Uhrzeit</label>
+    <input type="text" placeholder="z. B. Sonntag, 11:00">
+    <label style="font-size:0.85rem;font-weight:bold">Personenzahl</label>
+    <select><option>2 – 4 Personen</option><option>5 – 10 Personen (runder Tisch)</option><option>11+ Personen (Bankettsaal)</option></select>
+    <div class="btn-gold" style="width:100%;text-align:center" onclick="sendForm()">Anfrage senden</div>
+  </div>
+</div>
+</div>
+<script>
+  var C = {"codes": ["en", "zh-Hant", "es", "ko", "ja", "fr", "de"], "idx": {"en": 0, "zh-Hant": 1, "es": 2, "ko": 3, "ja": 4, "fr": 5, "de": 6}, "T": {"en": "Jade Lantern | Dim Sum & Roast House", "zh-Hant": "玉燈點心 | 點心及燒味", "es": "Jade Lantern | Dim Sum y Asados", "ko": "옥등 딤섬 Jade Lantern | 딤섬 & 로스트 하우스", "ja": "ジェイド・ランタン 玉燈點心 | 点心＆ロースト", "fr": "Jade Lantern | Dim Sum et Rôtisserie", "de": "Jade Lantern | Dim Sum und Bratenhaus"}, "AL": {"en": "Thank you! Your request has been received. We will contact you shortly to confirm.", "zh-Hant": "多謝！我們已收到您的訂座要求，稍後會致電與您確認。", "es": "¡Gracias! Recibimos tu solicitud. Te contactaremos en breve para confirmar.", "ko": "예약 문의가 접수되었습니다! 확인 후 연락드리겠습니다.", "ja": "ありがとうございます。ご予約リクエストを受け付けました。確認のため、折り返しご連絡いたします。", "fr": "Merci ! Nous avons bien reçu votre demande. Nous vous recontactons très vite pour la confirmer.", "de": "Vielen Dank! Ihre Anfrage ist eingegangen. Wir melden uns in Kürze zur Bestätigung."}, "AD": {"en": "650 Sample Street, San Francisco, CA 94108", "zh-Hant": "650 Sample Street, San Francisco, CA 94108", "es": "650 Sample Street, San Francisco, CA 94108", "ko": "650 Sample Street, San Francisco, CA 94108", "ja": "650 Sample Street, San Francisco, CA 94108", "fr": "650 Sample Street, San Francisco, CA 94108", "de": "650 Sample Street, San Francisco, CA 94108"}};
+  var CUR = 0;
+  function $i(id) { return document.getElementById(id + (CUR ? '_' + CUR : '')); }
+  function openPop() { $i('pop').style.display = 'flex'; }
+  function closePop() { $i('pop').style.display = 'none'; }
+  function code() { return C.codes[CUR]; }
+  function sendForm() { alert(C.AL[code()]); closePop(); }
+  function showTab(n) {
+    $i('m1').style.display = (n === 1) ? 'block' : 'none';
+    $i('m2').style.display = (n === 2) ? 'block' : 'none';
+    $i('t1').className = (n === 1) ? 'tab on' : 'tab';
+    $i('t2').className = (n === 2) ? 'tab on' : 'tab';
+  }
+  function openNaver() {
+    window.open('https://map.naver.com/p/search/' + encodeURIComponent(C.AD[code()]), '_blank');
+  }
+  function openMap() {
+    window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.AD[code()]), '_blank');
+  }
+  function closeMenus() {
+    var o = document.querySelectorAll('.lang.open');
+    for (var i = 0; i < o.length; i++) { o[i].classList.remove('open'); }
+  }
+  function langMenu(e, el) {
+    e.stopPropagation();
+    var p = el.parentNode, was = p.classList.contains('open');
+    closeMenus();
+    if (!was) { p.classList.add('open'); }
+  }
+  document.addEventListener('click', closeMenus);
+  function setLang(c) {
+    if (!(c in C.idx)) { c = C.codes[0]; }
+    CUR = C.idx[c];
+    var els = document.querySelectorAll('.L');
+    for (var i = 0; i < els.length; i++) { els[i].hidden = (els[i].getAttribute('data-l') !== c); }
+    document.documentElement.lang = c;
+    document.title = C.T[c];
+  }
+  function pickLang(c) {
+    var y = window.scrollY;
+    closeMenus();
+    setLang(c);
+    window.scrollTo(0, y);
+    try { localStorage.setItem('site-lang', c); } catch (e) {}
+  }
+  function detect() {
+    var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < ls.length; i++) {
+      var l = String(ls[i]).toLowerCase(), p = l.split('-')[0];
+      if (p === 'zh') {
+        var trad = /hant|tw|hk|mo/.test(l);
+        var pref = trad ? ['zh-Hant', 'zh'] : ['zh', 'zh-Hant'];
+        for (var k = 0; k < 2; k++) { if (pref[k] in C.idx) { return pref[k]; } }
+      } else {
+        for (var j = 0; j < C.codes.length; j++) { if (C.codes[j].split('-')[0] === p) { return C.codes[j]; } }
+      }
+    }
+    return C.codes[0];
+  }
+  (function () {
+    var s = null;
+    try { s = localStorage.getItem('site-lang'); } catch (e) {}
+    setLang(s && (s in C.idx) ? s : detect());
+  })();
+</script>
+</body>
+</html>

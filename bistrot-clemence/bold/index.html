@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bistrot Clémence | French Bistro & Wine Bar</title>
+<meta name="description" content="Steak frites, moules marinières and natural wines in Lincoln Park, Chicago.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-jp@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-jp@5/700.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block}
+  header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:14px 5%}
+  .nav{display:flex;gap:22px;align-items:center}
+  .nav>a{text-decoration:none;color:inherit}
+  .logo{text-decoration:none;color:inherit;display:inline-flex;flex-direction:column;line-height:1}
+  .btn-dark{cursor:pointer;display:inline-block;white-space:nowrap}
+  h1,h2,h3,h4,.row b{font-family:var(--fh)}
+  .tab{cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+  .tab-ico{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .row b{display:block}
+  .thumb{object-fit:cover;flex-shrink:0;background:var(--soft)}
+  .thumb.combo{position:relative;overflow:hidden}
+  .thumb.combo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .thumb.combo img.right{clip-path:polygon(58% 0,100% 0,100% 100%,42% 100%);transition:clip-path .35s ease}
+  .thumb.combo::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 49.3%,#fff 49.6%,#fff 50.4%,transparent 50.7%);transition:opacity .25s;pointer-events:none}
+  .thumb.combo:hover::after{opacity:0}
+  .combo .zone{position:absolute;top:0;bottom:0;width:50%;z-index:3;cursor:pointer}
+  .combo .zl{left:0}.combo .zr{right:0}
+  .combo .zl:hover~img.right{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}
+  .combo .zr:hover~img.right{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  .picto{width:44px;height:44px;display:block;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .hrs p{margin-bottom:6px}
+  .box h4,.box p{color:inherit!important}
+  .box p{opacity:.78}
+  .lb{display:block;text-align:center;padding:13px;text-decoration:none;font-weight:700;margin-bottom:10px;cursor:pointer}
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:999;align-items:center;justify-content:center}
+  .modal-in{width:90%;max-width:400px;padding:28px;position:relative}
+  .modal-in .x{position:absolute;top:10px;right:16px;font-size:1.6rem;cursor:pointer;line-height:1}
+  .modal-in h3{margin-bottom:6px;font-size:1.35rem}
+  .modal-in .mp{font-size:.86rem;opacity:.75;margin-bottom:16px}
+  .modal-in label{display:block;font-size:.82rem;font-weight:700;margin-bottom:4px}
+  .modal-in input,.modal-in select{width:100%;padding:11px;margin-bottom:14px;font:inherit;font-size:.95rem}
+  .send{display:block;text-align:center;cursor:pointer;padding:14px;font-weight:700}
+  .credit{text-align:center;font-size:.72rem;padding:26px 20px 34px;line-height:1.7}
+  .credit a{color:inherit}
+  .actionbar{display:none}
+  @media(max-width:768px){
+    .nav>a{display:none}
+    .actionbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:150;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+    .actionbar a,.actionbar span{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 4px;font-weight:700;font-size:.88rem;text-decoration:none;cursor:pointer}
+    body{padding-bottom:72px}
+  }
+  :root{--bg:#FFF4DE;--text:#151515;--dark:#151515;--accent:#FF3E7F;--yel:#FFD23F;--teal:#00A19A;--ora:#FF6B1A;--line:#151515;--soft:#FFE7B3}
+  header{background:var(--yel);border-bottom:3px solid var(--text)}
+  .logo{background:var(--text);color:var(--yel);padding:8px 14px;transform:rotate(-2deg)}
+  .logo .en{font-family:var(--fh);font-size:1.3rem;letter-spacing:1.5px;text-transform:uppercase}
+  .logo .ko{font-size:.6rem;letter-spacing:2px;margin-top:3px;color:#fff}
+  .nav>a{font-weight:800;text-transform:uppercase;font-size:.86rem;letter-spacing:.5px}
+  .btn-dark{background:var(--accent);color:#fff;padding:10px 18px;font-weight:800;border:3px solid var(--text);box-shadow:4px 4px 0 var(--text);text-transform:uppercase;font-size:.88rem}
+  .lang-btn{border:3px solid var(--text)!important;border-radius:0!important}
+  .hero{padding:110px 5% 70px;background:var(--teal);color:#fff;position:relative;overflow:hidden;border-bottom:3px solid var(--text)}
+  .hero::before{content:"";position:absolute;right:-120px;top:-120px;width:460px;height:460px;border-radius:50%;background:var(--ora);opacity:.9}
+  .hero .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;position:relative}
+  .tag{display:inline-block;background:var(--yel);color:var(--text);font-weight:900;padding:6px 12px;border:3px solid var(--text);transform:rotate(-2deg);font-size:.8rem;letter-spacing:1px}
+  .hero h1{font-size:4.6rem;line-height:.98;text-transform:uppercase;margin:22px 0 20px;letter-spacing:.5px;text-shadow:4px 4px 0 var(--text)}
+  .hero p{font-size:1.1rem;max-width:520px;margin-bottom:30px;font-weight:500}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .b1,.b2{padding:15px 26px;font-weight:900;border:3px solid var(--text);box-shadow:5px 5px 0 var(--text);cursor:pointer;text-transform:uppercase;text-decoration:none;transition:transform .12s,box-shadow .12s}
+  .b1{background:var(--accent);color:#fff}.b2{background:#fff;color:var(--text)}
+  .b1:hover,.b2:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--text)}
+  .pic{position:relative}
+  .pic .ph{aspect-ratio:4/5;background:url('https://images.pexels.com/photos/33389162/pexels-photo-33389162.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover;border:4px solid var(--text);box-shadow:10px 10px 0 var(--text);transform:rotate(2.5deg)}
+  .burst{position:absolute;left:-40px;bottom:-30px;width:150px;height:150px;background:#111;isolation:isolate;word-break:keep-all;line-height:1.25;color:var(--text);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:.8rem;padding:24px;clip-path:polygon(50% 0,61% 13%,77% 6%,80% 22%,96% 24%,90% 39%,100% 50%,90% 61%,96% 76%,80% 78%,77% 94%,61% 87%,50% 100%,39% 87%,23% 94%,20% 78%,4% 76%,10% 61%,0 50%,10% 39%,4% 24%,20% 22%,23% 6%,39% 13%);transform:rotate(-8deg)}
+  .burst::before{content:"";position:absolute;inset:6px;background:var(--yel);clip-path:polygon(50% 0,61% 13%,77% 6%,80% 22%,96% 24%,90% 39%,100% 50%,90% 61%,96% 76%,80% 78%,77% 94%,61% 87%,50% 100%,39% 87%,23% 94%,20% 78%,4% 76%,10% 61%,0 50%,10% 39%,4% 24%,20% 22%,23% 6%,39% 13%);z-index:-1}
+  .marquee{background:var(--text);color:var(--yel);overflow:hidden;white-space:nowrap;border-bottom:3px solid var(--text);padding:12px 0}
+  .marquee div{display:inline-block;font-family:var(--fh);font-size:1.5rem;text-transform:uppercase;letter-spacing:1px;animation:mq 22s linear infinite}
+  .marquee span{margin:0 22px;color:var(--accent)}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.marquee div{animation:none}}
+  .sec{max-width:1180px;margin:0 auto;padding:80px 5%}
+  .big{font-size:3.2rem;text-transform:uppercase;line-height:1;margin:14px 0 20px;letter-spacing:.5px}
+  #story{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .blk{background:var(--text);color:#fff;padding:36px;border:3px solid var(--text);box-shadow:10px 10px 0 var(--accent)}
+  .blk h3{font-size:2rem;text-transform:uppercase;line-height:1.05;margin:16px 0 12px;color:var(--yel)}
+  #story p.t{font-size:1.05rem;margin-bottom:12px;font-weight:500}
+  .yel{background:var(--yel);border-top:3px solid var(--text);border-bottom:3px solid var(--text)}
+  .mtop{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+  .hint{font-weight:700;font-size:.9rem}
+  .tabs{display:flex;gap:12px;flex-wrap:wrap}
+  .tab{padding:12px 20px;background:#fff;border:3px solid var(--text);font-weight:900;text-transform:uppercase;font-size:.9rem;box-shadow:4px 4px 0 var(--text)}
+  .tab.on{background:var(--accent);color:#fff}
+  .mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .row{display:grid;grid-template-columns:130px 1fr;grid-template-rows:auto auto;column-gap:18px;background:#fff;border:3px solid var(--text);box-shadow:6px 6px 0 var(--text);padding:14px;transition:transform .15s}
+  .row:hover{transform:rotate(-.6deg) scale(1.01)}
+  .row .thumb{width:130px;height:130px;grid-row:1/3;border:3px solid var(--text)}
+  .row:not(:has(.thumb))>div{grid-column:1/3}
+  .row b{font-size:1.4rem;text-transform:uppercase;line-height:1.05;letter-spacing:.3px}
+  .row .sub{display:inline-block;background:var(--teal);color:#fff;font-weight:800;font-size:.72rem;padding:3px 8px;margin-top:6px;text-transform:uppercase;letter-spacing:.5px}
+  .row p{font-size:.9rem;margin-top:8px}
+  .price{font-family:var(--fh);font-size:2rem;color:var(--accent);align-self:end;line-height:1;margin-top:8px}
+  .price small{font-family:var(--fb);font-size:.75rem;color:var(--text);font-weight:800;margin-left:6px;text-transform:uppercase}
+  #space .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .box{padding:28px 20px;border:3px solid var(--text);box-shadow:6px 6px 0 var(--text);color:#fff}
+  .box:nth-child(1){background:var(--accent)}.box:nth-child(2){background:var(--teal)}.box:nth-child(3){background:var(--ora)}.box:nth-child(4){background:var(--text);color:var(--yel)}
+  .box .picto{stroke:currentColor;margin-bottom:14px;width:48px;height:48px;stroke-width:3}
+  .box h4{font-size:1.4rem;text-transform:uppercase;line-height:1.05;margin-bottom:8px}
+  .box p{font-size:.88rem;font-weight:500}
+  .loc{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;background:#fff;border:3px solid var(--text);box-shadow:10px 10px 0 var(--teal);padding:36px}
+  .hrs{font-weight:500}
+  .lb{border:3px solid var(--text);box-shadow:4px 4px 0 var(--text);text-transform:uppercase;background:var(--yel);color:var(--text)}
+  .lb2{background:var(--teal);color:#fff}.lb3{background:var(--accent);color:#fff}
+  .credit{font-weight:500}
+  .modal-in{background:#fff;border:4px solid var(--text);box-shadow:10px 10px 0 var(--accent)}
+  .modal-in h3{text-transform:uppercase;font-size:1.8rem}
+  .modal-in input,.modal-in select{border:3px solid var(--text)}
+  .send{background:var(--accent);color:#fff;border:3px solid var(--text);text-transform:uppercase}
+  .actionbar{background:var(--yel);border-top:3px solid var(--text)}
+  .actionbar a,.actionbar span{border:2px solid var(--text)}
+  .ab-line{background:#fff;color:var(--text)}.ab-main{background:var(--accent);color:#fff}
+  @media(max-width:900px){.hero .in{grid-template-columns:1fr;gap:34px}.pic{order:-1;width:100%;max-width:420px;margin:0 auto}.pic .ph{aspect-ratio:4/3}.hero{padding-top:96px}#story{grid-template-columns:1fr}#space .grid4{grid-template-columns:1fr 1fr}.loc{grid-template-columns:1fr}}
+  @media(max-width:768px){.hero h1{font-size:2.9rem}.hero br{display:none}.big{font-size:2.3rem}.mgrid{grid-template-columns:1fr}.burst{left:-10px;width:120px;height:120px;font-size:.66rem}.burst::before{inset:5px}}
+  @media(max-width:480px){.logo .ko{display:none}.logo .en{font-size:1.15rem!important;letter-spacing:1px!important}.row{grid-template-columns:96px 1fr}.row .thumb{width:96px;height:96px}.row b{font-size:1.15rem}.price{font-size:1.6rem}#space .grid4{grid-template-columns:1fr}}
+
+  .L[hidden]{display:none!important}
+  .L[data-l="en"]{--fb:'Rubik','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Impact',sans-serif;--fs:'Rubik',sans-serif;font-family:var(--fb)}
+  .L[data-l="fr"]{--fb:'Rubik','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Impact',sans-serif;--fs:'Rubik',sans-serif;font-family:var(--fb)}
+  .L[data-l="es"]{--fb:'Rubik','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Impact',sans-serif;--fs:'Rubik',sans-serif;font-family:var(--fb)}
+  .L[data-l="zh"]{--fb:'Rubik','Noto Sans SC','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Noto Serif SC','Impact',sans-serif;--fs:'Rubik','Noto Serif SC',sans-serif;font-family:var(--fb)}
+  .L[data-l="zh"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="zh"] .hero br{display:inline}.L[data-l="zh"] .hero h1{font-size:1.5rem}.L[data-l="zh"] .hero p{font-size:0.92rem}}
+  .L[data-l="ko"]{--fb:'Rubik','Noto Sans KR','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Noto Serif KR','Impact',sans-serif;--fs:'Rubik','Noto Serif KR',sans-serif;font-family:var(--fb)}
+  .L[data-l="ko"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="ko"] .hero br{display:inline}.L[data-l="ko"] .hero h1{font-size:1.5rem}.L[data-l="ko"] .hero p{font-size:0.92rem}}
+  .L[data-l="ja"]{--fb:'Rubik','Noto Sans JP','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Noto Serif JP','Impact',sans-serif;--fs:'Rubik','Noto Serif JP',sans-serif;font-family:var(--fb)}
+  .L[data-l="ja"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="ja"] .hero br{display:inline}.L[data-l="ja"] .hero h1{font-size:1.5rem}.L[data-l="ja"] .hero p{font-size:0.92rem}}
+  .L[data-l="de"]{--fb:'Rubik','Helvetica Neue',Arial,sans-serif;--fh:'Anton','Impact',sans-serif;--fs:'Rubik',sans-serif;font-family:var(--fb)}
+  .lang{position:relative}
+  .lang-btn{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--dark);font-weight:bold;font-size:0.85rem;cursor:pointer;white-space:nowrap;user-select:none;transition:background .2s}
+  .lang-btn:hover,.lang.open .lang-btn{background:var(--soft)}
+  .lang-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;flex-shrink:0}
+  .lang-btn .car{font-size:0.65rem;opacity:.6}
+  .lang-btn .lc{display:none}
+  .lang-menu{display:none;position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.16);padding:6px;min-width:170px;z-index:300;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+  .lang.open .lang-menu{display:block}
+  .lang-menu a{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:9px;color:#2A2622;font-size:0.92rem;cursor:pointer;white-space:nowrap;text-decoration:none}
+  .lang-menu a:hover{background:var(--soft)}
+  .lang-menu a.on{font-weight:bold;background:var(--soft)}
+  .lang-menu a.on::after{content:"✓";color:var(--accent)}
+  @media(max-width:480px){.nav{gap:6px}.lang-btn{padding:7px 9px;font-size:0.76rem}.lang-btn svg{display:none}.lang-btn .ln{display:none}.lang-btn .lc{display:inline}}
+  @media(max-width:480px){.logo{flex-shrink:1;min-width:0}.logo .en{white-space:nowrap;font-size:0.82rem;letter-spacing:1.5px}.logo .ko{white-space:nowrap;font-size:0.56rem;letter-spacing:1px}header{gap:8px}.nav .btn-dark{white-space:nowrap}}
+  @media(max-width:360px){.logo .ko{display:none}}
+  @media(max-width:480px){.tabs{border-radius:22px}.tab{flex:1;justify-content:center;white-space:normal;text-align:center;line-height:1.25;border-radius:18px;padding:8px 10px}.tab-ico{display:none}}
+
+</style>
+</head>
+<body>
+<div class="L" data-l="en">
+<header>
+  <a href="#" class="logo"><span class="en">CLÉMENCE</span><span class="ko">BISTROT · VINS</span></a>
+  <div class="nav">
+    <a href="#story">Our Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#space">The Space</a>
+    <a href="#location">Visit</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">English</span><span class="lc">EN</span><span class="car">▼</span></span><div class="lang-menu"><a class="on" lang="en" onclick="pickLang('en')">English</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Reserve</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">FRENCH BISTRO · WINE BAR · SINCE 2018</span>
+      <h1>A little corner of Paris, <br>right here in Lincoln Park</h1>
+      <p>Zinc bar, candlelight and the classics done right: <br>steak frites, moules marinières and a glass of something French.</p>
+      <div class="cta"><span class="b1" onclick="openPop()">Reserve a Table</span><a class="b2" href="#menu">View the Menu</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">BAKED &amp; BUTCHERED IN-HOUSE</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>Mains<span>★</span>Starters &amp; Wine<span>★</span>CLÉMENCE<span>★</span>Mains<span>★</span>Starters &amp; Wine<span>★</span>CLÉMENCE<span>★</span>Mains<span>★</span>Starters &amp; Wine<span>★</span>CLÉMENCE<span>★</span>Mains<span>★</span>Starters &amp; Wine<span>★</span>CLÉMENCE<span>★</span></div></div>
+<section id="story" class="sec">
+  <div><span class="tag">Our Story</span><h2 class="big">No rush, no fuss, <br>just a good meal and good wine</h2><p class="t">Bistrot Clémence is inspired by the neighborhood bistros of the 11th arrondissement, where regulars have their table and the wine list changes with the season.</p><p class="t">Stop by for oysters and a glass at the bar, a long Sunday lunch, or a quiet dinner for two by the window.</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">BAKED &amp; BUTCHERED IN-HOUSE</span><h3>Our fries are hand-cut and twice-cooked, the way Paris intended</h3><p>We bake baguettes every afternoon, dry-age our beef in-house and simmer our onion soup for twelve slow hours.</p></div>
+</section>
+<section id="menu" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">SIGNATURE MENU</span><h2 class="big" style="margin-bottom:6px">La Carte</h2><p class="hint">Tap a category to explore the menu</p></div>
+    <div class="tabs">
+      <span id="t1" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a2 2 0 0 0 4 0V3"/><path d="M8 11v10"/><path d="M17 21V3c-2 1.5-3 4.5-3 8h3"/></svg>Mains</span>
+      <span id="t2" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4.5a5 5 0 0 1-10 0z"/><path d="M12 12.5V20"/><path d="M8 21h8"/></svg>Starters &amp; Wine</span>
+    </div>
+  </div>
+  <div id="m1"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/33389162/pexels-photo-33389162.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Steak frites" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Steak Frites</b><span class="sub">Bistro Classic</span><p>Dry-aged hanger steak, maître d’hôtel butter and hand-cut fries</p></div><div class="price">$34</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10432468/pexels-photo-10432468.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mussels in a bowl" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Moules Marinières</b><span class="sub">From the Sea</span><p>Prince Edward Island mussels in white wine, shallots and parsley, with grilled bread</p></div><div class="price">$26</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/1391301/pexels-photo-1391301.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Croque monsieur with fries" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Croque Monsieur</b><span class="sub">Lunch Favorite</span><p>Toasted brioche, jambon de Paris, Gruyère and béchamel, with fries and a green salad</p></div><div class="price">$19</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/33389162/pexels-photo-33389162.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Steak frites" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/10432468/pexels-photo-10432468.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mussels" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Le Menu for Two</b><span class="sub">Pour Deux</span><p>Steak frites and moules to share, an onion soup, dessert and a bottle of house wine</p></div><div class="price">$110<small>serves two</small></div></div>
+    </div></div>
+    <div id="m2" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34583386/pexels-photo-34583386.jpeg?auto=compress&cs=tinysrgb&w=480" alt="French onion soup" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>French Onion Soup</b><span class="sub">Soupe à l’Oignon</span><p>Twelve-hour caramelized onions, beef broth and a bubbling Gruyère crouton</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/96582/pexels-photo-96582.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Crème brûlée in ramekins" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Crème Brûlée</b><span class="sub">Dessert</span><p>Madagascar vanilla custard with a crackling caramelized sugar top</p></div><div class="price">$11</div></div>
+      <div class="row"><div><b>Wine by the Glass</b><span class="sub">Cave à Vin</span><p>Natural and classic wines from Burgundy, the Loire and the Rhône</p></div><div class="price">from $13</div></div>
+    </div></div>
+</div></section>
+<section id="space" class="sec">
+  <span class="tag">OUR SPACE</span>
+  <h2 class="big" style="margin-bottom:34px">Made for Long, Unhurried Evenings</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Valet Parking</h4><p style="font-size:0.88rem;color:#DDD">Available Thursday through Sunday evenings</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Step-Free Access</h4><p style="font-size:0.88rem;color:#DDD">Street-level entrance and accessible restrooms</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Private Salon</h4><p style="font-size:0.88rem;color:#DDD">Seats up to 18 for celebrations and wine dinners</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 5h18v10a9 9 0 0 1-18 0z"/><path d="M15 13h18"/><path d="M24 24v14"/><path d="M16 42h16"/></svg><h4 style="color:var(--light);margin-bottom:6px">Wine Cellar</h4><p style="font-size:0.88rem;color:#DDD">200 labels from small French growers</p></div>
+  </div>
+</section>
+<section id="location" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">Hours &amp; Location</h2>
+      <p><b>Address:</b> 45 Sample Avenue, Chicago, IL 60614</p>
+      <p><b>Lunch:</b> Fri–Sun, 11:30 AM – 3:00 PM</p>
+      <p><b>Dinner:</b> Tue–Sun, 5:00 PM – 10:30 PM</p>
+      <p><b>Closed:</b> Mondays</p>
+      <p><b>Phone:</b> (312) 555-0172</p>
+    </div>
+    <div>
+      <a href="tel:+13125550172" class="lb lb1">📞 Call (312) 555-0172</a>
+      <span class="lb lb2" onclick="openMap()">📍 Get Directions on Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Private Salon &amp; Events</span>
+    </div>
+  </div>
+</section>
+<div class="credit">Sample website design. The restaurant, address and phone number shown are fictional, and photos are for illustration only.<br>Food photography from <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (free license): <a href="https://www.pexels.com/photo/33389162/" target="_blank" rel="noopener">steak frites</a> · <a href="https://www.pexels.com/photo/10432468/" target="_blank" rel="noopener">moules</a> · <a href="https://www.pexels.com/photo/34583386/" target="_blank" rel="noopener">onion soup</a> · <a href="https://www.pexels.com/photo/1391301/" target="_blank" rel="noopener">croque</a> · <a href="https://www.pexels.com/photo/96582/" target="_blank" rel="noopener">crème brûlée</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+13125550172">📞 Call</a>
+  <span class="ab-line" onclick="openMap()">📍 Directions</span>
+  <span class="ab-main" onclick="openPop()">Reserve</span>
+</div>
+<div id="pop" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Reserve a Table</h3>
+    <p class="mp">Tell us when you would like to join us and we will confirm your reservation shortly.</p>
+    <label>Name &amp; Phone</label>
+    <input type="text" placeholder="e.g. Jane Smith / (312) 555-0199">
+    <label>Preferred Date &amp; Time</label>
+    <input type="text" placeholder="e.g. Saturday, 7:30 PM">
+    <label>Party Size</label>
+    <select><option>2 – 4 guests</option><option>5 – 8 guests</option><option>9 – 18 guests (private salon)</option></select>
+    <div class="send" onclick="sendForm()">Send Request</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="fr" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">CLÉMENCE</span><span class="ko">BISTROT · VINS</span></a>
+  <div class="nav">
+    <a href="#story_1">Notre Histoire</a>
+    <a href="#menu_1">La Carte</a>
+    <a href="#space_1">Le Lieu</a>
+    <a href="#location_1">Nous Trouver</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Français</span><span class="lc">FR</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a class="on" lang="fr" onclick="pickLang('fr')">Français</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Réserver</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">BISTROT · BAR À VINS · DEPUIS 2018</span>
+      <h1>Un vrai bistrot de quartier, <br>au cœur de Chicago</h1>
+      <p>Comptoir en zinc, bougies et grands classiques bien faits : <br>steak frites, moules marinières et un bon verre de vin.</p>
+      <div class="cta"><span class="b1" onclick="openPop()">Réserver une Table</span><a class="b2" href="#menu_1">Voir la Carte</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">FAIT MAISON</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>Plats<span>★</span>Entrées et Vins<span>★</span>CLÉMENCE<span>★</span>Plats<span>★</span>Entrées et Vins<span>★</span>CLÉMENCE<span>★</span>Plats<span>★</span>Entrées et Vins<span>★</span>CLÉMENCE<span>★</span>Plats<span>★</span>Entrées et Vins<span>★</span>CLÉMENCE<span>★</span></div></div>
+<section id="story_1" class="sec">
+  <div><span class="tag">Notre Histoire</span><h2 class="big">Prendre son temps, <br>bien manger et bien boire</h2><p class="t">Bistrot Clémence, c’est l’esprit des bistrots de quartier d’autrefois : les habitués ont leur table et la carte des vins change au fil des saisons.</p><p class="t">Passez pour des huîtres et un verre au comptoir, un long déjeuner du dimanche ou un dîner en tête-à-tête près de la fenêtre.</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">FAIT MAISON</span><h3>Nos frites sont taillées à la main et cuites deux fois</h3><p>Nous cuisons nos baguettes chaque après-midi, faisons maturer notre bœuf sur place et laissons mijoter la soupe à l’oignon douze heures.</p></div>
+</section>
+<section id="menu_1" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">NOTRE CARTE</span><h2 class="big" style="margin-bottom:6px">La Carte</h2><p class="hint">Touchez une catégorie pour découvrir la carte</p></div>
+    <div class="tabs">
+      <span id="t1_1" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a2 2 0 0 0 4 0V3"/><path d="M8 11v10"/><path d="M17 21V3c-2 1.5-3 4.5-3 8h3"/></svg>Plats</span>
+      <span id="t2_1" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4.5a5 5 0 0 1-10 0z"/><path d="M12 12.5V20"/><path d="M8 21h8"/></svg>Entrées et Vins</span>
+    </div>
+  </div>
+  <div id="m1_1"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/33389162/pexels-photo-33389162.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Steak frites" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Steak Frites</b><span class="sub">Classique du bistrot</span><p>Onglet de bœuf maturé, beurre maître d’hôtel et frites maison</p></div><div class="price">$34</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10432468/pexels-photo-10432468.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Moules dans un bol" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Moules Marinières</b><span class="sub">De la mer</span><p>Moules de bouchot au vin blanc, échalotes et persil, pain grillé</p></div><div class="price">$26</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/1391301/pexels-photo-1391301.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Croque-monsieur et frites" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Croque-Monsieur</b><span class="sub">Le midi</span><p>Brioche toastée, jambon de Paris, comté et béchamel, frites et salade verte</p></div><div class="price">$19</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/33389162/pexels-photo-33389162.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Steak frites" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/10432468/pexels-photo-10432468.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Moules" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Le Menu pour Deux</b><span class="sub">À partager</span><p>Steak frites et moules à partager, une soupe à l’oignon, un dessert et une bouteille de vin maison</p></div><div class="price">$110<small>pour deux</small></div></div>
+    </div></div>
+    <div id="m2_1" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34583386/pexels-photo-34583386.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Soupe à l’oignon gratinée" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Soupe à l’Oignon Gratinée</b><span class="sub">Entrée</span><p>Oignons caramélisés douze heures, bouillon de bœuf et croûton gratiné au comté</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/96582/pexels-photo-96582.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Crèmes brûlées en ramequins" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Crème Brûlée</b><span class="sub">Dessert</span><p>Crème à la vanille de Madagascar, caramel craquant</p></div><div class="price">$11</div></div>
+      <div class="row"><div><b>Vin au Verre</b><span class="sub">Cave à vins</span><p>Vins nature et classiques de Bourgogne, de Loire et du Rhône</p></div><div class="price">from $13</div></div>
+    </div></div>
+</div></section>
+<section id="space_1" class="sec">
+  <span class="tag">LE LIEU</span>
+  <h2 class="big" style="margin-bottom:34px">Pensé pour les Longues Soirées</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Voiturier</h4><p style="font-size:0.88rem;color:#DDD">Du jeudi au dimanche soir</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Accès de Plain-Pied</h4><p style="font-size:0.88rem;color:#DDD">Entrée au niveau de la rue et toilettes accessibles</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Salon Privé</h4><p style="font-size:0.88rem;color:#DDD">Jusqu’à 18 couverts pour vos fêtes et dîners</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 5h18v10a9 9 0 0 1-18 0z"/><path d="M15 13h18"/><path d="M24 24v14"/><path d="M16 42h16"/></svg><h4 style="color:var(--light);margin-bottom:6px">Cave à Vins</h4><p style="font-size:0.88rem;color:#DDD">200 références de petits vignerons</p></div>
+  </div>
+</section>
+<section id="location_1" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">Horaires et Adresse</h2>
+      <p><b>Adresse :</b> 45 Sample Avenue, Chicago, IL 60614</p>
+      <p><b>Déjeuner:</b> ven–dim, 11h30 – 15h00</p>
+      <p><b>Dîner:</b> mar–dim, 17h00 – 22h30</p>
+      <p><b>Fermé:</b> le lundi</p>
+      <p><b>Téléphone :</b> (312) 555-0172</p>
+    </div>
+    <div>
+      <a href="tel:+13125550172" class="lb lb1">📞 Appeler le (312) 555-0172</a>
+      <span class="lb lb2" onclick="openMap()">📍 Itinéraire avec Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Salon Privé et Événements</span>
+    </div>
+  </div>
+</section>
+<div class="credit">Site web d’exemple. Le restaurant, l’adresse et le numéro de téléphone sont fictifs ; les photos sont non contractuelles.<br>Photos de <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (licence gratuite) : <a href="https://www.pexels.com/photo/33389162/" target="_blank" rel="noopener">steak frites</a> · <a href="https://www.pexels.com/photo/10432468/" target="_blank" rel="noopener">moules</a> · <a href="https://www.pexels.com/photo/34583386/" target="_blank" rel="noopener">soupe</a> · <a href="https://www.pexels.com/photo/1391301/" target="_blank" rel="noopener">croque</a> · <a href="https://www.pexels.com/photo/96582/" target="_blank" rel="noopener">crème brûlée</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+13125550172">📞 Appeler</a>
+  <span class="ab-line" onclick="openMap()">📍 Itinéraire</span>
+  <span class="ab-main" onclick="openPop()">Réserver</span>
+</div>
+<div id="pop_1" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Réserver une Table</h3>
+    <p class="mp">Indiquez-nous quand vous souhaitez venir, nous vous confirmons la réservation au plus vite.</p>
+    <label>Nom et téléphone</label>
+    <input type="text" placeholder="ex. Camille Martin / (312) 555-0199">
+    <label>Date et heure souhaitées</label>
+    <input type="text" placeholder="ex. samedi, 20h00">
+    <label>Nombre de personnes</label>
+    <select><option>2 – 4 personnes</option><option>5 – 8 personnes</option><option>9 – 18 personnes (salon privé)</option></select>
+    <div class="send" onclick="sendForm()">Envoyer la demande</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="es" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">CLÉMENCE</span><span class="ko">BISTROT · VINS</span></a>
+  <div class="nav">
+    <a href="#story_2">Nuestra Historia</a>
+    <a href="#menu_2">Menú</a>
+    <a href="#space_2">El Lugar</a>
+    <a href="#location_2">Visítanos</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Español</span><span class="lc">ES</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="fr" onclick="pickLang('fr')">Français</a><a class="on" lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Reservar</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">BISTRÓ FRANCÉS · BAR DE VINOS · DESDE 2018</span>
+      <h1>Un rincón de París, <br>aquí mismo en Lincoln Park</h1>
+      <p>Barra de zinc, luz de velas y los clásicos bien hechos: <br>steak frites, moules marinières y una copa de algo francés.</p>
+      <div class="cta"><span class="b1" onclick="openPop()">Reservar Mesa</span><a class="b2" href="#menu_2">Ver el Menú</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">PAN Y CARNES HECHOS EN CASA</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>Platos Fuertes<span>★</span>Entradas y Vino<span>★</span>CLÉMENCE<span>★</span>Platos Fuertes<span>★</span>Entradas y Vino<span>★</span>CLÉMENCE<span>★</span>Platos Fuertes<span>★</span>Entradas y Vino<span>★</span>CLÉMENCE<span>★</span>Platos Fuertes<span>★</span>Entradas y Vino<span>★</span>CLÉMENCE<span>★</span></div></div>
+<section id="story_2" class="sec">
+  <div><span class="tag">Nuestra Historia</span><h2 class="big">Sin prisas ni complicaciones, <br>solo buena comida y buen vino</h2><p class="t">Bistrot Clémence se inspira en los bistrós del distrito 11, donde los clientes tienen su mesa de siempre y la carta de vinos cambia con la estación.</p><p class="t">Ven por ostras y una copa en la barra, una larga comida de domingo o una cena tranquila para dos junto a la ventana.</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">PAN Y CARNES HECHOS EN CASA</span><h3>Nuestras papas se cortan a mano y se fríen dos veces, como en París</h3><p>Horneamos baguettes cada tarde, maduramos la carne en casa y cocinamos la sopa de cebolla durante doce horas.</p></div>
+</section>
+<section id="menu_2" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">NUESTRO MENÚ</span><h2 class="big" style="margin-bottom:6px">La Carta</h2><p class="hint">Toca una categoría para ver el menú</p></div>
+    <div class="tabs">
+      <span id="t1_2" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a2 2 0 0 0 4 0V3"/><path d="M8 11v10"/><path d="M17 21V3c-2 1.5-3 4.5-3 8h3"/></svg>Platos Fuertes</span>
+      <span id="t2_2" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4.5a5 5 0 0 1-10 0z"/><path d="M12 12.5V20"/><path d="M8 21h8"/></svg>Entradas y Vino</span>
+    </div>
+  </div>
+  <div id="m1_2"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/33389162/pexels-photo-33389162.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Steak frites" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Steak Frites</b><span class="sub">Clásico del Bistró</span><p>Entraña madurada, mantequilla maître d’hôtel y papas cortadas a mano</p></div><div class="price">$34</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10432468/pexels-photo-10432468.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mussels in a bowl" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Moules Marinières</b><span class="sub">Del Mar</span><p>Mejillones de la Isla del Príncipe Eduardo en vino blanco, chalota y perejil, con pan tostado</p></div><div class="price">$26</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/1391301/pexels-photo-1391301.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Croque monsieur with fries" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Croque Monsieur</b><span class="sub">Favorito del Almuerzo</span><p>Brioche tostado, jamón de París, Gruyère y bechamel, con papas y ensalada verde</p></div><div class="price">$19</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/33389162/pexels-photo-33389162.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Steak frites" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/10432468/pexels-photo-10432468.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mussels" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Menú para Dos</b><span class="sub">Pour Deux</span><p>Steak frites y mejillones para compartir, sopa de cebolla, postre y una botella de vino de la casa</p></div><div class="price">$110<small>para dos</small></div></div>
+    </div></div>
+    <div id="m2_2" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34583386/pexels-photo-34583386.jpeg?auto=compress&cs=tinysrgb&w=480" alt="French onion soup" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Sopa de Cebolla Francesa</b><span class="sub">Soupe à l’Oignon</span><p>Cebolla caramelizada doce horas, caldo de res y crutón de Gruyère gratinado</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/96582/pexels-photo-96582.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Crème brûlée in ramekins" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Crème Brûlée</b><span class="sub">Postre</span><p>Crema de vainilla de Madagascar con costra crujiente de azúcar caramelizada</p></div><div class="price">$11</div></div>
+      <div class="row"><div><b>Vino por Copa</b><span class="sub">Cave à Vin</span><p>Vinos naturales y clásicos de Borgoña, el Loira y el Ródano</p></div><div class="price">desde $13</div></div>
+    </div></div>
+</div></section>
+<section id="space_2" class="sec">
+  <span class="tag">EL LUGAR</span>
+  <h2 class="big" style="margin-bottom:34px">Pensado para Veladas Largas y sin Prisa</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Valet Parking</h4><p style="font-size:0.88rem;color:#DDD">De jueves a domingo por la noche</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Acceso sin Escalones</h4><p style="font-size:0.88rem;color:#DDD">Entrada a nivel de calle y baños accesibles</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Salón Privado</h4><p style="font-size:0.88rem;color:#DDD">Hasta 18 personas para celebraciones y cenas de vino</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 5h18v10a9 9 0 0 1-18 0z"/><path d="M15 13h18"/><path d="M24 24v14"/><path d="M16 42h16"/></svg><h4 style="color:var(--light);margin-bottom:6px">Cava</h4><p style="font-size:0.88rem;color:#DDD">200 etiquetas de pequeños productores franceses</p></div>
+  </div>
+</section>
+<section id="location_2" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">Horario y Ubicación</h2>
+      <p><b>Dirección:</b> 45 Sample Avenue, Chicago, IL 60614</p>
+      <p><b>Comida:</b> vie–dom, 11:30 – 15:00</p>
+      <p><b>Cena:</b> mar–dom, 17:00 – 22:30</p>
+      <p><b>Cerrado:</b> lunes</p>
+      <p><b>Teléfono:</b> (312) 555-0172</p>
+    </div>
+    <div>
+      <a href="tel:+13125550172" class="lb lb1">📞 Llamar al (312) 555-0172</a>
+      <span class="lb lb2" onclick="openMap()">📍 Cómo llegar con Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Salón Privado y Eventos</span>
+    </div>
+  </div>
+</section>
+<div class="credit">Sitio web de muestra. El restaurante, la dirección y el teléfono son ficticios; las fotos son solo ilustrativas.<br>Fotos de <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (licencia gratuita): <a href="https://www.pexels.com/photo/33389162/" target="_blank" rel="noopener">steak frites</a> · <a href="https://www.pexels.com/photo/10432468/" target="_blank" rel="noopener">moules</a> · <a href="https://www.pexels.com/photo/34583386/" target="_blank" rel="noopener">onion soup</a> · <a href="https://www.pexels.com/photo/1391301/" target="_blank" rel="noopener">croque</a> · <a href="https://www.pexels.com/photo/96582/" target="_blank" rel="noopener">crème brûlée</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+13125550172">📞 Llamar</a>
+  <span class="ab-line" onclick="openMap()">📍 Ubicación</span>
+  <span class="ab-main" onclick="openPop()">Reservar</span>
+</div>
+<div id="pop_2" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Reservar Mesa</h3>
+    <p class="mp">Dinos cuándo quieres acompañarnos y confirmaremos tu reserva en breve.</p>
+    <label>Nombre y teléfono</label>
+    <input type="text" placeholder="ej. María López / (312) 555-0199">
+    <label>Fecha y hora</label>
+    <input type="text" placeholder="ej. sábado, 19:30">
+    <label>Número de personas</label>
+    <select><option>2 – 4 personas</option><option>5 – 8 personas</option><option>9 – 18 personas (salón privado)</option></select>
+    <div class="send" onclick="sendForm()">Enviar solicitud</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="zh" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">CLÉMENCE</span><span class="ko">BISTROT · VINS</span></a>
+  <div class="nav">
+    <a href="#story_3">品牌故事</a>
+    <a href="#menu_3">菜单</a>
+    <a href="#space_3">用餐环境</a>
+    <a href="#location_3">到店指南</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">简体中文</span><span class="lc">中文</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="es" onclick="pickLang('es')">Español</a><a class="on" lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">预订</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">法式小酒馆 · 葡萄酒吧 · 始于2018</span>
+      <h1>巴黎的一角，<br>就在林肯公园</h1>
+      <p>锌制吧台、烛光摇曳，经典菜色做得恰到好处：<br>牛排薯条、白酒青口，再来一杯法国好酒。</p>
+      <div class="cta"><span class="b1" onclick="openPop()">在线订座</span><a class="b2" href="#menu_3">查看菜单</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">面包与肉品店内自制</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>主菜<span>★</span>前菜与葡萄酒<span>★</span>CLÉMENCE<span>★</span>主菜<span>★</span>前菜与葡萄酒<span>★</span>CLÉMENCE<span>★</span>主菜<span>★</span>前菜与葡萄酒<span>★</span>CLÉMENCE<span>★</span>主菜<span>★</span>前菜与葡萄酒<span>★</span>CLÉMENCE<span>★</span></div></div>
+<section id="story_3" class="sec">
+  <div><span class="tag">品牌故事</span><h2 class="big">不急不躁，<br>只有好菜与好酒</h2><p class="t">Bistrot Clémence 的灵感来自巴黎十一区的街坊小酒馆：熟客有自己的老位子，酒单随季节更换。</p><p class="t">来吧台吃生蚝喝一杯，享受悠长的周日午餐，或在窗边度过安静的两人晚餐。</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">面包与肉品店内自制</span><h3>薯条手工切制、两次油炸，地道巴黎做法</h3><p>每天下午烤制法棍，牛肉在店内干式熟成，洋葱汤慢炖整整十二小时。</p></div>
+</section>
+<section id="menu_3" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">招牌菜单</span><h2 class="big" style="margin-bottom:6px">菜单</h2><p class="hint">点击分类查看菜单</p></div>
+    <div class="tabs">
+      <span id="t1_3" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a2 2 0 0 0 4 0V3"/><path d="M8 11v10"/><path d="M17 21V3c-2 1.5-3 4.5-3 8h3"/></svg>主菜</span>
+      <span id="t2_3" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4.5a5 5 0 0 1-10 0z"/><path d="M12 12.5V20"/><path d="M8 21h8"/></svg>前菜与葡萄酒</span>
+    </div>
+  </div>
+  <div id="m1_3"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/33389162/pexels-photo-33389162.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Steak frites" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>牛排薯条</b><span class="sub">小酒馆经典</span><p>干式熟成牛腹排，配香草黄油与手切薯条</p></div><div class="price">$34</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10432468/pexels-photo-10432468.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mussels in a bowl" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>白酒青口</b><span class="sub">海鲜</span><p>爱德华王子岛青口以白葡萄酒、红葱与欧芹烹煮，配烤面包</p></div><div class="price">$26</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/1391301/pexels-photo-1391301.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Croque monsieur with fries" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>法式火腿芝士三明治</b><span class="sub">午餐人气</span><p>烤布里欧修夹巴黎火腿、格鲁耶尔奶酪与白酱，配薯条与沙拉</p></div><div class="price">$19</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/33389162/pexels-photo-33389162.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Steak frites" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/10432468/pexels-photo-10432468.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mussels" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>双人套餐</b><span class="sub">Pour Deux</span><p>牛排薯条与青口分享，加洋葱汤、甜点与一瓶招牌葡萄酒</p></div><div class="price">$110<small>两人份</small></div></div>
+    </div></div>
+    <div id="m2_3" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34583386/pexels-photo-34583386.jpeg?auto=compress&cs=tinysrgb&w=480" alt="French onion soup" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>法式洋葱汤</b><span class="sub">Soupe à l’Oignon</span><p>焦糖化十二小时的洋葱、牛肉高汤与焗烤格鲁耶尔面包</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/96582/pexels-photo-96582.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Crème brûlée in ramekins" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>焦糖布丁</b><span class="sub">甜点</span><p>马达加斯加香草卡仕达，表面是脆脆的焦糖</p></div><div class="price">$11</div></div>
+      <div class="row"><div><b>杯装葡萄酒</b><span class="sub">Cave à Vin</span><p>来自勃艮第、卢瓦尔河谷与罗讷河谷的自然酒与经典酒</p></div><div class="price">$13起</div></div>
+    </div></div>
+</div></section>
+<section id="space_3" class="sec">
+  <span class="tag">用餐环境</span>
+  <h2 class="big" style="margin-bottom:34px">为悠闲夜晚而设</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">代客泊车</h4><p style="font-size:0.88rem;color:#DDD">周四至周日晚间提供</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">无障碍通行</h4><p style="font-size:0.88rem;color:#DDD">临街入口及无障碍洗手间</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">私人沙龙</h4><p style="font-size:0.88rem;color:#DDD">可容纳18位，适合庆祝与品酒晚宴</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 5h18v10a9 9 0 0 1-18 0z"/><path d="M15 13h18"/><path d="M24 24v14"/><path d="M16 42h16"/></svg><h4 style="color:var(--light);margin-bottom:6px">酒窖</h4><p style="font-size:0.88rem;color:#DDD">200款法国小农酒庄佳酿</p></div>
+  </div>
+</section>
+<section id="location_3" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">营业时间与地址</h2>
+      <p><b>地址：</b> 45 Sample Avenue, Chicago, IL 60614</p>
+      <p><b>午餐:</b> 周五至周日 11:30 – 15:00</p>
+      <p><b>晚餐:</b> 周二至周日 17:00 – 22:30</p>
+      <p><b>休息日:</b> 每周一</p>
+      <p><b>电话：</b> (312) 555-0172</p>
+    </div>
+    <div>
+      <a href="tel:+13125550172" class="lb lb1">📞 致电订座 (312) 555-0172</a>
+      <span class="lb lb2" onclick="openMap()">📍 在 Google 地图中查看路线</span>
+      <span class="lb lb3" onclick="openPop()">私人沙龙及活动</span>
+    </div>
+  </div>
+</section>
+<div class="credit">本网站为示例设计，餐厅名称、地址和电话均为虚构，图片仅供参考。<br>美食图片来自 <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a>（免费授权）： <a href="https://www.pexels.com/photo/33389162/" target="_blank" rel="noopener">steak frites</a> · <a href="https://www.pexels.com/photo/10432468/" target="_blank" rel="noopener">moules</a> · <a href="https://www.pexels.com/photo/34583386/" target="_blank" rel="noopener">onion soup</a> · <a href="https://www.pexels.com/photo/1391301/" target="_blank" rel="noopener">croque</a> · <a href="https://www.pexels.com/photo/96582/" target="_blank" rel="noopener">crème brûlée</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+13125550172">📞 致电</a>
+  <span class="ab-line" onclick="openMap()">📍 导航</span>
+  <span class="ab-main" onclick="openPop()">预订</span>
+</div>
+<div id="pop_3" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>在线订座</h3>
+    <p class="mp">请告诉我们您希望到店的时间，我们会尽快确认预订。</p>
+    <label>姓名及电话</label>
+    <input type="text" placeholder="例： 王小明 / (312) 555-0199">
+    <label>希望到店日期和时间</label>
+    <input type="text" placeholder="例： 周六 晚上7:30">
+    <label>用餐人数</label>
+    <select><option>2 – 4 位</option><option>5 – 8 位</option><option>9 – 18 位（私人沙龙）</option></select>
+    <div class="send" onclick="sendForm()">提交预订</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="ko" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">CLÉMENCE</span><span class="ko">BISTROT · VINS</span></a>
+  <div class="nav">
+    <a href="#story_4">스토리</a>
+    <a href="#menu_4">메뉴</a>
+    <a href="#space_4">매장 안내</a>
+    <a href="#location_4">오시는 길</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">한국어</span><span class="lc">한국어</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a class="on" lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">예약하기</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">프렌치 비스트로 · 와인 바 · SINCE 2018</span>
+      <h1>파리의 작은 한 모퉁이를<br>여기 링컨 파크에</h1>
+      <p>징크 바, 촛불, 제대로 만든 클래식 요리.<br>스테이크 프리트, 물 마리니에르, 그리고 프랑스 와인 한 잔.</p>
+      <div class="cta"><span class="b1" onclick="openPop()">테이블 예약하기</span><a class="b2" href="#menu_4">메뉴 보기</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">빵과 고기를 직접 손질합니다</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>메인<span>★</span>전채 & 와인<span>★</span>CLÉMENCE<span>★</span>메인<span>★</span>전채 & 와인<span>★</span>CLÉMENCE<span>★</span>메인<span>★</span>전채 & 와인<span>★</span>CLÉMENCE<span>★</span>메인<span>★</span>전채 & 와인<span>★</span>CLÉMENCE<span>★</span></div></div>
+<section id="story_4" class="sec">
+  <div><span class="tag">스토리</span><h2 class="big">서두르지 않는,<br>좋은 음식과 좋은 와인</h2><p class="t">비스트로 클레망스는 파리 11구의 동네 비스트로에서 영감을 받았습니다. 단골에겐 늘 앉는 자리가 있고, 와인 리스트는 계절마다 바뀌죠.</p><p class="t">바에서 굴과 와인 한 잔, 느긋한 일요일 점심, 창가의 조용한 2인 디너까지 언제든 들르세요.</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">빵과 고기를 직접 손질합니다</span><h3>감자튀김은 손으로 썰어 두 번 튀깁니다, 파리식 그대로</h3><p>매일 오후 바게트를 굽고, 소고기는 매장에서 직접 드라이에이징하며, 어니언 수프는 12시간 동안 끓입니다.</p></div>
+</section>
+<section id="menu_4" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">SIGNATURE MENU</span><h2 class="big" style="margin-bottom:6px">라 카르트</h2><p class="hint">카테고리를 눌러 메뉴를 확인해 보세요</p></div>
+    <div class="tabs">
+      <span id="t1_4" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a2 2 0 0 0 4 0V3"/><path d="M8 11v10"/><path d="M17 21V3c-2 1.5-3 4.5-3 8h3"/></svg>메인</span>
+      <span id="t2_4" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4.5a5 5 0 0 1-10 0z"/><path d="M12 12.5V20"/><path d="M8 21h8"/></svg>전채 & 와인</span>
+    </div>
+  </div>
+  <div id="m1_4"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/33389162/pexels-photo-33389162.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Steak frites" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>스테이크 프리트</b><span class="sub">비스트로 클래식</span><p>드라이에이징 행어 스테이크, 메트르도텔 버터, 손으로 썬 감자튀김</p></div><div class="price">$34</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10432468/pexels-photo-10432468.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mussels in a bowl" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>물 마리니에르</b><span class="sub">바다에서</span><p>화이트 와인, 샬롯, 파슬리로 찐 PEI 홍합과 구운 빵</p></div><div class="price">$26</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/1391301/pexels-photo-1391301.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Croque monsieur with fries" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>크로크 무슈</b><span class="sub">점심 인기 메뉴</span><p>구운 브리오슈에 파리 햄, 그뤼에르, 베샤멜. 감자튀김과 그린 샐러드 곁들임</p></div><div class="price">$19</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/33389162/pexels-photo-33389162.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Steak frites" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/10432468/pexels-photo-10432468.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mussels" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>2인 코스</b><span class="sub">Pour Deux</span><p>스테이크 프리트와 홍합을 나눠 드시고, 어니언 수프, 디저트, 하우스 와인 한 병까지</p></div><div class="price">$110<small>2인</small></div></div>
+    </div></div>
+    <div id="m2_4" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34583386/pexels-photo-34583386.jpeg?auto=compress&cs=tinysrgb&w=480" alt="French onion soup" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>프렌치 어니언 수프</b><span class="sub">Soupe à l’Oignon</span><p>12시간 캐러멜라이즈한 양파, 비프 육수, 보글보글 그뤼에르 크루통</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/96582/pexels-photo-96582.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Crème brûlée in ramekins" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>크렘 브륄레</b><span class="sub">디저트</span><p>마다가스카르 바닐라 커스터드 위 바삭한 캐러멜 설탕</p></div><div class="price">$11</div></div>
+      <div class="row"><div><b>글라스 와인</b><span class="sub">Cave à Vin</span><p>부르고뉴, 루아르, 론의 내추럴·클래식 와인</p></div><div class="price">$13~</div></div>
+    </div></div>
+</div></section>
+<section id="space_4" class="sec">
+  <span class="tag">OUR SPACE</span>
+  <h2 class="big" style="margin-bottom:34px">여유로운 저녁을 위한 공간</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">발레파킹</h4><p style="font-size:0.88rem;color:#DDD">목~일 저녁 운영</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">계단 없는 출입</h4><p style="font-size:0.88rem;color:#DDD">1층 출입구와 장애인 화장실 완비</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">프라이빗 살롱</h4><p style="font-size:0.88rem;color:#DDD">기념일·와인 디너 최대 18명</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 5h18v10a9 9 0 0 1-18 0z"/><path d="M15 13h18"/><path d="M24 24v14"/><path d="M16 42h16"/></svg><h4 style="color:var(--light);margin-bottom:6px">와인 셀러</h4><p style="font-size:0.88rem;color:#DDD">프랑스 소규모 생산자 200여 종</p></div>
+  </div>
+</section>
+<section id="location_4" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">영업시간 및 위치</h2>
+      <p><b>주소:</b> 45 Sample Avenue, Chicago, IL 60614</p>
+      <p><b>점심:</b> 금~일 11:30 ~ 15:00</p>
+      <p><b>저녁:</b> 화~일 17:00 ~ 22:30</p>
+      <p><b>휴무:</b> 매주 월요일</p>
+      <p><b>전화:</b> (312) 555-0172</p>
+    </div>
+    <div>
+      <a href="tel:+13125550172" class="lb lb1">📞 전화 예약 (312) 555-0172</a>
+      <span class="lb lb2" style="background:#03C75A;color:#fff" onclick="openNaver()">📍 네이버 지도로 길찾기</span> <span class="lb lb2" onclick="openMap()">📍 Google 지도로 길찾기</span>
+      <span class="lb lb3" onclick="openPop()">프라이빗 살롱 · 이벤트 문의</span>
+    </div>
+  </div>
+</section>
+<div class="credit">샘플 홈페이지입니다. 가게 이름, 주소, 전화번호는 가상이며 사진은 참고용 이미지입니다.<br>음식 사진 출처: <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (무료 라이선스) <a href="https://www.pexels.com/photo/33389162/" target="_blank" rel="noopener">steak frites</a> · <a href="https://www.pexels.com/photo/10432468/" target="_blank" rel="noopener">moules</a> · <a href="https://www.pexels.com/photo/34583386/" target="_blank" rel="noopener">onion soup</a> · <a href="https://www.pexels.com/photo/1391301/" target="_blank" rel="noopener">croque</a> · <a href="https://www.pexels.com/photo/96582/" target="_blank" rel="noopener">crème brûlée</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+13125550172">📞 전화</a>
+  <span class="ab-line" onclick="openNaver()">📍 길찾기</span>
+  <span class="ab-main" onclick="openPop()">예약하기</span>
+</div>
+<div id="pop_4" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>테이블 예약</h3>
+    <p class="mp">방문 희망 일시를 남겨주시면 빠르게 예약을 확정해 드립니다.</p>
+    <label>성함 / 연락처</label>
+    <input type="text" placeholder="예: 홍길동 / (312) 555-0199">
+    <label>방문 희망 날짜 및 시간</label>
+    <input type="text" placeholder="예: 토요일 오후 7시 30분">
+    <label>방문 인원</label>
+    <select><option>2 ~ 4명</option><option>5 ~ 8명</option><option>9 ~ 18명 (프라이빗 살롱)</option></select>
+    <div class="send" onclick="sendForm()">예약 문의 보내기</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="ja" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">CLÉMENCE</span><span class="ko">BISTROT · VINS</span></a>
+  <div class="nav">
+    <a href="#story_5">私たちについて</a>
+    <a href="#menu_5">お品書き</a>
+    <a href="#space_5">店内のご案内</a>
+    <a href="#location_5">アクセス</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">日本語</span><span class="lc">日本語</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a class="on" lang="ja" onclick="pickLang('ja')">日本語</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">予約する</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">フレンチビストロ · ワインバー · 2018年創業</span>
+      <h1>パリの小さな一角を、<br>ここリンカーンパークに</h1>
+      <p>亜鉛のカウンター、キャンドルの灯り、きちんと作るクラシック。<br>ステーキフリット、ムール・マリニエール、そしてフランスのワインを一杯。</p>
+      <div class="cta"><span class="b1" onclick="openPop()">席を予約する</span><a class="b2" href="#menu_5">お品書きを見る</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">パンも肉も店内で仕込み</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>メイン<span>★</span>前菜＆ワイン<span>★</span>CLÉMENCE<span>★</span>メイン<span>★</span>前菜＆ワイン<span>★</span>CLÉMENCE<span>★</span>メイン<span>★</span>前菜＆ワイン<span>★</span>CLÉMENCE<span>★</span>メイン<span>★</span>前菜＆ワイン<span>★</span>CLÉMENCE<span>★</span></div></div>
+<section id="story_5" class="sec">
+  <div><span class="tag">私たちについて</span><h2 class="big">急がず、気取らず、<br>おいしい料理とワインを</h2><p class="t">ビストロ・クレマンスはパリ11区の街角ビストロがモデル。常連には決まった席があり、ワインリストは季節ごとに変わります。</p><p class="t">カウンターで牡蠣とワインを一杯、ゆっくりした日曜のランチ、窓辺で静かな2人のディナーにもどうぞ。</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">パンも肉も店内で仕込み</span><h3>フライドポテトは手切りで二度揚げ、パリ流です</h3><p>バゲットは毎日午後に焼き、牛肉は店内でドライエイジング。オニオンスープは12時間じっくり煮込みます。</p></div>
+</section>
+<section id="menu_5" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">SIGNATURE MENU</span><h2 class="big" style="margin-bottom:6px">ラ・カルト</h2><p class="hint">カテゴリーをタップしてメニューをご覧ください</p></div>
+    <div class="tabs">
+      <span id="t1_5" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a2 2 0 0 0 4 0V3"/><path d="M8 11v10"/><path d="M17 21V3c-2 1.5-3 4.5-3 8h3"/></svg>メイン</span>
+      <span id="t2_5" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4.5a5 5 0 0 1-10 0z"/><path d="M12 12.5V20"/><path d="M8 21h8"/></svg>前菜＆ワイン</span>
+    </div>
+  </div>
+  <div id="m1_5"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/33389162/pexels-photo-33389162.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Steak frites" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>ステーキフリット</b><span class="sub">ビストロの定番</span><p>ドライエイジングのハンガーステーキ、メートル・ドテルバター、手切りポテト</p></div><div class="price">$34</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10432468/pexels-photo-10432468.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mussels in a bowl" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>ムール・マリニエール</b><span class="sub">海の幸</span><p>プリンスエドワード島産ムール貝の白ワイン蒸し、エシャロットとパセリ、グリルパン添え</p></div><div class="price">$26</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/1391301/pexels-photo-1391301.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Croque monsieur with fries" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>クロックムッシュ</b><span class="sub">ランチの人気メニュー</span><p>トーストしたブリオッシュにパリハム、グリュイエール、ベシャメル。ポテトとグリーンサラダ付き</p></div><div class="price">$19</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/33389162/pexels-photo-33389162.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Steak frites" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/10432468/pexels-photo-10432468.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mussels" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>2名様のコース</b><span class="sub">Pour Deux</span><p>ステーキフリットとムール貝をシェア、オニオンスープ、デザート、ハウスワイン1本</p></div><div class="price">$110<small>2名様</small></div></div>
+    </div></div>
+    <div id="m2_5" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34583386/pexels-photo-34583386.jpeg?auto=compress&cs=tinysrgb&w=480" alt="French onion soup" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>オニオングラタンスープ</b><span class="sub">Soupe à l’Oignon</span><p>12時間炒めた玉ねぎ、ビーフブイヨン、グリュイエールのクルトン</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/96582/pexels-photo-96582.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Crème brûlée in ramekins" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>クレームブリュレ</b><span class="sub">デザート</span><p>マダガスカル産バニラのカスタードにパリパリのキャラメリゼ</p></div><div class="price">$11</div></div>
+      <div class="row"><div><b>グラスワイン</b><span class="sub">Cave à Vin</span><p>ブルゴーニュ、ロワール、ローヌの自然派とクラシックワイン</p></div><div class="price">$13〜</div></div>
+    </div></div>
+</div></section>
+<section id="space_5" class="sec">
+  <span class="tag">OUR SPACE</span>
+  <h2 class="big" style="margin-bottom:34px">ゆったりとした夜のために</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">バレーパーキング</h4><p style="font-size:0.88rem;color:#DDD">木〜日曜の夜にご利用いただけます</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">段差のない入口</h4><p style="font-size:0.88rem;color:#DDD">路面の入口とバリアフリートイレ</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">プライベートサロン</h4><p style="font-size:0.88rem;color:#DDD">お祝いやワインディナーに最大18名様</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 5h18v10a9 9 0 0 1-18 0z"/><path d="M15 13h18"/><path d="M24 24v14"/><path d="M16 42h16"/></svg><h4 style="color:var(--light);margin-bottom:6px">ワインセラー</h4><p style="font-size:0.88rem;color:#DDD">フランスの小さな生産者の200銘柄</p></div>
+  </div>
+</section>
+<section id="location_5" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">営業時間・アクセス</h2>
+      <p><b>住所：</b> 45 Sample Avenue, Chicago, IL 60614</p>
+      <p><b>ランチ:</b> 金〜日 11:30〜15:00</p>
+      <p><b>ディナー:</b> 火〜日 17:00〜22:30</p>
+      <p><b>定休日:</b> 毎週月曜日</p>
+      <p><b>電話：</b> (312) 555-0172</p>
+    </div>
+    <div>
+      <a href="tel:+13125550172" class="lb lb1">📞 電話で予約する (312) 555-0172</a>
+      <span class="lb lb2" onclick="openMap()">📍 Google マップで道順を見る</span>
+      <span class="lb lb3" onclick="openPop()">プライベートサロン・イベント</span>
+    </div>
+  </div>
+</section>
+<div class="credit">これはサンプルのウェブサイトです。店名・住所・電話番号は架空のものであり、写真はイメージです。<br>料理写真：<a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a>（フリーライセンス） <a href="https://www.pexels.com/photo/33389162/" target="_blank" rel="noopener">steak frites</a> · <a href="https://www.pexels.com/photo/10432468/" target="_blank" rel="noopener">moules</a> · <a href="https://www.pexels.com/photo/34583386/" target="_blank" rel="noopener">onion soup</a> · <a href="https://www.pexels.com/photo/1391301/" target="_blank" rel="noopener">croque</a> · <a href="https://www.pexels.com/photo/96582/" target="_blank" rel="noopener">crème brûlée</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+13125550172">📞 電話</a>
+  <span class="ab-line" onclick="openMap()">📍 道順</span>
+  <span class="ab-main" onclick="openPop()">予約する</span>
+</div>
+<div id="pop_5" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>席を予約する</h3>
+    <p class="mp">ご希望の日時をお知らせください。すぐに予約を確定いたします。</p>
+    <label>お名前・電話番号</label>
+    <input type="text" placeholder="例： 山田 花子 / (312) 555-0199">
+    <label>ご希望の日時</label>
+    <input type="text" placeholder="例： 土曜日 19:30">
+    <label>人数</label>
+    <select><option>2〜4名様</option><option>5〜8名様</option><option>9〜18名様（プライベートサロン）</option></select>
+    <div class="send" onclick="sendForm()">予約リクエストを送信</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="de" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">CLÉMENCE</span><span class="ko">BISTROT · VINS</span></a>
+  <div class="nav">
+    <a href="#story_6">Unsere Geschichte</a>
+    <a href="#menu_6">Speisekarte</a>
+    <a href="#space_6">Ambiente</a>
+    <a href="#location_6">Anfahrt</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Deutsch</span><span class="lc">DE</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a class="on" lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Reservieren</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="in">
+    <div>
+      <span class="tag">FRANZÖSISCHES BISTRO · WEINBAR · SEIT 2018</span>
+      <h1>Ein kleines Stück Paris, <br>mitten in Lincoln Park</h1>
+      <p>Zinktheke, Kerzenlicht und die Klassiker, richtig gemacht: <br>Steak Frites, Moules Marinières und ein Glas französischer Wein.</p>
+      <div class="cta"><span class="b1" onclick="openPop()">Tisch reservieren</span><a class="b2" href="#menu_6">Zur Speisekarte</a></div>
+    </div>
+    <div class="pic"><div class="ph"></div><div class="burst">BROT UND FLEISCH AUS EIGENER HERSTELLUNG</div></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div>Hauptgerichte<span>★</span>Vorspeisen und Wein<span>★</span>CLÉMENCE<span>★</span>Hauptgerichte<span>★</span>Vorspeisen und Wein<span>★</span>CLÉMENCE<span>★</span>Hauptgerichte<span>★</span>Vorspeisen und Wein<span>★</span>CLÉMENCE<span>★</span>Hauptgerichte<span>★</span>Vorspeisen und Wein<span>★</span>CLÉMENCE<span>★</span></div></div>
+<section id="story_6" class="sec">
+  <div><span class="tag">Unsere Geschichte</span><h2 class="big">Keine Eile, kein Getue, <br>nur gutes Essen und guter Wein</h2><p class="t">Bistrot Clémence ist inspiriert von den Nachbarschaftsbistros im 11. Arrondissement, wo Stammgäste ihren Tisch haben und die Weinkarte mit der Saison wechselt.</p><p class="t">Für Austern und ein Glas an der Bar, ein langes Sonntagsmittagessen oder ein ruhiges Dinner zu zweit am Fenster.</p></div>
+  <div class="blk"><span class="tag" style="background:var(--accent);color:#fff">BROT UND FLEISCH AUS EIGENER HERSTELLUNG</span><h3>Unsere Pommes sind handgeschnitten und zweimal frittiert, wie in Paris</h3><p>Baguettes backen wir jeden Nachmittag, das Rindfleisch reift im Haus, und die Zwiebelsuppe köchelt zwölf lange Stunden.</p></div>
+</section>
+<section id="menu_6" class="yel"><div class="sec">
+  <div class="mtop">
+    <div><span class="tag" style="background:#fff">SIGNATURE-GERICHTE</span><h2 class="big" style="margin-bottom:6px">La Carte</h2><p class="hint">Tippen Sie auf eine Kategorie</p></div>
+    <div class="tabs">
+      <span id="t1_6" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a2 2 0 0 0 4 0V3"/><path d="M8 11v10"/><path d="M17 21V3c-2 1.5-3 4.5-3 8h3"/></svg>Hauptgerichte</span>
+      <span id="t2_6" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4.5a5 5 0 0 1-10 0z"/><path d="M12 12.5V20"/><path d="M8 21h8"/></svg>Vorspeisen und Wein</span>
+    </div>
+  </div>
+  <div id="m1_6"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/33389162/pexels-photo-33389162.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Steak frites" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Steak Frites</b><span class="sub">Bistro-Klassiker</span><p>Dry-aged Nierenzapfen, Maître-d’hôtel-Butter und handgeschnittene Pommes</p></div><div class="price">$34</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10432468/pexels-photo-10432468.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mussels in a bowl" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Moules Marinières</b><span class="sub">Aus dem Meer</span><p>Miesmuscheln in Weißwein, Schalotten und Petersilie mit geröstetem Brot</p></div><div class="price">$26</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/1391301/pexels-photo-1391301.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Croque monsieur with fries" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Croque Monsieur</b><span class="sub">Mittags-Liebling</span><p>Getoastete Brioche, Pariser Schinken, Gruyère und Béchamel, mit Pommes und grünem Salat</p></div><div class="price">$19</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/33389162/pexels-photo-33389162.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Steak frites" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/10432468/pexels-photo-10432468.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mussels" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Menü für Zwei</b><span class="sub">Pour Deux</span><p>Steak Frites und Muscheln zum Teilen, Zwiebelsuppe, Dessert und eine Flasche Hauswein</p></div><div class="price">$110<small>für zwei</small></div></div>
+    </div></div>
+    <div id="m2_6" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/34583386/pexels-photo-34583386.jpeg?auto=compress&cs=tinysrgb&w=480" alt="French onion soup" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Französische Zwiebelsuppe</b><span class="sub">Soupe à l’Oignon</span><p>Zwölf Stunden karamellisierte Zwiebeln, Rinderbrühe und überbackener Gruyère-Crouton</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/96582/pexels-photo-96582.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Crème brûlée in ramekins" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Crème Brûlée</b><span class="sub">Dessert</span><p>Madagaskar-Vanillecreme mit knackiger karamellisierter Zuckerkruste</p></div><div class="price">$11</div></div>
+      <div class="row"><div><b>Wein im Glas</b><span class="sub">Cave à Vin</span><p>Natur- und klassische Weine aus Burgund, von der Loire und der Rhône</p></div><div class="price">ab $13</div></div>
+    </div></div>
+</div></section>
+<section id="space_6" class="sec">
+  <span class="tag">UNSER LOKAL</span>
+  <h2 class="big" style="margin-bottom:34px">Für lange, gemächliche Abende</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Valet Parking</h4><p style="font-size:0.88rem;color:#DDD">Donnerstag bis Sonntag abends</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Stufenloser Zugang</h4><p style="font-size:0.88rem;color:#DDD">Eingang auf Straßenniveau und barrierefreie Toiletten</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Privater Salon</h4><p style="font-size:0.88rem;color:#DDD">Bis zu 18 Personen für Feiern und Weindinner</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 5h18v10a9 9 0 0 1-18 0z"/><path d="M15 13h18"/><path d="M24 24v14"/><path d="M16 42h16"/></svg><h4 style="color:var(--light);margin-bottom:6px">Weinkeller</h4><p style="font-size:0.88rem;color:#DDD">200 Etiketten kleiner französischer Winzer</p></div>
+  </div>
+</section>
+<section id="location_6" class="sec" style="padding-top:10px">
+  <div class="loc">
+    <div class="hrs">
+      <h2 class="big" style="font-size:2.2rem">Öffnungszeiten &amp; Anfahrt</h2>
+      <p><b>Adresse:</b> 45 Sample Avenue, Chicago, IL 60614</p>
+      <p><b>Mittag:</b> Fr–So, 11:30 – 15:00</p>
+      <p><b>Abend:</b> Di–So, 17:00 – 22:30</p>
+      <p><b>Ruhetag:</b> Montag</p>
+      <p><b>Telefon:</b> (312) 555-0172</p>
+    </div>
+    <div>
+      <a href="tel:+13125550172" class="lb lb1">📞 Anrufen: (312) 555-0172</a>
+      <span class="lb lb2" onclick="openMap()">📍 Route in Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Privater Salon und Events</span>
+    </div>
+  </div>
+</section>
+<div class="credit">Beispiel-Website. Restaurant, Adresse und Telefonnummer sind fiktiv, die Fotos dienen nur zur Illustration.<br>Food-Fotos von <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (freie Lizenz): <a href="https://www.pexels.com/photo/33389162/" target="_blank" rel="noopener">steak frites</a> · <a href="https://www.pexels.com/photo/10432468/" target="_blank" rel="noopener">moules</a> · <a href="https://www.pexels.com/photo/34583386/" target="_blank" rel="noopener">onion soup</a> · <a href="https://www.pexels.com/photo/1391301/" target="_blank" rel="noopener">croque</a> · <a href="https://www.pexels.com/photo/96582/" target="_blank" rel="noopener">crème brûlée</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+13125550172">📞 Anrufen</a>
+  <span class="ab-line" onclick="openMap()">📍 Route</span>
+  <span class="ab-main" onclick="openPop()">Reservieren</span>
+</div>
+<div id="pop_6" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Tisch reservieren</h3>
+    <p class="mp">Sagen Sie uns, wann Sie kommen möchten, und wir bestätigen Ihre Reservierung umgehend.</p>
+    <label>Name &amp; Telefon</label>
+    <input type="text" placeholder="z. B. Anna Schmidt / (312) 555-0199">
+    <label>Wunschdatum &amp; Uhrzeit</label>
+    <input type="text" placeholder="z. B. Samstag, 19:30">
+    <label>Personenzahl</label>
+    <select><option>2 – 4 Personen</option><option>5 – 8 Personen</option><option>9 – 18 Personen (privater Salon)</option></select>
+    <div class="send" onclick="sendForm()">Anfrage senden</div>
+  </div>
+</div>
+</div>
+<script>
+  var C = {"codes": ["en", "fr", "es", "zh", "ko", "ja", "de"], "idx": {"en": 0, "fr": 1, "es": 2, "zh": 3, "ko": 4, "ja": 5, "de": 6}, "T": {"en": "Bistrot Clémence | French Bistro & Wine Bar", "fr": "Bistrot Clémence | Bistrot et bar à vins", "es": "Bistrot Clémence | Bistró Francés y Bar de Vinos", "zh": "Bistrot Clémence | 法式小酒馆与葡萄酒吧", "ko": "비스트로 클레망스 | 프렌치 비스트로 & 와인 바", "ja": "ビストロ・クレマンス | フレンチビストロ＆ワインバー", "de": "Bistrot Clémence | Französisches Bistro und Weinbar"}, "AL": {"en": "Thank you! Your request has been received. We will contact you shortly to confirm.", "fr": "Merci ! Nous avons bien reçu votre demande. Nous vous recontactons très vite pour la confirmer.", "es": "¡Gracias! Recibimos tu solicitud. Te contactaremos en breve para confirmar.", "zh": "感谢您的预订！我们已收到您的请求，将尽快与您联系确认。", "ko": "예약 문의가 접수되었습니다! 확인 후 연락드리겠습니다.", "ja": "ありがとうございます。ご予約リクエストを受け付けました。確認のため、折り返しご連絡いたします。", "de": "Vielen Dank! Ihre Anfrage ist eingegangen. Wir melden uns in Kürze zur Bestätigung."}, "AD": {"en": "45 Sample Avenue, Chicago, IL 60614", "fr": "45 Sample Avenue, Chicago, IL 60614", "es": "45 Sample Avenue, Chicago, IL 60614", "zh": "45 Sample Avenue, Chicago, IL 60614", "ko": "45 Sample Avenue, Chicago, IL 60614", "ja": "45 Sample Avenue, Chicago, IL 60614", "de": "45 Sample Avenue, Chicago, IL 60614"}};
+  var CUR = 0;
+  function $i(id) { return document.getElementById(id + (CUR ? '_' + CUR : '')); }
+  function openPop() { $i('pop').style.display = 'flex'; }
+  function closePop() { $i('pop').style.display = 'none'; }
+  function code() { return C.codes[CUR]; }
+  function sendForm() { alert(C.AL[code()]); closePop(); }
+  function showTab(n) {
+    $i('m1').style.display = (n === 1) ? 'block' : 'none';
+    $i('m2').style.display = (n === 2) ? 'block' : 'none';
+    $i('t1').className = (n === 1) ? 'tab on' : 'tab';
+    $i('t2').className = (n === 2) ? 'tab on' : 'tab';
+  }
+  function openNaver() {
+    window.open('https://map.naver.com/p/search/' + encodeURIComponent(C.AD[code()]), '_blank');
+  }
+  function openMap() {
+    window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.AD[code()]), '_blank');
+  }
+  function closeMenus() {
+    var o = document.querySelectorAll('.lang.open');
+    for (var i = 0; i < o.length; i++) { o[i].classList.remove('open'); }
+  }
+  function langMenu(e, el) {
+    e.stopPropagation();
+    var p = el.parentNode, was = p.classList.contains('open');
+    closeMenus();
+    if (!was) { p.classList.add('open'); }
+  }
+  document.addEventListener('click', closeMenus);
+  function setLang(c) {
+    if (!(c in C.idx)) { c = C.codes[0]; }
+    CUR = C.idx[c];
+    var els = document.querySelectorAll('.L');
+    for (var i = 0; i < els.length; i++) { els[i].hidden = (els[i].getAttribute('data-l') !== c); }
+    document.documentElement.lang = c;
+    document.title = C.T[c];
+  }
+  function pickLang(c) {
+    var y = window.scrollY;
+    closeMenus();
+    setLang(c);
+    window.scrollTo(0, y);
+    try { localStorage.setItem('site-lang', c); } catch (e) {}
+  }
+  function detect() {
+    var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < ls.length; i++) {
+      var l = String(ls[i]).toLowerCase(), p = l.split('-')[0];
+      if (p === 'zh') {
+        var trad = /hant|tw|hk|mo/.test(l);
+        var pref = trad ? ['zh-Hant', 'zh'] : ['zh', 'zh-Hant'];
+        for (var k = 0; k < 2; k++) { if (pref[k] in C.idx) { return pref[k]; } }
+      } else {
+        for (var j = 0; j < C.codes.length; j++) { if (C.codes[j].split('-')[0] === p) { return C.codes[j]; } }
+      }
+    }
+    return C.codes[0];
+  }
+  (function () {
+    var s = null;
+    try { s = localStorage.getItem('site-lang'); } catch (e) {}
+    setLang(s && (s in C.idx) ? s : detect());
+  })();
+</script>
+</body>
+</html>

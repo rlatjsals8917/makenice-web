@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ironwood Smokehouse | Craft Burgers & Texas BBQ</title>
+<meta name="description" content="Post-oak smoked brisket, smash burgers and 24 craft beers on tap in Denver.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-jp@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-jp@5/700.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block}
+  header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:14px 5%}
+  .nav{display:flex;gap:22px;align-items:center}
+  .nav>a{text-decoration:none;color:inherit}
+  .logo{text-decoration:none;color:inherit;display:inline-flex;flex-direction:column;line-height:1}
+  .btn-dark{cursor:pointer;display:inline-block;white-space:nowrap}
+  h1,h2,h3,h4,.row b{font-family:var(--fh)}
+  .tab{cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+  .tab-ico{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .row b{display:block}
+  .thumb{object-fit:cover;flex-shrink:0;background:var(--soft)}
+  .thumb.combo{position:relative;overflow:hidden}
+  .thumb.combo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .thumb.combo img.right{clip-path:polygon(58% 0,100% 0,100% 100%,42% 100%);transition:clip-path .35s ease}
+  .thumb.combo::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 49.3%,#fff 49.6%,#fff 50.4%,transparent 50.7%);transition:opacity .25s;pointer-events:none}
+  .thumb.combo:hover::after{opacity:0}
+  .combo .zone{position:absolute;top:0;bottom:0;width:50%;z-index:3;cursor:pointer}
+  .combo .zl{left:0}.combo .zr{right:0}
+  .combo .zl:hover~img.right{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}
+  .combo .zr:hover~img.right{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  .picto{width:44px;height:44px;display:block;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .hrs p{margin-bottom:6px}
+  .box h4,.box p{color:inherit!important}
+  .box p{opacity:.78}
+  .lb{display:block;text-align:center;padding:13px;text-decoration:none;font-weight:700;margin-bottom:10px;cursor:pointer}
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:999;align-items:center;justify-content:center}
+  .modal-in{width:90%;max-width:400px;padding:28px;position:relative}
+  .modal-in .x{position:absolute;top:10px;right:16px;font-size:1.6rem;cursor:pointer;line-height:1}
+  .modal-in h3{margin-bottom:6px;font-size:1.35rem}
+  .modal-in .mp{font-size:.86rem;opacity:.75;margin-bottom:16px}
+  .modal-in label{display:block;font-size:.82rem;font-weight:700;margin-bottom:4px}
+  .modal-in input,.modal-in select{width:100%;padding:11px;margin-bottom:14px;font:inherit;font-size:.95rem}
+  .send{display:block;text-align:center;cursor:pointer;padding:14px;font-weight:700}
+  .credit{text-align:center;font-size:.72rem;padding:26px 20px 34px;line-height:1.7}
+  .credit a{color:inherit}
+  .actionbar{display:none}
+  @media(max-width:768px){
+    .nav>a{display:none}
+    .actionbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:150;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+    .actionbar a,.actionbar span{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 4px;font-weight:700;font-size:.88rem;text-decoration:none;cursor:pointer}
+    body{padding-bottom:72px}
+  }
+  :root{--bg:#FAFAF7;--text:#141414;--dark:#141414;--accent:#C8102E;--line:#E4E3DE;--soft:#EFEEEA;--mute:#7A7A75}
+  header{background:rgba(250,250,247,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .logo .en{font-family:var(--fb);font-weight:700;font-size:1.05rem;letter-spacing:6px}
+  .logo .ko{font-size:.68rem;letter-spacing:2px;color:var(--mute);margin-top:5px}
+  .nav>a{font-size:.86rem;color:var(--mute);letter-spacing:.5px;transition:color .2s}
+  .nav>a:hover{color:var(--text)}
+  .btn-dark{background:var(--text);color:#fff;padding:10px 18px;font-size:.86rem;font-weight:600;letter-spacing:.5px}
+  .lang-btn{border-radius:0!important;background:transparent!important}
+  .lbl{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:.74rem;letter-spacing:2px;color:var(--mute);text-transform:uppercase;display:flex;align-items:center;gap:12px}
+  .lbl::before{content:"";width:28px;height:1px;background:var(--text)}
+  .hero{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;padding-top:66px}
+  .hero-txt{display:flex;flex-direction:column;justify-content:center;padding:60px 7% 60px 10%}
+  .hero h1{font-weight:300;font-size:3.5rem;line-height:1.12;letter-spacing:-1.5px;margin:22px 0 24px}
+  .hero p{color:var(--mute);font-size:1.02rem;max-width:460px;margin-bottom:36px}
+  .cta{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+  .b1{background:var(--text);color:#fff;padding:15px 28px;font-weight:600;cursor:pointer;letter-spacing:.5px}
+  .b2{color:var(--text);text-decoration:none;font-weight:600;border-bottom:1px solid var(--text);padding-bottom:3px}
+  .hero-img{display:grid;grid-template-rows:2fr 1fr;grid-template-columns:1fr 1fr;gap:6px;padding:6px}
+  .hero-img div{background-size:cover;background-position:center}
+  .hero-img .i1{grid-column:1/3;background-image:url('https://images.pexels.com/photos/7786563/pexels-photo-7786563.jpeg?auto=compress&cs=tinysrgb&w=1920')}
+  .hero-img .i2{background-image:url('https://images.pexels.com/photos/15010285/pexels-photo-15010285.jpeg?auto=compress&cs=tinysrgb&w=1920')}
+  .hero-img .i3{background-image:url('https://images.pexels.com/photos/9397270/pexels-photo-9397270.jpeg?auto=compress&cs=tinysrgb&w=1920')}
+  .sec{max-width:1080px;margin:0 auto;padding:110px 6%}
+  .split{display:grid;grid-template-columns:260px 1fr;gap:60px;align-items:start}
+  .split>.lbl{margin-top:14px}
+  h2{font-weight:300;font-size:2.4rem;letter-spacing:-1px;line-height:1.2}
+  .story h2{margin-bottom:26px}
+  .story p{color:#4A4A46;margin-bottom:14px;max-width:620px}
+  .note{margin-top:46px;border-top:1px solid var(--text);padding-top:26px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
+  .note .bd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;letter-spacing:1.5px;color:var(--accent);border:1px solid var(--accent);padding:6px 10px;white-space:nowrap}
+  .note h3{font-weight:400;font-size:1.3rem;margin-bottom:8px}
+  .note p{font-size:.95rem}
+  #menu{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+  .mhead{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+  .tabs{display:flex;gap:30px}
+  .tab{padding:6px 0;border-bottom:2px solid transparent;color:var(--mute);font-weight:600;font-size:.95rem}
+  .tab.on{color:var(--text);border-color:var(--text)}
+  .hint{font-size:.8rem;color:var(--mute);margin-top:10px}
+  .mgrid{counter-reset:m}
+  .row{display:grid;grid-template-columns:44px 96px 1fr auto;gap:24px;align-items:center;padding:24px 0;border-top:1px solid var(--line);counter-increment:m}
+  .row::before{content:counter(m,decimal-leading-zero);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;color:var(--mute)}
+  .row:not(:has(.thumb))>div:first-of-type{grid-column:3}
+  .row .thumb{width:96px;height:96px;position:relative;transform-origin:center;transition:transform .35s ease,box-shadow .35s ease}
+  .row .thumb:hover{transform:scale(1.45);z-index:20;box-shadow:0 14px 34px rgba(0,0,0,.25)}
+  .row b{font-weight:500;font-size:1.15rem}
+  .row .sub{font-size:.8rem;color:var(--mute);letter-spacing:.5px}
+  .row p{color:#55554F;font-size:.9rem;margin-top:4px}
+  .price{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1rem;text-align:right;white-space:nowrap}
+  .price small{display:block;font-size:.7rem;color:var(--mute)}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--text)}
+  .box{padding:30px 24px 10px 0;border-right:1px solid var(--line);padding-left:24px}
+  .box:first-child{padding-left:0}.box:last-child{border-right:0}
+  .box .picto{stroke:var(--text);stroke-width:2;width:36px;height:36px;margin-bottom:18px}
+  .box h4{font-weight:600;font-size:1rem;margin-bottom:6px}
+  .box p{font-size:.86rem;color:var(--mute)}
+  .loc{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+  .hrs{font-size:.95rem}
+  .hrs b{font-weight:600}
+  .lb{border:1px solid var(--text);color:var(--text);background:transparent;font-weight:600;transition:background .2s,color .2s}
+  .lb:hover{background:var(--text);color:#fff}
+  .lb3{background:var(--text);color:#fff}
+  .credit{color:var(--mute);border-top:1px solid var(--line)}
+  .modal-in{background:#fff;border:1px solid var(--text)}
+  .modal-in input,.modal-in select{border:1px solid var(--line);border-radius:0}
+  .send{background:var(--text);color:#fff}
+  .actionbar{background:rgba(250,250,247,.96);border-top:1px solid var(--line)}
+  .ab-line{border:1px solid var(--line);color:var(--text)}.ab-main{background:var(--text);color:#fff}
+  @media(max-width:900px){.hero{grid-template-columns:1fr;min-height:auto}.hero-txt{padding:60px 6% 40px}.hero-img{height:70vw}.split{grid-template-columns:1fr;gap:20px}.grid4{grid-template-columns:1fr 1fr}.box{border-right:0;border-bottom:1px solid var(--line);padding:24px 0!important}.loc{grid-template-columns:1fr;gap:30px}}
+  @media(max-width:768px){.hero h1{font-size:2.3rem}.hero br{display:none}h2{font-size:1.9rem}.sec{padding:76px 6%}.row{grid-template-columns:70px 1fr auto;gap:14px}.row::before{display:none}.row .thumb{width:70px;height:70px}.row:not(:has(.thumb))>div:first-of-type{grid-column:1/3}}
+  @media(max-width:480px){.row{grid-template-columns:62px 1fr;row-gap:6px}.row .thumb{width:62px;height:62px;grid-row:span 2}.row .price{grid-column:2;text-align:left}.row:not(:has(.thumb))>div:first-of-type{grid-column:1/3}.row:not(:has(.thumb)) .price{grid-column:1/3}.note{grid-template-columns:1fr}.note .bd{white-space:normal;justify-self:start}}
+
+  .L[hidden]{display:none!important}
+  .L[data-l="en"]{--fb:'Inter','Helvetica Neue',Arial,sans-serif;--fh:'Inter','Helvetica Neue',Arial,sans-serif;--fs:'Inter',sans-serif;font-family:var(--fb)}
+  .L[data-l="es"]{--fb:'Inter','Helvetica Neue',Arial,sans-serif;--fh:'Inter','Helvetica Neue',Arial,sans-serif;--fs:'Inter',sans-serif;font-family:var(--fb)}
+  .L[data-l="zh"]{--fb:'Inter','Noto Sans SC','Helvetica Neue',Arial,sans-serif;--fh:'Inter','Noto Serif SC','Helvetica Neue',Arial,sans-serif;--fs:'Inter','Noto Serif SC',sans-serif;font-family:var(--fb)}
+  .L[data-l="zh"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="zh"] .hero br{display:inline}.L[data-l="zh"] .hero h1{font-size:1.5rem}.L[data-l="zh"] .hero p{font-size:0.92rem}}
+  .L[data-l="ko"]{--fb:'Inter','Noto Sans KR','Helvetica Neue',Arial,sans-serif;--fh:'Inter','Noto Serif KR','Helvetica Neue',Arial,sans-serif;--fs:'Inter','Noto Serif KR',sans-serif;font-family:var(--fb)}
+  .L[data-l="ko"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="ko"] .hero br{display:inline}.L[data-l="ko"] .hero h1{font-size:1.5rem}.L[data-l="ko"] .hero p{font-size:0.92rem}}
+  .L[data-l="ja"]{--fb:'Inter','Noto Sans JP','Helvetica Neue',Arial,sans-serif;--fh:'Inter','Noto Serif JP','Helvetica Neue',Arial,sans-serif;--fs:'Inter','Noto Serif JP',sans-serif;font-family:var(--fb)}
+  .L[data-l="ja"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="ja"] .hero br{display:inline}.L[data-l="ja"] .hero h1{font-size:1.5rem}.L[data-l="ja"] .hero p{font-size:0.92rem}}
+  .L[data-l="fr"]{--fb:'Inter','Helvetica Neue',Arial,sans-serif;--fh:'Inter','Helvetica Neue',Arial,sans-serif;--fs:'Inter',sans-serif;font-family:var(--fb)}
+  .L[data-l="de"]{--fb:'Inter','Helvetica Neue',Arial,sans-serif;--fh:'Inter','Helvetica Neue',Arial,sans-serif;--fs:'Inter',sans-serif;font-family:var(--fb)}
+  .lang{position:relative}
+  .lang-btn{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--dark);font-weight:bold;font-size:0.85rem;cursor:pointer;white-space:nowrap;user-select:none;transition:background .2s}
+  .lang-btn:hover,.lang.open .lang-btn{background:var(--soft)}
+  .lang-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;flex-shrink:0}
+  .lang-btn .car{font-size:0.65rem;opacity:.6}
+  .lang-btn .lc{display:none}
+  .lang-menu{display:none;position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.16);padding:6px;min-width:170px;z-index:300;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+  .lang.open .lang-menu{display:block}
+  .lang-menu a{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:9px;color:#2A2622;font-size:0.92rem;cursor:pointer;white-space:nowrap;text-decoration:none}
+  .lang-menu a:hover{background:var(--soft)}
+  .lang-menu a.on{font-weight:bold;background:var(--soft)}
+  .lang-menu a.on::after{content:"✓";color:var(--accent)}
+  @media(max-width:480px){.nav{gap:6px}.lang-btn{padding:7px 9px;font-size:0.76rem}.lang-btn svg{display:none}.lang-btn .ln{display:none}.lang-btn .lc{display:inline}}
+  @media(max-width:480px){.logo{flex-shrink:1;min-width:0}.logo .en{white-space:nowrap;font-size:0.82rem;letter-spacing:1.5px}.logo .ko{white-space:nowrap;font-size:0.56rem;letter-spacing:1px}header{gap:8px}.nav .btn-dark{white-space:nowrap}}
+  @media(max-width:360px){.logo .ko{display:none}}
+  @media(max-width:480px){.tabs{border-radius:22px}.tab{flex:1;justify-content:center;white-space:normal;text-align:center;line-height:1.25;border-radius:18px;padding:8px 10px}.tab-ico{display:none}}
+
+</style>
+</head>
+<body>
+<div class="L" data-l="en">
+<header>
+  <a href="#" class="logo"><span class="en">IRONWOOD</span><span class="ko">SMOKEHOUSE · BURGERS</span></a>
+  <div class="nav">
+    <a href="#story">Our Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#space">The Space</a>
+    <a href="#location">Visit</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">English</span><span class="lc">EN</span><span class="car">▼</span></span><div class="lang-menu"><a class="on" lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Book a Table</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-txt">
+    <div class="lbl">CRAFT BURGERS · SMOKED MEATS · LOCAL BEER</div>
+    <h1>Fourteen hours of smoke, <br>zero shortcuts</h1>
+    <p>Post-oak smoked brisket, griddle-smashed burgers and ice-cold local beer, <br>served loud and proud in the heart of Denver.</p>
+    <div class="cta"><span class="b1" onclick="openPop()">Reserve a Table</span><a class="b2" href="#menu">View the Menu →</a></div>
+  </div>
+  <div class="hero-img"><div class="i1"></div><div class="i2"></div><div class="i3"></div></div>
+</section>
+<section id="story" class="sec split story">
+  <div class="lbl">01 — Our Story</div>
+  <div>
+    <h2>Big plates, cold pints <br>and good company</h2>
+    <p>Ironwood Smokehouse was built by two friends who spent a decade chasing the best barbecue joints from Austin to Kansas City.</p>
+    <p>Grab a seat at the bar for the game, roll in with your whole crew for trays of meat, or take a pound of brisket home for the weekend.</p>
+    <div class="note"><span class="bd">SMOKED OVER POST OAK</span><div><h3>Our pitmasters light the smokers at 4 AM, every day</h3><p>Prime brisket rubbed in salt and pepper, beef ground fresh in-house for every burger, and sauces made from scratch. When the brisket sells out, it is gone.</p></div></div>
+  </div>
+</section>
+<section id="menu"><div class="sec">
+  <div class="mhead">
+    <div><div class="lbl">02 — SIGNATURE MENU</div><h2 style="margin-top:14px">Off the Pit &amp; Griddle</h2></div>
+    <div><div class="tabs">
+      <span id="t1" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 6 0 0 1 16 0z"/><path d="M3 13.5h18"/><path d="M4 17h16v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>Craft Burgers &amp; BBQ</span>
+      <span id="t2" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M16 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/><path d="M5 8a3 3 0 0 1 3-4c1 0 1.5.5 2.5.5S12 3 13.5 3A2.5 2.5 0 0 1 16 5.5V8"/><path d="M9 12v5"/><path d="M12 12v5"/></svg>Loaded Fries &amp; Craft Beer</span>
+    </div><p class="hint">Tap a category to explore the menu</p></div>
+  </div>
+  <div id="m1"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/8305726/pexels-photo-8305726.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Smash burger" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Ironwood Smash Burger</b><span class="sub">House Favorite</span><p>Two crispy-edged patties, American cheese, caramelized onions and smoky house sauce on a toasted brioche bun</p></div><div class="price">$16</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/15476368/pexels-photo-15476368.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Crispy chicken sandwich" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Crispy Chicken Sandwich</b><span class="sub">Buttermilk Fried</span><p>Buttermilk-brined chicken thigh, cheddar, lettuce, tomato and pickles with honey hot mayo</p></div><div class="price">$15</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/3641761/pexels-photo-3641761.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Sliced brisket" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Prime Brisket Plate</b><span class="sub">Texas Style</span><p>Half pound of post-oak smoked brisket with two sides, pickles, onions and white bread</p></div><div class="price">$27</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/15010285/pexels-photo-15010285.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Burger" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/7181419/pexels-photo-7181419.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Pulled pork sandwich" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Pitmaster Combo</b><span class="sub">Burger + BBQ</span><p>A smash burger and a pulled pork sandwich to share, with a basket of hand-cut fries</p></div><div class="price">$34<small>serves two</small></div></div>
+    </div></div>
+    <div id="m2" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/20535803/pexels-photo-20535803.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Loaded fries" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Loaded Brisket Fries</b><span class="sub">Shareable</span><p>Hand-cut fries with chopped brisket, cheese sauce, bacon, jalapeños and scallions</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/27623559/pexels-photo-27623559.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Beer flight" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Local Beer Flight</b><span class="sub">4 Tasters</span><p>Pick any four from our 24 rotating Colorado craft taps</p></div><div class="price">$15</div></div>
+      <div class="row"><div><b>Craft Taps &amp; House Sodas</b><span class="sub">Pints &amp; More</span><p>IPAs, lagers and stouts by the pint, plus house-made root beer and lemonade</p></div><div class="price">from $6</div></div>
+    </div></div>
+</div></section>
+<section id="space" class="sec">
+  <div class="lbl">03 — OUR SPACE</div>
+  <h2 style="margin:16px 0 40px">Built for Game Nights and Big Crews</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Free Parking</h4><p style="font-size:0.88rem;color:#DDD">Large lot plus street parking nearby</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43c-8 0-13-5-13-12 0-8 7-11 8-20 5 3 7 8 7 12 2-2 3-4 3-7 5 4 8 9 8 15 0 7-5 12-13 12z"/><path d="M24 43c-3 0-5-2-5-5 0-3 3-5 5-9 2 4 5 6 5 9 0 3-2 5-5 5z"/></svg><h4 style="color:var(--light);margin-bottom:6px">Open Smokehouse</h4><p style="font-size:0.88rem;color:#DDD">Watch the pitmasters work through the glass</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Party Tables</h4><p style="font-size:0.88rem;color:#DDD">Long picnic tables for groups up to 30</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 16h22v22a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z"/><path d="M32 20h4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-4"/><path d="M10 16a6 6 0 0 1 5-8c2 0 3 1 5 1s3-2 6-2a6 6 0 0 1 6 6v3"/><path d="M17 24v12"/><path d="M25 24v12"/></svg><h4 style="color:var(--light);margin-bottom:6px">24 Craft Taps</h4><p style="font-size:0.88rem;color:#DDD">Rotating local beers and seasonal ciders</p></div>
+  </div>
+</section>
+<section id="location" class="sec" style="padding-top:20px">
+  <div class="lbl">04 — Hours &amp; Location</div>
+  <div class="loc" style="margin-top:30px">
+    <div class="hrs">
+      <p><b>Address:</b> 2800 Sample Street, Denver, CO 80205</p>
+      <p><b>Sun–Thu:</b> 11:00 AM – 10:00 PM</p>
+      <p><b>Fri–Sat:</b> 11:00 AM – 12:00 AM</p>
+      <p><b>BBQ:</b> Served daily until sold out</p>
+      <p><b>Phone:</b> (303) 555-0147</p>
+    </div>
+    <div>
+      <a href="tel:+13035550147" class="lb lb1">📞 Call (303) 555-0147</a>
+      <span class="lb lb2" onclick="openMap()">📍 Get Directions on Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Party &amp; Catering Inquiry</span>
+    </div>
+  </div>
+</section>
+<div class="credit">Sample website design. The restaurant, address and phone number shown are fictional, and photos are for illustration only.<br>Food photography from <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (free license): <a href="https://www.pexels.com/photo/7786563/" target="_blank" rel="noopener">burgers &amp; beer</a> · <a href="https://www.pexels.com/photo/15010285/" target="_blank" rel="noopener">gourmet burgers</a> · <a href="https://www.pexels.com/photo/9397270/" target="_blank" rel="noopener">smoked brisket</a> · <a href="https://www.pexels.com/photo/8305726/" target="_blank" rel="noopener">smash burger</a> · <a href="https://www.pexels.com/photo/15476368/" target="_blank" rel="noopener">chicken sandwich</a> · <a href="https://www.pexels.com/photo/3641761/" target="_blank" rel="noopener">brisket</a> · <a href="https://www.pexels.com/photo/7181419/" target="_blank" rel="noopener">pulled pork</a> · <a href="https://www.pexels.com/photo/20535803/" target="_blank" rel="noopener">loaded fries</a> · <a href="https://www.pexels.com/photo/27623559/" target="_blank" rel="noopener">beer flight</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+13035550147">📞 Call</a>
+  <span class="ab-line" onclick="openMap()">📍 Directions</span>
+  <span class="ab-main" onclick="openPop()">Book a Table</span>
+</div>
+<div id="pop" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Reserve a Table</h3>
+    <p class="mp">Walk-ins welcome. For game days and groups of 8 or more, book ahead and we will save you a long table.</p>
+    <label>Name &amp; Phone</label>
+    <input type="text" placeholder="e.g. Jane Smith / (303) 555-0190">
+    <label>Preferred Date &amp; Time</label>
+    <input type="text" placeholder="e.g. Saturday, 6:00 PM">
+    <label>Party Size</label>
+    <select><option>1 – 4 guests</option><option>5 – 10 guests</option><option>11 – 30 guests (party tables)</option></select>
+    <div class="send" onclick="sendForm()">Send Request</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="es" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">IRONWOOD</span><span class="ko">SMOKEHOUSE · BURGERS</span></a>
+  <div class="nav">
+    <a href="#story_1">Nuestra Historia</a>
+    <a href="#menu_1">Menú</a>
+    <a href="#space_1">El Lugar</a>
+    <a href="#location_1">Visítanos</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Español</span><span class="lc">ES</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a class="on" lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Reservar</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-txt">
+    <div class="lbl">HAMBURGUESAS ARTESANALES · CARNES AHUMADAS · CERVEZA LOCAL</div>
+    <h1>Catorce horas de humo, <br>cero atajos</h1>
+    <p>Brisket ahumado con roble, hamburguesas aplastadas a la plancha y cerveza local helada, <br>servidas con orgullo en el corazón de Denver.</p>
+    <div class="cta"><span class="b1" onclick="openPop()">Reservar Mesa</span><a class="b2" href="#menu_1">Ver el Menú →</a></div>
+  </div>
+  <div class="hero-img"><div class="i1"></div><div class="i2"></div><div class="i3"></div></div>
+</section>
+<section id="story_1" class="sec split story">
+  <div class="lbl">01 — Nuestra Historia</div>
+  <div>
+    <h2>Platos grandes, cervezas frías <br>y buena compañía</h2>
+    <p>Ironwood Smokehouse lo fundaron dos amigos que pasaron una década recorriendo los mejores lugares de barbacoa, de Austin a Kansas City.</p>
+    <p>Siéntate en la barra para ver el partido, llega con todo tu grupo por bandejas de carne o llévate una libra de brisket para el fin de semana.</p>
+    <div class="note"><span class="bd">AHUMADO CON ROBLE</span><div><h3>Nuestros pitmasters encienden los ahumadores a las 4 AM, todos los días</h3><p>Brisket prime con sal y pimienta, carne molida en casa para cada hamburguesa y salsas hechas desde cero. Cuando se acaba el brisket, se acabó.</p></div></div>
+  </div>
+</section>
+<section id="menu_1"><div class="sec">
+  <div class="mhead">
+    <div><div class="lbl">02 — NUESTRO MENÚ</div><h2 style="margin-top:14px">Del Ahumador y la Plancha</h2></div>
+    <div><div class="tabs">
+      <span id="t1_1" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 6 0 0 1 16 0z"/><path d="M3 13.5h18"/><path d="M4 17h16v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>Hamburguesas y BBQ</span>
+      <span id="t2_1" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M16 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/><path d="M5 8a3 3 0 0 1 3-4c1 0 1.5.5 2.5.5S12 3 13.5 3A2.5 2.5 0 0 1 16 5.5V8"/><path d="M9 12v5"/><path d="M12 12v5"/></svg>Papas Cargadas y Cerveza</span>
+    </div><p class="hint">Toca una categoría para ver el menú</p></div>
+  </div>
+  <div id="m1_1"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/8305726/pexels-photo-8305726.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Smash burger" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Smash Burger Ironwood</b><span class="sub">Favorita de la Casa</span><p>Dos carnes de orillas crujientes, queso americano, cebolla caramelizada y salsa ahumada en pan brioche tostado</p></div><div class="price">$16</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/15476368/pexels-photo-15476368.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Crispy chicken sandwich" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Sándwich de Pollo Crujiente</b><span class="sub">Frito en Buttermilk</span><p>Muslo de pollo en buttermilk, cheddar, lechuga, tomate y pepinillos con mayonesa picante de miel</p></div><div class="price">$15</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/3641761/pexels-photo-3641761.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Sliced brisket" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Plato de Brisket Prime</b><span class="sub">Estilo Texano</span><p>Media libra de brisket ahumado con roble, dos guarniciones, pepinillos, cebolla y pan blanco</p></div><div class="price">$27</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/15010285/pexels-photo-15010285.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Burger" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/7181419/pexels-photo-7181419.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Pulled pork sandwich" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Combo Pitmaster</b><span class="sub">Hamburguesa + BBQ</span><p>Una smash burger y un sándwich de cerdo deshebrado para compartir, con papas cortadas a mano</p></div><div class="price">$34<small>para dos</small></div></div>
+    </div></div>
+    <div id="m2_1" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/20535803/pexels-photo-20535803.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Loaded fries" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Papas Cargadas con Brisket</b><span class="sub">Para Compartir</span><p>Papas cortadas a mano con brisket picado, salsa de queso, tocino, jalapeños y cebollín</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/27623559/pexels-photo-27623559.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Beer flight" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Degustación de Cerveza Local</b><span class="sub">4 Muestras</span><p>Elige cuatro de nuestros 24 grifos artesanales de Colorado</p></div><div class="price">$15</div></div>
+      <div class="row"><div><b>Cervezas de Barril y Refrescos Caseros</b><span class="sub">Pintas y Más</span><p>IPA, lager y stout por pinta, además de root beer y limonada caseras</p></div><div class="price">desde $6</div></div>
+    </div></div>
+</div></section>
+<section id="space_1" class="sec">
+  <div class="lbl">03 — EL LUGAR</div>
+  <h2 style="margin:16px 0 40px">Hecho para Noches de Partido y Grupos Grandes</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Estacionamiento Gratis</h4><p style="font-size:0.88rem;color:#DDD">Amplio estacionamiento y lugares en la calle</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43c-8 0-13-5-13-12 0-8 7-11 8-20 5 3 7 8 7 12 2-2 3-4 3-7 5 4 8 9 8 15 0 7-5 12-13 12z"/><path d="M24 43c-3 0-5-2-5-5 0-3 3-5 5-9 2 4 5 6 5 9 0 3-2 5-5 5z"/></svg><h4 style="color:var(--light);margin-bottom:6px">Ahumadero a la Vista</h4><p style="font-size:0.88rem;color:#DDD">Mira a los pitmasters trabajar tras el cristal</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Mesas para Fiestas</h4><p style="font-size:0.88rem;color:#DDD">Mesas largas tipo picnic para hasta 30 personas</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 16h22v22a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z"/><path d="M32 20h4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-4"/><path d="M10 16a6 6 0 0 1 5-8c2 0 3 1 5 1s3-2 6-2a6 6 0 0 1 6 6v3"/><path d="M17 24v12"/><path d="M25 24v12"/></svg><h4 style="color:var(--light);margin-bottom:6px">24 Grifos Artesanales</h4><p style="font-size:0.88rem;color:#DDD">Cervezas locales y sidras de temporada que van rotando</p></div>
+  </div>
+</section>
+<section id="location_1" class="sec" style="padding-top:20px">
+  <div class="lbl">04 — Horario y Ubicación</div>
+  <div class="loc" style="margin-top:30px">
+    <div class="hrs">
+      <p><b>Dirección:</b> 2800 Sample Street, Denver, CO 80205</p>
+      <p><b>dom–jue:</b> 11:00 – 22:00</p>
+      <p><b>vie–sáb:</b> 11:00 – 0:00</p>
+      <p><b>BBQ:</b> Todos los días hasta agotar existencias</p>
+      <p><b>Teléfono:</b> (303) 555-0147</p>
+    </div>
+    <div>
+      <a href="tel:+13035550147" class="lb lb1">📞 Llamar al (303) 555-0147</a>
+      <span class="lb lb2" onclick="openMap()">📍 Cómo llegar con Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Fiestas y Catering</span>
+    </div>
+  </div>
+</section>
+<div class="credit">Sitio web de muestra. El restaurante, la dirección y el teléfono son ficticios; las fotos son solo ilustrativas.<br>Fotos de <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (licencia gratuita): <a href="https://www.pexels.com/photo/7786563/" target="_blank" rel="noopener">burgers &amp; beer</a> · <a href="https://www.pexels.com/photo/15010285/" target="_blank" rel="noopener">gourmet burgers</a> · <a href="https://www.pexels.com/photo/9397270/" target="_blank" rel="noopener">smoked brisket</a> · <a href="https://www.pexels.com/photo/8305726/" target="_blank" rel="noopener">smash burger</a> · <a href="https://www.pexels.com/photo/15476368/" target="_blank" rel="noopener">chicken sandwich</a> · <a href="https://www.pexels.com/photo/3641761/" target="_blank" rel="noopener">brisket</a> · <a href="https://www.pexels.com/photo/7181419/" target="_blank" rel="noopener">pulled pork</a> · <a href="https://www.pexels.com/photo/20535803/" target="_blank" rel="noopener">loaded fries</a> · <a href="https://www.pexels.com/photo/27623559/" target="_blank" rel="noopener">beer flight</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+13035550147">📞 Llamar</a>
+  <span class="ab-line" onclick="openMap()">📍 Ubicación</span>
+  <span class="ab-main" onclick="openPop()">Reservar</span>
+</div>
+<div id="pop_1" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Reservar Mesa</h3>
+    <p class="mp">Sin reserva también eres bienvenido. Para días de partido y grupos de 8 o más, reserva y te guardamos una mesa larga.</p>
+    <label>Nombre y teléfono</label>
+    <input type="text" placeholder="ej. María López / (303) 555-0190">
+    <label>Fecha y hora</label>
+    <input type="text" placeholder="ej. sábado, 18:00">
+    <label>Número de personas</label>
+    <select><option>1 – 4 personas</option><option>5 – 10 personas</option><option>11 – 30 personas (mesas para fiestas)</option></select>
+    <div class="send" onclick="sendForm()">Enviar solicitud</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="zh" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">IRONWOOD</span><span class="ko">SMOKEHOUSE · BURGERS</span></a>
+  <div class="nav">
+    <a href="#story_2">品牌故事</a>
+    <a href="#menu_2">菜单</a>
+    <a href="#space_2">用餐环境</a>
+    <a href="#location_2">到店指南</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">简体中文</span><span class="lc">中文</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a class="on" lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">预订</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-txt">
+    <div class="lbl">手工汉堡 · 烟熏肉 · 本地精酿</div>
+    <h1>十四小时烟熏，<br>绝不偷工减料</h1>
+    <p>橡木烟熏牛胸肉、铁板压扁汉堡与冰镇本地啤酒，<br>在丹佛市中心热闹登场。</p>
+    <div class="cta"><span class="b1" onclick="openPop()">在线订座</span><a class="b2" href="#menu_2">查看菜单 →</a></div>
+  </div>
+  <div class="hero-img"><div class="i1"></div><div class="i2"></div><div class="i3"></div></div>
+</section>
+<section id="story_2" class="sec split story">
+  <div class="lbl">01 — 品牌故事</div>
+  <div>
+    <h2>大份美食、冰凉啤酒，<br>好友相伴</h2>
+    <p>Ironwood Smokehouse 由两位好友创立，他们花了十年时间，从奥斯汀吃到堪萨斯城，寻找最好的烧烤。</p>
+    <p>坐在吧台看比赛，带上一群朋友来吃整盘烤肉，或周末外带一磅牛胸肉回家。</p>
+    <div class="note"><span class="bd">橡木慢火烟熏</span><div><h3>烧烤师傅每天凌晨4点点燃烟熏炉</h3><p>顶级牛胸肉只用盐和胡椒，汉堡牛肉店内现绞，酱汁全部从零自制。牛胸肉卖完即止。</p></div></div>
+  </div>
+</section>
+<section id="menu_2"><div class="sec">
+  <div class="mhead">
+    <div><div class="lbl">02 — 招牌菜单</div><h2 style="margin-top:14px">烟熏炉与铁板出品</h2></div>
+    <div><div class="tabs">
+      <span id="t1_2" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 6 0 0 1 16 0z"/><path d="M3 13.5h18"/><path d="M4 17h16v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>手工汉堡与烧烤</span>
+      <span id="t2_2" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M16 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/><path d="M5 8a3 3 0 0 1 3-4c1 0 1.5.5 2.5.5S12 3 13.5 3A2.5 2.5 0 0 1 16 5.5V8"/><path d="M9 12v5"/><path d="M12 12v5"/></svg>满料薯条与精酿啤酒</span>
+    </div><p class="hint">点击分类查看菜单</p></div>
+  </div>
+  <div id="m1_2"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/8305726/pexels-photo-8305726.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Smash burger" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Ironwood 压扁汉堡</b><span class="sub">招牌人气</span><p>两块焦脆边牛肉饼、美式芝士、焦糖洋葱与烟熏酱，夹入烤布里欧修面包</p></div><div class="price">$16</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/15476368/pexels-photo-15476368.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Crispy chicken sandwich" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>香脆炸鸡汉堡</b><span class="sub">酪乳炸鸡</span><p>酪乳腌制鸡腿肉、切达芝士、生菜、番茄与酸黄瓜，配蜂蜜辣味蛋黄酱</p></div><div class="price">$15</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/3641761/pexels-photo-3641761.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Sliced brisket" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>顶级牛胸肉拼盘</b><span class="sub">德州风味</span><p>半磅橡木烟熏牛胸肉，配两样小菜、酸黄瓜、洋葱与白面包</p></div><div class="price">$27</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/15010285/pexels-photo-15010285.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Burger" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/7181419/pexels-photo-7181419.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Pulled pork sandwich" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>烧烤师傅套餐</b><span class="sub">汉堡 + 烧烤</span><p>压扁汉堡与手撕猪肉三明治各一，配一篮手切薯条</p></div><div class="price">$34<small>两人份</small></div></div>
+    </div></div>
+    <div id="m2_2" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/20535803/pexels-photo-20535803.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Loaded fries" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>牛胸肉满料薯条</b><span class="sub">分享装</span><p>手切薯条铺满碎牛胸肉、芝士酱、培根、墨西哥辣椒与葱花</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/27623559/pexels-photo-27623559.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Beer flight" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>本地啤酒品鉴</b><span class="sub">4杯试饮</span><p>从24款轮换的科罗拉多精酿生啤中任选四款</p></div><div class="price">$15</div></div>
+      <div class="row"><div><b>精酿生啤与自制汽水</b><span class="sub">品脱及更多</span><p>IPA、拉格、世涛按品脱供应，还有自制根汁啤酒与柠檬水</p></div><div class="price">$6起</div></div>
+    </div></div>
+</div></section>
+<section id="space_2" class="sec">
+  <div class="lbl">03 — 用餐环境</div>
+  <h2 style="margin:16px 0 40px">为球赛之夜与大型聚会而建</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">免费停车</h4><p style="font-size:0.88rem;color:#DDD">大型停车场，附近也有路边车位</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43c-8 0-13-5-13-12 0-8 7-11 8-20 5 3 7 8 7 12 2-2 3-4 3-7 5 4 8 9 8 15 0 7-5 12-13 12z"/><path d="M24 43c-3 0-5-2-5-5 0-3 3-5 5-9 2 4 5 6 5 9 0 3-2 5-5 5z"/></svg><h4 style="color:var(--light);margin-bottom:6px">开放式烟熏房</h4><p style="font-size:0.88rem;color:#DDD">隔着玻璃看烧烤师傅工作</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">派对长桌</h4><p style="font-size:0.88rem;color:#DDD">野餐式长桌最多可坐30位</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 16h22v22a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z"/><path d="M32 20h4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-4"/><path d="M10 16a6 6 0 0 1 5-8c2 0 3 1 5 1s3-2 6-2a6 6 0 0 1 6 6v3"/><path d="M17 24v12"/><path d="M25 24v12"/></svg><h4 style="color:var(--light);margin-bottom:6px">24款精酿生啤</h4><p style="font-size:0.88rem;color:#DDD">轮换供应本地啤酒与季节苹果酒</p></div>
+  </div>
+</section>
+<section id="location_2" class="sec" style="padding-top:20px">
+  <div class="lbl">04 — 营业时间与地址</div>
+  <div class="loc" style="margin-top:30px">
+    <div class="hrs">
+      <p><b>地址：</b> 2800 Sample Street, Denver, CO 80205</p>
+      <p><b>周日至周四:</b> 11:00 – 22:00</p>
+      <p><b>周五、周六:</b> 11:00 – 24:00</p>
+      <p><b>烧烤:</b> 每日供应，售完即止</p>
+      <p><b>电话：</b> (303) 555-0147</p>
+    </div>
+    <div>
+      <a href="tel:+13035550147" class="lb lb1">📞 致电订座 (303) 555-0147</a>
+      <span class="lb lb2" onclick="openMap()">📍 在 Google 地图中查看路线</span>
+      <span class="lb lb3" onclick="openPop()">派对及外烩咨询</span>
+    </div>
+  </div>
+</section>
+<div class="credit">本网站为示例设计，餐厅名称、地址和电话均为虚构，图片仅供参考。<br>美食图片来自 <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a>（免费授权）： <a href="https://www.pexels.com/photo/7786563/" target="_blank" rel="noopener">burgers &amp; beer</a> · <a href="https://www.pexels.com/photo/15010285/" target="_blank" rel="noopener">gourmet burgers</a> · <a href="https://www.pexels.com/photo/9397270/" target="_blank" rel="noopener">smoked brisket</a> · <a href="https://www.pexels.com/photo/8305726/" target="_blank" rel="noopener">smash burger</a> · <a href="https://www.pexels.com/photo/15476368/" target="_blank" rel="noopener">chicken sandwich</a> · <a href="https://www.pexels.com/photo/3641761/" target="_blank" rel="noopener">brisket</a> · <a href="https://www.pexels.com/photo/7181419/" target="_blank" rel="noopener">pulled pork</a> · <a href="https://www.pexels.com/photo/20535803/" target="_blank" rel="noopener">loaded fries</a> · <a href="https://www.pexels.com/photo/27623559/" target="_blank" rel="noopener">beer flight</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+13035550147">📞 致电</a>
+  <span class="ab-line" onclick="openMap()">📍 导航</span>
+  <span class="ab-main" onclick="openPop()">预订</span>
+</div>
+<div id="pop_2" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>在线订座</h3>
+    <p class="mp">随时欢迎直接到店。比赛日或8位以上团体请提前预订，我们为您留长桌。</p>
+    <label>姓名及电话</label>
+    <input type="text" placeholder="例： 王小明 / (303) 555-0190">
+    <label>希望到店日期和时间</label>
+    <input type="text" placeholder="例： 周六 晚上6点">
+    <label>用餐人数</label>
+    <select><option>1 – 4 位</option><option>5 – 10 位</option><option>11 – 30 位（派对长桌）</option></select>
+    <div class="send" onclick="sendForm()">提交预订</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="ko" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">IRONWOOD</span><span class="ko">SMOKEHOUSE · BURGERS</span></a>
+  <div class="nav">
+    <a href="#story_3">스토리</a>
+    <a href="#menu_3">메뉴</a>
+    <a href="#space_3">매장 안내</a>
+    <a href="#location_3">오시는 길</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">한국어</span><span class="lc">한국어</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a class="on" lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">예약하기</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-txt">
+    <div class="lbl">수제버거 · 훈연 고기 · 로컬 맥주</div>
+    <h1>14시간의 훈연,<br>지름길은 없습니다</h1>
+    <p>포스트 오크로 훈연한 브리스킷, 철판에 눌러 굽는 버거, 시원한 로컬 맥주를<br>덴버 한복판에서 화끈하게.</p>
+    <div class="cta"><span class="b1" onclick="openPop()">테이블 예약하기</span><a class="b2" href="#menu_3">메뉴 보기 →</a></div>
+  </div>
+  <div class="hero-img"><div class="i1"></div><div class="i2"></div><div class="i3"></div></div>
+</section>
+<section id="story_3" class="sec split story">
+  <div class="lbl">01 — 스토리</div>
+  <div>
+    <h2>큼직한 접시, 시원한 맥주,<br>좋은 사람들</h2>
+    <p>아이언우드 스모크하우스는 오스틴부터 캔자스시티까지 10년 동안 최고의 바비큐집을 찾아다닌 두 친구가 만들었습니다.</p>
+    <p>바에 앉아 경기를 보거나, 친구들과 고기 트레이를 나누거나, 주말용 브리스킷 1파운드를 포장해 가세요.</p>
+    <div class="note"><span class="bd">포스트 오크 훈연</span><div><h3>피트마스터는 매일 새벽 4시에 스모커에 불을 붙입니다</h3><p>프라임 브리스킷은 소금과 후추로만, 버거 패티는 매장에서 매일 갈고, 소스는 모두 직접 만듭니다. 브리스킷이 다 팔리면 그날은 끝.</p></div></div>
+  </div>
+</section>
+<section id="menu_3"><div class="sec">
+  <div class="mhead">
+    <div><div class="lbl">02 — SIGNATURE MENU</div><h2 style="margin-top:14px">스모커 & 그리들에서</h2></div>
+    <div><div class="tabs">
+      <span id="t1_3" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 6 0 0 1 16 0z"/><path d="M3 13.5h18"/><path d="M4 17h16v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>수제버거 & BBQ</span>
+      <span id="t2_3" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M16 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/><path d="M5 8a3 3 0 0 1 3-4c1 0 1.5.5 2.5.5S12 3 13.5 3A2.5 2.5 0 0 1 16 5.5V8"/><path d="M9 12v5"/><path d="M12 12v5"/></svg>로디드 프라이 & 크래프트 비어</span>
+    </div><p class="hint">카테고리를 눌러 메뉴를 확인해 보세요</p></div>
+  </div>
+  <div id="m1_3"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/8305726/pexels-photo-8305726.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Smash burger" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>아이언우드 스매시 버거</b><span class="sub">하우스 인기 메뉴</span><p>가장자리가 바삭한 패티 두 장, 아메리칸 치즈, 캐러멜 양파, 스모키 소스를 구운 브리오슈 번에</p></div><div class="price">$16</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/15476368/pexels-photo-15476368.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Crispy chicken sandwich" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>크리스피 치킨 샌드위치</b><span class="sub">버터밀크 프라이드</span><p>버터밀크에 재운 닭다리살, 체다, 양상추, 토마토, 피클과 허니 핫 마요</p></div><div class="price">$15</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/3641761/pexels-photo-3641761.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Sliced brisket" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>프라임 브리스킷 플레이트</b><span class="sub">텍사스 스타일</span><p>참나무 훈연 브리스킷 반 파운드, 사이드 2종, 피클, 양파, 식빵</p></div><div class="price">$27</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/15010285/pexels-photo-15010285.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Burger" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/7181419/pexels-photo-7181419.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Pulled pork sandwich" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>피트마스터 콤보</b><span class="sub">버거 + BBQ</span><p>스매시 버거와 풀드 포크 샌드위치를 나눠 드시고, 수제 감자튀김 한 바구니</p></div><div class="price">$34<small>2인</small></div></div>
+    </div></div>
+    <div id="m2_3" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/20535803/pexels-photo-20535803.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Loaded fries" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>로디드 브리스킷 프라이</b><span class="sub">함께 나눠요</span><p>수제 감자튀김에 다진 브리스킷, 치즈 소스, 베이컨, 할라피뇨, 쪽파</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/27623559/pexels-photo-27623559.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Beer flight" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>로컬 비어 플라이트</b><span class="sub">4잔 시음</span><p>콜로라도 크래프트 생맥주 24종 중 원하는 4가지</p></div><div class="price">$15</div></div>
+      <div class="row"><div><b>크래프트 생맥주 & 수제 소다</b><span class="sub">파인트 & 더</span><p>IPA, 라거, 스타우트를 파인트로, 수제 루트비어와 레모네이드도</p></div><div class="price">$6~</div></div>
+    </div></div>
+</div></section>
+<section id="space_3" class="sec">
+  <div class="lbl">03 — OUR SPACE</div>
+  <h2 style="margin:16px 0 40px">경기 보는 밤과 단체를 위한 공간</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">무료 주차</h4><p style="font-size:0.88rem;color:#DDD">넓은 주차장과 인근 노상 주차</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43c-8 0-13-5-13-12 0-8 7-11 8-20 5 3 7 8 7 12 2-2 3-4 3-7 5 4 8 9 8 15 0 7-5 12-13 12z"/><path d="M24 43c-3 0-5-2-5-5 0-3 3-5 5-9 2 4 5 6 5 9 0 3-2 5-5 5z"/></svg><h4 style="color:var(--light);margin-bottom:6px">오픈 스모크하우스</h4><p style="font-size:0.88rem;color:#DDD">유리 너머로 피트마스터의 작업을 구경하세요</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">파티 테이블</h4><p style="font-size:0.88rem;color:#DDD">최대 30명 피크닉 롱테이블</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 16h22v22a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z"/><path d="M32 20h4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-4"/><path d="M10 16a6 6 0 0 1 5-8c2 0 3 1 5 1s3-2 6-2a6 6 0 0 1 6 6v3"/><path d="M17 24v12"/><path d="M25 24v12"/></svg><h4 style="color:var(--light);margin-bottom:6px">크래프트 생맥주 24종</h4><p style="font-size:0.88rem;color:#DDD">매번 바뀌는 로컬 맥주와 시즌 사이다</p></div>
+  </div>
+</section>
+<section id="location_3" class="sec" style="padding-top:20px">
+  <div class="lbl">04 — 영업시간 및 위치</div>
+  <div class="loc" style="margin-top:30px">
+    <div class="hrs">
+      <p><b>주소:</b> 2800 Sample Street, Denver, CO 80205</p>
+      <p><b>일~목:</b> 오전 11시 ~ 오후 10시</p>
+      <p><b>금~토:</b> 오전 11시 ~ 자정</p>
+      <p><b>BBQ:</b> 매일 소진 시까지</p>
+      <p><b>전화:</b> (303) 555-0147</p>
+    </div>
+    <div>
+      <a href="tel:+13035550147" class="lb lb1">📞 전화 예약 (303) 555-0147</a>
+      <span class="lb lb2" style="background:#03C75A;color:#fff" onclick="openNaver()">📍 네이버 지도로 길찾기</span> <span class="lb lb2" onclick="openMap()">📍 Google 지도로 길찾기</span>
+      <span class="lb lb3" onclick="openPop()">파티 · 케이터링 문의</span>
+    </div>
+  </div>
+</section>
+<div class="credit">샘플 홈페이지입니다. 가게 이름, 주소, 전화번호는 가상이며 사진은 참고용 이미지입니다.<br>음식 사진 출처: <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (무료 라이선스) <a href="https://www.pexels.com/photo/7786563/" target="_blank" rel="noopener">burgers &amp; beer</a> · <a href="https://www.pexels.com/photo/15010285/" target="_blank" rel="noopener">gourmet burgers</a> · <a href="https://www.pexels.com/photo/9397270/" target="_blank" rel="noopener">smoked brisket</a> · <a href="https://www.pexels.com/photo/8305726/" target="_blank" rel="noopener">smash burger</a> · <a href="https://www.pexels.com/photo/15476368/" target="_blank" rel="noopener">chicken sandwich</a> · <a href="https://www.pexels.com/photo/3641761/" target="_blank" rel="noopener">brisket</a> · <a href="https://www.pexels.com/photo/7181419/" target="_blank" rel="noopener">pulled pork</a> · <a href="https://www.pexels.com/photo/20535803/" target="_blank" rel="noopener">loaded fries</a> · <a href="https://www.pexels.com/photo/27623559/" target="_blank" rel="noopener">beer flight</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+13035550147">📞 전화</a>
+  <span class="ab-line" onclick="openNaver()">📍 길찾기</span>
+  <span class="ab-main" onclick="openPop()">예약하기</span>
+</div>
+<div id="pop_3" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>테이블 예약</h3>
+    <p class="mp">예약 없이도 환영합니다. 경기 날이나 8명 이상 단체는 미리 예약하시면 롱테이블을 맡아 둘게요.</p>
+    <label>성함 / 연락처</label>
+    <input type="text" placeholder="예: 홍길동 / (303) 555-0190">
+    <label>방문 희망 날짜 및 시간</label>
+    <input type="text" placeholder="예: 토요일 오후 6시">
+    <label>방문 인원</label>
+    <select><option>1 ~ 4명</option><option>5 ~ 10명</option><option>11 ~ 30명 (파티 테이블)</option></select>
+    <div class="send" onclick="sendForm()">예약 문의 보내기</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="ja" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">IRONWOOD</span><span class="ko">SMOKEHOUSE · BURGERS</span></a>
+  <div class="nav">
+    <a href="#story_4">私たちについて</a>
+    <a href="#menu_4">お品書き</a>
+    <a href="#space_4">店内のご案内</a>
+    <a href="#location_4">アクセス</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">日本語</span><span class="lc">日本語</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a class="on" lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">予約する</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-txt">
+    <div class="lbl">クラフトバーガー · 燻製肉 · ローカルビール</div>
+    <h1>14時間の燻煙、<br>手抜きはゼロ</h1>
+    <p>ポストオークで燻したブリスケット、鉄板で潰して焼くバーガー、キンキンのローカルビールを<br>デンバーの真ん中で豪快に。</p>
+    <div class="cta"><span class="b1" onclick="openPop()">席を予約する</span><a class="b2" href="#menu_4">お品書きを見る →</a></div>
+  </div>
+  <div class="hero-img"><div class="i1"></div><div class="i2"></div><div class="i3"></div></div>
+</section>
+<section id="story_4" class="sec split story">
+  <div class="lbl">01 — 私たちについて</div>
+  <div>
+    <h2>大皿料理、冷えたビール、<br>いい仲間</h2>
+    <p>アイアンウッド・スモークハウスは、オースティンからカンザスシティまで10年かけて最高のBBQを食べ歩いた二人の友人が立ち上げました。</p>
+    <p>カウンターで試合観戦、仲間と肉のトレーをシェア、週末用にブリスケット1ポンドのお持ち帰りもどうぞ。</p>
+    <div class="note"><span class="bd">ポストオークで燻製</span><div><h3>ピットマスターは毎朝4時にスモーカーに火を入れます</h3><p>プライムブリスケットは塩と胡椒だけ。バーガーの肉は毎日店内で挽き、ソースはすべて手づくり。ブリスケットは売り切れ次第終了です。</p></div></div>
+  </div>
+</section>
+<section id="menu_4"><div class="sec">
+  <div class="mhead">
+    <div><div class="lbl">02 — SIGNATURE MENU</div><h2 style="margin-top:14px">スモーカー＆鉄板から</h2></div>
+    <div><div class="tabs">
+      <span id="t1_4" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 6 0 0 1 16 0z"/><path d="M3 13.5h18"/><path d="M4 17h16v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>クラフトバーガー＆BBQ</span>
+      <span id="t2_4" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M16 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/><path d="M5 8a3 3 0 0 1 3-4c1 0 1.5.5 2.5.5S12 3 13.5 3A2.5 2.5 0 0 1 16 5.5V8"/><path d="M9 12v5"/><path d="M12 12v5"/></svg>ロードフライ＆クラフトビール</span>
+    </div><p class="hint">カテゴリーをタップしてメニューをご覧ください</p></div>
+  </div>
+  <div id="m1_4"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/8305726/pexels-photo-8305726.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Smash burger" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>アイアンウッド・スマッシュバーガー</b><span class="sub">一番人気</span><p>縁がカリッと焼けたパティ2枚、アメリカンチーズ、キャラメルオニオン、スモーキーソースをブリオッシュバンズで</p></div><div class="price">$16</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/15476368/pexels-photo-15476368.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Crispy chicken sandwich" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>クリスピーチキンサンド</b><span class="sub">バターミルクフライド</span><p>バターミルク漬けのもも肉、チェダー、レタス、トマト、ピクルスにハニーホットマヨ</p></div><div class="price">$15</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/3641761/pexels-photo-3641761.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Sliced brisket" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>プライム・ブリスケットプレート</b><span class="sub">テキサススタイル</span><p>オーク燻製ブリスケット半ポンド、サイド2品、ピクルス、玉ねぎ、食パン</p></div><div class="price">$27</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/15010285/pexels-photo-15010285.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Burger" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/7181419/pexels-photo-7181419.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Pulled pork sandwich" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>ピットマスターコンボ</b><span class="sub">バーガー＋BBQ</span><p>スマッシュバーガーとプルドポークサンドをシェア、手切りポテト1バスケット付き</p></div><div class="price">$34<small>2名様</small></div></div>
+    </div></div>
+    <div id="m2_4" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/20535803/pexels-photo-20535803.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Loaded fries" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>ブリスケット・ロードフライ</b><span class="sub">シェア向け</span><p>手切りポテトに刻んだブリスケット、チーズソース、ベーコン、ハラペーニョ、青ねぎ</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/27623559/pexels-photo-27623559.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Beer flight" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>ローカルビール飲み比べ</b><span class="sub">4種テイスティング</span><p>コロラドのクラフト生ビール24種からお好きな4種</p></div><div class="price">$15</div></div>
+      <div class="row"><div><b>クラフト生ビール＆自家製ソーダ</b><span class="sub">パイントほか</span><p>IPA、ラガー、スタウトをパイントで。自家製ルートビアとレモネードも</p></div><div class="price">$6〜</div></div>
+    </div></div>
+</div></section>
+<section id="space_4" class="sec">
+  <div class="lbl">03 — OUR SPACE</div>
+  <h2 style="margin:16px 0 40px">試合観戦の夜と大人数のために</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">無料駐車場</h4><p style="font-size:0.88rem;color:#DDD">広い駐車場と近くの路上駐車</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43c-8 0-13-5-13-12 0-8 7-11 8-20 5 3 7 8 7 12 2-2 3-4 3-7 5 4 8 9 8 15 0 7-5 12-13 12z"/><path d="M24 43c-3 0-5-2-5-5 0-3 3-5 5-9 2 4 5 6 5 9 0 3-2 5-5 5z"/></svg><h4 style="color:var(--light);margin-bottom:6px">オープンスモークハウス</h4><p style="font-size:0.88rem;color:#DDD">ガラス越しにピットマスターの仕事を見学</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">パーティーテーブル</h4><p style="font-size:0.88rem;color:#DDD">最大30名様のピクニック風ロングテーブル</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 16h22v22a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z"/><path d="M32 20h4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-4"/><path d="M10 16a6 6 0 0 1 5-8c2 0 3 1 5 1s3-2 6-2a6 6 0 0 1 6 6v3"/><path d="M17 24v12"/><path d="M25 24v12"/></svg><h4 style="color:var(--light);margin-bottom:6px">クラフト生ビール24種</h4><p style="font-size:0.88rem;color:#DDD">入れ替わるローカルビールと季節のサイダー</p></div>
+  </div>
+</section>
+<section id="location_4" class="sec" style="padding-top:20px">
+  <div class="lbl">04 — 営業時間・アクセス</div>
+  <div class="loc" style="margin-top:30px">
+    <div class="hrs">
+      <p><b>住所：</b> 2800 Sample Street, Denver, CO 80205</p>
+      <p><b>日〜木:</b> 11:00〜22:00</p>
+      <p><b>金・土:</b> 11:00〜24:00</p>
+      <p><b>BBQ:</b> 毎日売り切れ次第終了</p>
+      <p><b>電話：</b> (303) 555-0147</p>
+    </div>
+    <div>
+      <a href="tel:+13035550147" class="lb lb1">📞 電話で予約する (303) 555-0147</a>
+      <span class="lb lb2" onclick="openMap()">📍 Google マップで道順を見る</span>
+      <span class="lb lb3" onclick="openPop()">パーティー・ケータリングのご相談</span>
+    </div>
+  </div>
+</section>
+<div class="credit">これはサンプルのウェブサイトです。店名・住所・電話番号は架空のものであり、写真はイメージです。<br>料理写真：<a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a>（フリーライセンス） <a href="https://www.pexels.com/photo/7786563/" target="_blank" rel="noopener">burgers &amp; beer</a> · <a href="https://www.pexels.com/photo/15010285/" target="_blank" rel="noopener">gourmet burgers</a> · <a href="https://www.pexels.com/photo/9397270/" target="_blank" rel="noopener">smoked brisket</a> · <a href="https://www.pexels.com/photo/8305726/" target="_blank" rel="noopener">smash burger</a> · <a href="https://www.pexels.com/photo/15476368/" target="_blank" rel="noopener">chicken sandwich</a> · <a href="https://www.pexels.com/photo/3641761/" target="_blank" rel="noopener">brisket</a> · <a href="https://www.pexels.com/photo/7181419/" target="_blank" rel="noopener">pulled pork</a> · <a href="https://www.pexels.com/photo/20535803/" target="_blank" rel="noopener">loaded fries</a> · <a href="https://www.pexels.com/photo/27623559/" target="_blank" rel="noopener">beer flight</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+13035550147">📞 電話</a>
+  <span class="ab-line" onclick="openMap()">📍 道順</span>
+  <span class="ab-main" onclick="openPop()">予約する</span>
+</div>
+<div id="pop_4" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>席を予約する</h3>
+    <p class="mp">予約なしでも歓迎です。試合の日や8名様以上はご予約いただければロングテーブルをご用意します。</p>
+    <label>お名前・電話番号</label>
+    <input type="text" placeholder="例： 山田 花子 / (303) 555-0190">
+    <label>ご希望の日時</label>
+    <input type="text" placeholder="例： 土曜日 18:00">
+    <label>人数</label>
+    <select><option>1〜4名様</option><option>5〜10名様</option><option>11〜30名様（パーティーテーブル）</option></select>
+    <div class="send" onclick="sendForm()">予約リクエストを送信</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="fr" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">IRONWOOD</span><span class="ko">SMOKEHOUSE · BURGERS</span></a>
+  <div class="nav">
+    <a href="#story_5">Notre Histoire</a>
+    <a href="#menu_5">La Carte</a>
+    <a href="#space_5">Le Lieu</a>
+    <a href="#location_5">Nous Trouver</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Français</span><span class="lc">FR</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a class="on" lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Réserver</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-txt">
+    <div class="lbl">BURGERS ARTISANAUX · VIANDES FUMÉES · BIÈRE LOCALE</div>
+    <h1>Quatorze heures de fumée, <br>zéro raccourci</h1>
+    <p>Brisket fumé au chêne, burgers écrasés à la plancha et bière locale glacée, <br>servis fièrement au cœur de Denver.</p>
+    <div class="cta"><span class="b1" onclick="openPop()">Réserver une Table</span><a class="b2" href="#menu_5">Voir la Carte →</a></div>
+  </div>
+  <div class="hero-img"><div class="i1"></div><div class="i2"></div><div class="i3"></div></div>
+</section>
+<section id="story_5" class="sec split story">
+  <div class="lbl">01 — Notre Histoire</div>
+  <div>
+    <h2>Grandes assiettes, pintes fraîches <br>et bonne compagnie</h2>
+    <p>Ironwood Smokehouse a été fondé par deux amis qui ont passé dix ans à écumer les meilleurs BBQ d’Austin à Kansas City.</p>
+    <p>Au bar pour le match, en bande pour des plateaux de viande, ou une livre de brisket à emporter pour le week-end.</p>
+    <div class="note"><span class="bd">FUMÉ AU CHÊNE</span><div><h3>Nos pitmasters allument les fumoirs à 4 h du matin, chaque jour</h3><p>Brisket prime au sel et poivre, bœuf haché maison pour chaque burger et sauces faites sur place. Quand le brisket est fini, c’est fini.</p></div></div>
+  </div>
+</section>
+<section id="menu_5"><div class="sec">
+  <div class="mhead">
+    <div><div class="lbl">02 — NOTRE CARTE</div><h2 style="margin-top:14px">Du Fumoir et de la Plancha</h2></div>
+    <div><div class="tabs">
+      <span id="t1_5" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 6 0 0 1 16 0z"/><path d="M3 13.5h18"/><path d="M4 17h16v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>Burgers et BBQ</span>
+      <span id="t2_5" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M16 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/><path d="M5 8a3 3 0 0 1 3-4c1 0 1.5.5 2.5.5S12 3 13.5 3A2.5 2.5 0 0 1 16 5.5V8"/><path d="M9 12v5"/><path d="M12 12v5"/></svg>Frites Garnies et Bière</span>
+    </div><p class="hint">Touchez une catégorie pour découvrir la carte</p></div>
+  </div>
+  <div id="m1_5"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/8305726/pexels-photo-8305726.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Smash burger" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Smash Burger Ironwood</b><span class="sub">Le Favori</span><p>Deux steaks aux bords croustillants, cheddar américain, oignons caramélisés et sauce fumée, brioche grillée</p></div><div class="price">$16</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/15476368/pexels-photo-15476368.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Crispy chicken sandwich" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Sandwich Poulet Croustillant</b><span class="sub">Frit au Babeurre</span><p>Haut de cuisse mariné au babeurre, cheddar, salade, tomate, pickles et mayo miel-piment</p></div><div class="price">$15</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/3641761/pexels-photo-3641761.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Sliced brisket" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Assiette de Brisket Prime</b><span class="sub">Style Texan</span><p>Demi-livre de brisket fumé au chêne, deux accompagnements, pickles, oignons et pain blanc</p></div><div class="price">$27</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/15010285/pexels-photo-15010285.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Burger" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/7181419/pexels-photo-7181419.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Pulled pork sandwich" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Combo Pitmaster</b><span class="sub">Burger + BBQ</span><p>Un smash burger et un sandwich au porc effiloché à partager, avec frites maison</p></div><div class="price">$34<small>pour deux</small></div></div>
+    </div></div>
+    <div id="m2_5" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/20535803/pexels-photo-20535803.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Loaded fries" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Frites Garnies au Brisket</b><span class="sub">À Partager</span><p>Frites maison, brisket haché, sauce fromage, bacon, jalapeños et ciboule</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/27623559/pexels-photo-27623559.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Beer flight" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Dégustation de Bières Locales</b><span class="sub">4 Verres</span><p>Choisissez quatre de nos 24 pressions artisanales du Colorado</p></div><div class="price">$15</div></div>
+      <div class="row"><div><b>Pressions et Sodas Maison</b><span class="sub">Pintes et Plus</span><p>IPA, lagers et stouts à la pinte, root beer et limonade maison</p></div><div class="price">dès $6</div></div>
+    </div></div>
+</div></section>
+<section id="space_5" class="sec">
+  <div class="lbl">03 — LE LIEU</div>
+  <h2 style="margin:16px 0 40px">Fait pour les Soirs de Match et les Grandes Bandes</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Parking Gratuit</h4><p style="font-size:0.88rem;color:#DDD">Grand parking et places dans la rue</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43c-8 0-13-5-13-12 0-8 7-11 8-20 5 3 7 8 7 12 2-2 3-4 3-7 5 4 8 9 8 15 0 7-5 12-13 12z"/><path d="M24 43c-3 0-5-2-5-5 0-3 3-5 5-9 2 4 5 6 5 9 0 3-2 5-5 5z"/></svg><h4 style="color:var(--light);margin-bottom:6px">Fumoir Ouvert</h4><p style="font-size:0.88rem;color:#DDD">Regardez les pitmasters à travers la vitre</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Tables de Fête</h4><p style="font-size:0.88rem;color:#DDD">Longues tables pique-nique jusqu’à 30 personnes</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 16h22v22a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z"/><path d="M32 20h4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-4"/><path d="M10 16a6 6 0 0 1 5-8c2 0 3 1 5 1s3-2 6-2a6 6 0 0 1 6 6v3"/><path d="M17 24v12"/><path d="M25 24v12"/></svg><h4 style="color:var(--light);margin-bottom:6px">24 Pressions Artisanales</h4><p style="font-size:0.88rem;color:#DDD">Bières locales et cidres de saison qui changent</p></div>
+  </div>
+</section>
+<section id="location_5" class="sec" style="padding-top:20px">
+  <div class="lbl">04 — Horaires et Adresse</div>
+  <div class="loc" style="margin-top:30px">
+    <div class="hrs">
+      <p><b>Adresse :</b> 2800 Sample Street, Denver, CO 80205</p>
+      <p><b>dim–jeu:</b> 11h00 – 22h00</p>
+      <p><b>ven–sam:</b> 11h00 – 0h00</p>
+      <p><b>BBQ:</b> Tous les jours jusqu’à épuisement</p>
+      <p><b>Téléphone :</b> (303) 555-0147</p>
+    </div>
+    <div>
+      <a href="tel:+13035550147" class="lb lb1">📞 Appeler le (303) 555-0147</a>
+      <span class="lb lb2" onclick="openMap()">📍 Itinéraire avec Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Fêtes et Traiteur</span>
+    </div>
+  </div>
+</section>
+<div class="credit">Site web d’exemple. Le restaurant, l’adresse et le numéro de téléphone sont fictifs ; les photos sont non contractuelles.<br>Photos de <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (licence gratuite) : <a href="https://www.pexels.com/photo/7786563/" target="_blank" rel="noopener">burgers &amp; beer</a> · <a href="https://www.pexels.com/photo/15010285/" target="_blank" rel="noopener">gourmet burgers</a> · <a href="https://www.pexels.com/photo/9397270/" target="_blank" rel="noopener">smoked brisket</a> · <a href="https://www.pexels.com/photo/8305726/" target="_blank" rel="noopener">smash burger</a> · <a href="https://www.pexels.com/photo/15476368/" target="_blank" rel="noopener">chicken sandwich</a> · <a href="https://www.pexels.com/photo/3641761/" target="_blank" rel="noopener">brisket</a> · <a href="https://www.pexels.com/photo/7181419/" target="_blank" rel="noopener">pulled pork</a> · <a href="https://www.pexels.com/photo/20535803/" target="_blank" rel="noopener">loaded fries</a> · <a href="https://www.pexels.com/photo/27623559/" target="_blank" rel="noopener">beer flight</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+13035550147">📞 Appeler</a>
+  <span class="ab-line" onclick="openMap()">📍 Itinéraire</span>
+  <span class="ab-main" onclick="openPop()">Réserver</span>
+</div>
+<div id="pop_5" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Réserver une Table</h3>
+    <p class="mp">Sans réservation aussi, bienvenue. Pour les jours de match et les groupes de 8+, réservez votre grande table.</p>
+    <label>Nom et téléphone</label>
+    <input type="text" placeholder="ex. Camille Martin / (303) 555-0190">
+    <label>Date et heure souhaitées</label>
+    <input type="text" placeholder="ex. samedi, 18h00">
+    <label>Nombre de personnes</label>
+    <select><option>1 – 4 personnes</option><option>5 – 10 personnes</option><option>11 – 30 personnes (tables de fête)</option></select>
+    <div class="send" onclick="sendForm()">Envoyer la demande</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="de" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">IRONWOOD</span><span class="ko">SMOKEHOUSE · BURGERS</span></a>
+  <div class="nav">
+    <a href="#story_6">Unsere Geschichte</a>
+    <a href="#menu_6">Speisekarte</a>
+    <a href="#space_6">Ambiente</a>
+    <a href="#location_6">Anfahrt</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Deutsch</span><span class="lc">DE</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a class="on" lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Reservieren</span>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-txt">
+    <div class="lbl">CRAFT BURGER · GERÄUCHERTES FLEISCH · LOKALES BIER</div>
+    <h1>Vierzehn Stunden Rauch, <br>null Abkürzungen</h1>
+    <p>Über Post-Oak geräuchertes Brisket, auf der Grillplatte gepresste Burger und eiskaltes lokales Bier, <br>laut und stolz serviert im Herzen von Denver.</p>
+    <div class="cta"><span class="b1" onclick="openPop()">Tisch reservieren</span><a class="b2" href="#menu_6">Zur Speisekarte →</a></div>
+  </div>
+  <div class="hero-img"><div class="i1"></div><div class="i2"></div><div class="i3"></div></div>
+</section>
+<section id="story_6" class="sec split story">
+  <div class="lbl">01 — Unsere Geschichte</div>
+  <div>
+    <h2>Große Teller, kalte Pints <br>und gute Gesellschaft</h2>
+    <p>Ironwood Smokehouse wurde von zwei Freunden gegründet, die zehn Jahre lang die besten BBQ-Läden von Austin bis Kansas City abgeklappert haben.</p>
+    <p>An der Bar zum Spiel, mit der ganzen Truppe für Fleischplatten oder ein Pfund Brisket zum Mitnehmen fürs Wochenende.</p>
+    <div class="note"><span class="bd">ÜBER EICHENHOLZ GERÄUCHERT</span><div><h3>Unsere Pitmaster zünden die Smoker jeden Tag um 4 Uhr morgens an</h3><p>Prime-Brisket nur mit Salz und Pfeffer, Burgerfleisch täglich frisch gewolft und Saucen von Grund auf selbst gemacht. Wenn das Brisket aus ist, ist es aus.</p></div></div>
+  </div>
+</section>
+<section id="menu_6"><div class="sec">
+  <div class="mhead">
+    <div><div class="lbl">02 — SIGNATURE-GERICHTE</div><h2 style="margin-top:14px">Vom Smoker und vom Grill</h2></div>
+    <div><div class="tabs">
+      <span id="t1_6" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 6 0 0 1 16 0z"/><path d="M3 13.5h18"/><path d="M4 17h16v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg>Craft Burger und BBQ</span>
+      <span id="t2_6" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M16 10h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/><path d="M5 8a3 3 0 0 1 3-4c1 0 1.5.5 2.5.5S12 3 13.5 3A2.5 2.5 0 0 1 16 5.5V8"/><path d="M9 12v5"/><path d="M12 12v5"/></svg>Loaded Fries und Craft-Bier</span>
+    </div><p class="hint">Tippen Sie auf eine Kategorie</p></div>
+  </div>
+  <div id="m1_6"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/8305726/pexels-photo-8305726.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Smash burger" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Ironwood Smash Burger</b><span class="sub">Hausfavorit</span><p>Zwei knusprige Patties, Cheddar, karamellisierte Zwiebeln und rauchige Haussauce im Brioche-Bun</p></div><div class="price">$16</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/15476368/pexels-photo-15476368.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Crispy chicken sandwich" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Crispy-Chicken-Sandwich</b><span class="sub">In Buttermilch frittiert</span><p>Buttermilch-mariniertes Hähnchen, Cheddar, Salat, Tomate, Pickles und Honig-Chili-Mayo</p></div><div class="price">$15</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/3641761/pexels-photo-3641761.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Sliced brisket" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Prime-Brisket-Teller</b><span class="sub">Texas-Stil</span><p>Ein halbes Pfund über Eichenholz geräuchertes Brisket, zwei Beilagen, Pickles, Zwiebeln und Weißbrot</p></div><div class="price">$27</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/15010285/pexels-photo-15010285.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Burger" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/7181419/pexels-photo-7181419.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Pulled pork sandwich" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Pitmaster-Kombi</b><span class="sub">Burger + BBQ</span><p>Ein Smash Burger und ein Pulled-Pork-Sandwich zum Teilen, mit handgeschnittenen Pommes</p></div><div class="price">$34<small>für zwei</small></div></div>
+    </div></div>
+    <div id="m2_6" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/20535803/pexels-photo-20535803.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Loaded fries" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Loaded Brisket Fries</b><span class="sub">Zum Teilen</span><p>Handgeschnittene Pommes mit gehacktem Brisket, Käsesauce, Speck, Jalapeños und Frühlingszwiebeln</p></div><div class="price">$14</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/27623559/pexels-photo-27623559.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Beer flight" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Lokale Bierprobe</b><span class="sub">4 Probiergläser</span><p>Wählen Sie vier aus unseren 24 wechselnden Craft-Bieren aus Colorado</p></div><div class="price">$15</div></div>
+      <div class="row"><div><b>Fassbier und hausgemachte Limos</b><span class="sub">Pints und mehr</span><p>IPAs, Lager und Stouts im Pint, dazu hausgemachtes Root Beer und Limonade</p></div><div class="price">ab $6</div></div>
+    </div></div>
+</div></section>
+<section id="space_6" class="sec">
+  <div class="lbl">03 — UNSER LOKAL</div>
+  <h2 style="margin:16px 0 40px">Gemacht für Spieleabende und große Runden</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Kostenlose Parkplätze</h4><p style="font-size:0.88rem;color:#DDD">Großer Parkplatz und Straßenparkplätze</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43c-8 0-13-5-13-12 0-8 7-11 8-20 5 3 7 8 7 12 2-2 3-4 3-7 5 4 8 9 8 15 0 7-5 12-13 12z"/><path d="M24 43c-3 0-5-2-5-5 0-3 3-5 5-9 2 4 5 6 5 9 0 3-2 5-5 5z"/></svg><h4 style="color:var(--light);margin-bottom:6px">Offenes Räucherhaus</h4><p style="font-size:0.88rem;color:#DDD">Schauen Sie den Pitmastern durchs Glas zu</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Partytische</h4><p style="font-size:0.88rem;color:#DDD">Lange Picknicktische für bis zu 30 Personen</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 16h22v22a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z"/><path d="M32 20h4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-4"/><path d="M10 16a6 6 0 0 1 5-8c2 0 3 1 5 1s3-2 6-2a6 6 0 0 1 6 6v3"/><path d="M17 24v12"/><path d="M25 24v12"/></svg><h4 style="color:var(--light);margin-bottom:6px">24 Craft-Biere vom Fass</h4><p style="font-size:0.88rem;color:#DDD">Wechselnde lokale Biere und saisonale Cider</p></div>
+  </div>
+</section>
+<section id="location_6" class="sec" style="padding-top:20px">
+  <div class="lbl">04 — Öffnungszeiten &amp; Anfahrt</div>
+  <div class="loc" style="margin-top:30px">
+    <div class="hrs">
+      <p><b>Adresse:</b> 2800 Sample Street, Denver, CO 80205</p>
+      <p><b>So–Do:</b> 11:00 – 22:00</p>
+      <p><b>Fr–Sa:</b> 11:00 – 0:00</p>
+      <p><b>BBQ:</b> Täglich, solange der Vorrat reicht</p>
+      <p><b>Telefon:</b> (303) 555-0147</p>
+    </div>
+    <div>
+      <a href="tel:+13035550147" class="lb lb1">📞 Anrufen: (303) 555-0147</a>
+      <span class="lb lb2" onclick="openMap()">📍 Route in Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Feiern und Catering</span>
+    </div>
+  </div>
+</section>
+<div class="credit">Beispiel-Website. Restaurant, Adresse und Telefonnummer sind fiktiv, die Fotos dienen nur zur Illustration.<br>Food-Fotos von <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (freie Lizenz): <a href="https://www.pexels.com/photo/7786563/" target="_blank" rel="noopener">burgers &amp; beer</a> · <a href="https://www.pexels.com/photo/15010285/" target="_blank" rel="noopener">gourmet burgers</a> · <a href="https://www.pexels.com/photo/9397270/" target="_blank" rel="noopener">smoked brisket</a> · <a href="https://www.pexels.com/photo/8305726/" target="_blank" rel="noopener">smash burger</a> · <a href="https://www.pexels.com/photo/15476368/" target="_blank" rel="noopener">chicken sandwich</a> · <a href="https://www.pexels.com/photo/3641761/" target="_blank" rel="noopener">brisket</a> · <a href="https://www.pexels.com/photo/7181419/" target="_blank" rel="noopener">pulled pork</a> · <a href="https://www.pexels.com/photo/20535803/" target="_blank" rel="noopener">loaded fries</a> · <a href="https://www.pexels.com/photo/27623559/" target="_blank" rel="noopener">beer flight</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+13035550147">📞 Anrufen</a>
+  <span class="ab-line" onclick="openMap()">📍 Route</span>
+  <span class="ab-main" onclick="openPop()">Reservieren</span>
+</div>
+<div id="pop_6" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Tisch reservieren</h3>
+    <p class="mp">Auch ohne Reservierung willkommen. An Spieltagen und ab 8 Personen reservieren Sie besser, dann halten wir eine lange Tafel frei.</p>
+    <label>Name &amp; Telefon</label>
+    <input type="text" placeholder="z. B. Anna Schmidt / (303) 555-0190">
+    <label>Wunschdatum &amp; Uhrzeit</label>
+    <input type="text" placeholder="z. B. Samstag, 18:00">
+    <label>Personenzahl</label>
+    <select><option>1 – 4 Personen</option><option>5 – 10 Personen</option><option>11 – 30 Personen (Partytische)</option></select>
+    <div class="send" onclick="sendForm()">Anfrage senden</div>
+  </div>
+</div>
+</div>
+<script>
+  var C = {"codes": ["en", "es", "zh", "ko", "ja", "fr", "de"], "idx": {"en": 0, "es": 1, "zh": 2, "ko": 3, "ja": 4, "fr": 5, "de": 6}, "T": {"en": "Ironwood Smokehouse | Craft Burgers & Texas BBQ", "es": "Ironwood Smokehouse | Hamburguesas Artesanales y BBQ Texano", "zh": "Ironwood Smokehouse | 手工汉堡与德州烧烤", "ko": "아이언우드 스모크하우스 | 수제버거 & 텍사스 바비큐", "ja": "アイアンウッド・スモークハウス | クラフトバーガー＆テキサスBBQ", "fr": "Ironwood Smokehouse | Burgers Artisanaux et BBQ Texan", "de": "Ironwood Smokehouse | Craft Burger und Texas-BBQ"}, "AL": {"en": "Thank you! Your request has been received. We will contact you shortly to confirm.", "es": "¡Gracias! Recibimos tu solicitud. Te contactaremos en breve para confirmar.", "zh": "感谢您的预订！我们已收到您的请求，将尽快与您联系确认。", "ko": "예약 문의가 접수되었습니다! 확인 후 연락드리겠습니다.", "ja": "ありがとうございます。ご予約リクエストを受け付けました。確認のため、折り返しご連絡いたします。", "fr": "Merci ! Nous avons bien reçu votre demande. Nous vous recontactons très vite pour la confirmer.", "de": "Vielen Dank! Ihre Anfrage ist eingegangen. Wir melden uns in Kürze zur Bestätigung."}, "AD": {"en": "2800 Sample Street, Denver, CO 80205", "es": "2800 Sample Street, Denver, CO 80205", "zh": "2800 Sample Street, Denver, CO 80205", "ko": "2800 Sample Street, Denver, CO 80205", "ja": "2800 Sample Street, Denver, CO 80205", "fr": "2800 Sample Street, Denver, CO 80205", "de": "2800 Sample Street, Denver, CO 80205"}};
+  var CUR = 0;
+  function $i(id) { return document.getElementById(id + (CUR ? '_' + CUR : '')); }
+  function openPop() { $i('pop').style.display = 'flex'; }
+  function closePop() { $i('pop').style.display = 'none'; }
+  function code() { return C.codes[CUR]; }
+  function sendForm() { alert(C.AL[code()]); closePop(); }
+  function showTab(n) {
+    $i('m1').style.display = (n === 1) ? 'block' : 'none';
+    $i('m2').style.display = (n === 2) ? 'block' : 'none';
+    $i('t1').className = (n === 1) ? 'tab on' : 'tab';
+    $i('t2').className = (n === 2) ? 'tab on' : 'tab';
+  }
+  function openNaver() {
+    window.open('https://map.naver.com/p/search/' + encodeURIComponent(C.AD[code()]), '_blank');
+  }
+  function openMap() {
+    window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.AD[code()]), '_blank');
+  }
+  function closeMenus() {
+    var o = document.querySelectorAll('.lang.open');
+    for (var i = 0; i < o.length; i++) { o[i].classList.remove('open'); }
+  }
+  function langMenu(e, el) {
+    e.stopPropagation();
+    var p = el.parentNode, was = p.classList.contains('open');
+    closeMenus();
+    if (!was) { p.classList.add('open'); }
+  }
+  document.addEventListener('click', closeMenus);
+  function setLang(c) {
+    if (!(c in C.idx)) { c = C.codes[0]; }
+    CUR = C.idx[c];
+    var els = document.querySelectorAll('.L');
+    for (var i = 0; i < els.length; i++) { els[i].hidden = (els[i].getAttribute('data-l') !== c); }
+    document.documentElement.lang = c;
+    document.title = C.T[c];
+  }
+  function pickLang(c) {
+    var y = window.scrollY;
+    closeMenus();
+    setLang(c);
+    window.scrollTo(0, y);
+    try { localStorage.setItem('site-lang', c); } catch (e) {}
+  }
+  function detect() {
+    var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < ls.length; i++) {
+      var l = String(ls[i]).toLowerCase(), p = l.split('-')[0];
+      if (p === 'zh') {
+        var trad = /hant|tw|hk|mo/.test(l);
+        var pref = trad ? ['zh-Hant', 'zh'] : ['zh', 'zh-Hant'];
+        for (var k = 0; k < 2; k++) { if (pref[k] in C.idx) { return pref[k]; } }
+      } else {
+        for (var j = 0; j < C.codes.length; j++) { if (C.codes[j].split('-')[0] === p) { return C.codes[j]; } }
+      }
+    }
+    return C.codes[0];
+  }
+  (function () {
+    var s = null;
+    try { s = localStorage.getItem('site-lang'); } catch (e) {}
+    setLang(s && (s in C.idx) ? s : detect());
+  })();
+</script>
+</body>
+</html>

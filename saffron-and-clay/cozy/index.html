@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saffron & Clay | Indian Curry House & Tandoor</title>
+<meta name="description" content="Slow-cooked curries, clay-oven tandoori and fresh garlic naan in Edison, New Jersey.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/700-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-devanagari@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-devanagari@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-devanagari@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-devanagari@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-jp@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-jp@5/700.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  img{display:block}
+  header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:14px 5%}
+  .nav{display:flex;gap:22px;align-items:center}
+  .nav>a{text-decoration:none;color:inherit}
+  .logo{text-decoration:none;color:inherit;display:inline-flex;flex-direction:column;line-height:1}
+  .btn-dark{cursor:pointer;display:inline-block;white-space:nowrap}
+  h1,h2,h3,h4,.row b{font-family:var(--fh)}
+  .tab{cursor:pointer;user-select:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+  .tab-ico{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .row b{display:block}
+  .thumb{object-fit:cover;flex-shrink:0;background:var(--soft)}
+  .thumb.combo{position:relative;overflow:hidden}
+  .thumb.combo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .thumb.combo img.right{clip-path:polygon(58% 0,100% 0,100% 100%,42% 100%);transition:clip-path .35s ease}
+  .thumb.combo::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 49.3%,#fff 49.6%,#fff 50.4%,transparent 50.7%);transition:opacity .25s;pointer-events:none}
+  .thumb.combo:hover::after{opacity:0}
+  .combo .zone{position:absolute;top:0;bottom:0;width:50%;z-index:3;cursor:pointer}
+  .combo .zl{left:0}.combo .zr{right:0}
+  .combo .zl:hover~img.right{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}
+  .combo .zr:hover~img.right{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  .picto{width:44px;height:44px;display:block;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .hrs p{margin-bottom:6px}
+  .box h4,.box p{color:inherit!important}
+  .box p{opacity:.78}
+  .lb{display:block;text-align:center;padding:13px;text-decoration:none;font-weight:700;margin-bottom:10px;cursor:pointer}
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:999;align-items:center;justify-content:center}
+  .modal-in{width:90%;max-width:400px;padding:28px;position:relative}
+  .modal-in .x{position:absolute;top:10px;right:16px;font-size:1.6rem;cursor:pointer;line-height:1}
+  .modal-in h3{margin-bottom:6px;font-size:1.35rem}
+  .modal-in .mp{font-size:.86rem;opacity:.75;margin-bottom:16px}
+  .modal-in label{display:block;font-size:.82rem;font-weight:700;margin-bottom:4px}
+  .modal-in input,.modal-in select{width:100%;padding:11px;margin-bottom:14px;font:inherit;font-size:.95rem}
+  .send{display:block;text-align:center;cursor:pointer;padding:14px;font-weight:700}
+  .credit{text-align:center;font-size:.72rem;padding:26px 20px 34px;line-height:1.7}
+  .credit a{color:inherit}
+  .actionbar{display:none}
+  @media(max-width:768px){
+    .nav>a{display:none}
+    .actionbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:150;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+    .actionbar a,.actionbar span{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px 4px;font-weight:700;font-size:.88rem;text-decoration:none;cursor:pointer}
+    body{padding-bottom:72px}
+  }
+  :root{--bg:#FBF3E6;--text:#4A2F22;--dark:#4A2F22;--accent:#D9774B;--sage:#8FA382;--line:#EAD7BC;--soft:#F4E5CF;--cream:#FFF9F0}
+  header{background:var(--bg);border-bottom:2px dashed var(--line)}
+  .logo{align-items:center;background:var(--text);color:var(--cream);padding:8px 18px 7px;border-radius:999px}
+  .logo .en{font-family:var(--fh);font-style:italic;font-weight:700;font-size:1.1rem;letter-spacing:.5px}
+  .logo .ko{font-size:.6rem;letter-spacing:2.5px;margin-top:3px;opacity:.8}
+  .nav>a{font-weight:700;font-size:.92rem}
+  .btn-dark{background:var(--accent);color:#fff;padding:10px 20px;border-radius:999px;font-weight:800;box-shadow:0 4px 0 #B65A31}
+  .script{font-family:var(--fs);color:var(--accent);font-size:1.6rem;line-height:1.1}
+  .hero{max-width:1160px;margin:0 auto;padding:130px 5% 70px;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+  .hero h1{font-size:3.3rem;line-height:1.12;margin:10px 0 20px;letter-spacing:-.5px}
+  .hero p{font-size:1.08rem;color:#7A5A48;margin-bottom:32px;max-width:520px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .b1{background:var(--accent);color:#fff;padding:15px 28px;border-radius:999px;font-weight:800;cursor:pointer;box-shadow:0 5px 0 #B65A31;transition:transform .15s}
+  .b1:hover{transform:translateY(-2px)}
+  .b2{background:var(--cream);color:var(--text);padding:15px 28px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid var(--line)}
+  .art{position:relative;height:520px}
+  .arch{position:absolute;right:0;top:0;width:78%;height:100%;border-radius:220px 220px 28px 28px;background:url('https://images.pexels.com/photos/9792458/pexels-photo-9792458.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover;box-shadow:0 20px 50px rgba(74,47,34,.25);border:8px solid var(--cream)}
+  .circ{position:absolute;left:0;bottom:30px;width:200px;height:200px;border-radius:50%;background:url('https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover;border:8px solid var(--cream);box-shadow:0 14px 34px rgba(74,47,34,.25)}
+  .stamp{position:absolute;left:0;top:26px;width:160px;height:160px;transform:rotate(-10deg);filter:drop-shadow(0 12px 20px rgba(74,47,34,.28));z-index:3;transition:transform .4s}
+  .stamp:hover{transform:rotate(-4deg) scale(1.05)}
+  .stamp svg{width:100%;height:100%;overflow:visible}
+  .s-out{fill:var(--sage)}
+  .s-dots{fill:none;stroke:#FFF9F0;stroke-width:2.4;stroke-dasharray:.1 7.2;stroke-linecap:round}
+  .s-ring{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1}
+  .s-in{fill:var(--cream);stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 3}
+  .s-txt{fill:#fff;font-family:var(--fb);font-weight:800;font-size:11px;letter-spacing:1px;text-transform:uppercase}
+  .s-btm{font-size:8px;letter-spacing:2px;font-weight:700;opacity:.9}
+  .s-leaf{fill:#7E9A6E}
+  .s-dark{fill:none;stroke:#4F6B44;stroke-width:1.6;stroke-linecap:round}
+  .s-sprout{fill:#F2D27A}
+  .s-sprout-t{fill:none;stroke:#E8DDB8;stroke-width:1.3;stroke-linecap:round}
+  .s-seed ellipse{fill:#FFF6E0}
+  .t-crust{fill:#C9782F;stroke:#6E3818;stroke-width:1.6;stroke-linejoin:round}
+  .t-crumb{fill:#FCE7C0}
+  .t-hole ellipse{fill:#E9C58E}
+  .t-shine{fill:none;stroke:#F2B26A;stroke-width:1.6;stroke-linecap:round}
+  .c-b{fill:#E39A55;stroke:#7A3E1C;stroke-width:1.5}
+  .c-h{fill:none;stroke:#F6CB8D;stroke-width:1.6;stroke-linecap:round}
+  .s-lf{fill:#6E9E63;stroke:#FFF9F0;stroke-width:1}
+  .s-lv{fill:none;stroke:#D7E6C9;stroke-width:1.1;stroke-linecap:round}
+  .h-sk{fill:#FFF4E6;stroke:var(--text);stroke-width:1.35;stroke-linejoin:round;stroke-linecap:round}
+  .h-shade{fill:#F3DCC2}
+  .h-ln{fill:none;stroke:var(--text);stroke-width:1.1;stroke-linecap:round}
+  .h-ln2{fill:none;stroke:var(--text);stroke-width:.8;stroke-linecap:round;opacity:.85}
+  .h-hatch{fill:none;stroke:var(--text);stroke-width:.6;stroke-linecap:round;opacity:.6}
+  .s-seed2 ellipse{fill:var(--text)}
+  .s-soil{fill:var(--accent)}
+  .s-bowl{fill:var(--accent)}
+  .s-line{fill:none;stroke:var(--text);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .s-steam{fill:none;stroke:var(--sage);stroke-width:2;stroke-linecap:round}
+  .s-star{fill:var(--accent)}
+  .wave{display:block;width:100%;height:60px}
+  .band{background:var(--cream)}
+  .sec{max-width:1080px;margin:0 auto;padding:80px 5%}
+  .story{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+  .paper{background:#fff;padding:38px 32px;border-radius:6px;transform:rotate(-2deg);box-shadow:0 14px 34px rgba(74,47,34,.14);position:relative}
+  .paper::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:30px;transform:translateX(-50%) rotate(3deg);background:rgba(217,119,75,.35)}
+  .paper .bd{display:inline-block;background:var(--soft);color:var(--accent);font-weight:800;font-size:.75rem;letter-spacing:1.5px;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+  .paper h3{font-size:1.45rem;line-height:1.3;margin-bottom:10px}
+  .paper p{color:#7A5A48}
+  .story h2{font-size:2.3rem;line-height:1.2;margin:6px 0 18px}
+  .story p.t{color:#7A5A48;margin-bottom:12px}
+  .center{text-align:center}
+  .center h2{font-size:2.4rem;margin:4px 0 10px}
+  .hint{color:#A0826D;font-size:.88rem;margin-bottom:22px}
+  .tabs{display:inline-flex;gap:10px;margin-bottom:34px;flex-wrap:wrap;justify-content:center}
+  .tab{padding:11px 22px;border-radius:999px;background:var(--soft);font-weight:800;color:#8A6A55;border:2px solid transparent}
+  .tab.on{background:var(--text);color:var(--cream)}
+  .mgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;text-align:left}
+  .row{background:#fff;border-radius:26px;padding:14px 14px 20px;box-shadow:0 10px 28px rgba(74,47,34,.1);display:flex;flex-direction:column;transition:transform .25s}
+  .row:hover{transform:translateY(-4px) rotate(-.4deg)}
+  .row .thumb{width:100%;height:220px;border-radius:18px;margin-bottom:16px}
+  .row>div:not(.thumb):not(.price){padding:0 8px;flex:1}
+  .row b{font-size:1.3rem}
+  .row .sub{font-family:var(--fs);color:var(--sage);font-size:1.15rem}
+  .row p{color:#7A5A48;font-size:.93rem;margin-top:4px}
+  .price{align-self:flex-start;margin:14px 8px 0;background:var(--soft);color:var(--accent);font-weight:900;padding:6px 16px;border-radius:999px;font-size:1.05rem}
+  .price small{font-weight:700;color:#A0826D;font-size:.75rem;margin-left:6px}
+  #space .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .box{text-align:center;padding:30px 18px;border-radius:28px;background:#fff}
+  .box:nth-child(1){background:#F8E1CF}.box:nth-child(2){background:#E3EBDC}.box:nth-child(3){background:#F6E7C9}.box:nth-child(4){background:#F3DAD6}
+  .box .picto{stroke:var(--text);margin:0 auto 14px;width:50px;height:50px}
+  .box h4{font-size:1.1rem;margin-bottom:6px}
+  .box p{font-size:.88rem;color:#7A5A48}
+  .loc{background:var(--sage);color:#fff;border-radius:32px;padding:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center}
+  .loc h2{font-size:2rem;margin-bottom:16px}
+  .lb{border-radius:999px;background:var(--cream);color:var(--text)}
+  .lb3{background:var(--accent);color:#fff}
+  .credit{color:#A0826D}
+  .modal-in{background:var(--cream);border-radius:26px}
+  .modal-in input,.modal-in select{border:2px solid var(--line);border-radius:14px;background:#fff}
+  .send{background:var(--accent);color:#fff;border-radius:999px;box-shadow:0 4px 0 #B65A31}
+  .actionbar{background:var(--cream);border-top:2px dashed var(--line)}
+  .actionbar a,.actionbar span{border-radius:999px!important}
+  .ab-line{background:#fff;color:var(--text);border:2px solid var(--line)}.ab-main{background:var(--accent);color:#fff}
+  @media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:110px}.art{height:420px}.story{grid-template-columns:1fr}#space .grid4{grid-template-columns:1fr 1fr}.loc{grid-template-columns:1fr;padding:32px 24px}}
+  @media(max-width:768px){.hero h1{font-size:2.3rem}.hero br{display:none}.mgrid{grid-template-columns:1fr}.center h2,.story h2{font-size:1.9rem}.circ{width:150px;height:150px}.stamp{width:124px;height:124px}}
+
+  .L[hidden]{display:none!important}
+  .L[data-l="en"]{--fb:'Nunito','Helvetica Neue',Arial,sans-serif;--fh:'Fraunces',Georgia,serif;--fs:'Caveat',cursive;font-family:var(--fb)}
+  .L[data-l="hi"]{--fb:'Nunito','Noto Sans Devanagari','Helvetica Neue',Arial,sans-serif;--fh:'Fraunces','Noto Serif Devanagari',Georgia,serif;--fs:'Caveat','Noto Serif Devanagari',cursive;font-family:var(--fb)}
+  .L[data-l="hi"] .row .sub{font-style:normal;font-size:0.8rem}
+  .L[data-l="hi"] .hero h1{line-height:1.45}
+  .L[data-l="es"]{--fb:'Nunito','Helvetica Neue',Arial,sans-serif;--fh:'Fraunces',Georgia,serif;--fs:'Caveat',cursive;font-family:var(--fb)}
+  .L[data-l="zh"]{--fb:'Nunito','Noto Sans SC','Helvetica Neue',Arial,sans-serif;--fh:'Fraunces','Noto Serif SC',Georgia,serif;--fs:'Caveat','Noto Serif SC',cursive;font-family:var(--fb)}
+  .L[data-l="zh"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="zh"] .hero br{display:inline}.L[data-l="zh"] .hero h1{font-size:1.5rem}.L[data-l="zh"] .hero p{font-size:0.92rem}}
+  .L[data-l="ko"]{--fb:'Nunito','Noto Sans KR','Helvetica Neue',Arial,sans-serif;--fh:'Fraunces','Noto Serif KR',Georgia,serif;--fs:'Caveat','Noto Serif KR',cursive;font-family:var(--fb)}
+  .L[data-l="ko"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="ko"] .hero br{display:inline}.L[data-l="ko"] .hero h1{font-size:1.5rem}.L[data-l="ko"] .hero p{font-size:0.92rem}}
+  .L[data-l="ja"]{--fb:'Nunito','Noto Sans JP','Helvetica Neue',Arial,sans-serif;--fh:'Fraunces','Noto Serif JP',Georgia,serif;--fs:'Caveat','Noto Serif JP',cursive;font-family:var(--fb)}
+  .L[data-l="ja"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="ja"] .hero br{display:inline}.L[data-l="ja"] .hero h1{font-size:1.5rem}.L[data-l="ja"] .hero p{font-size:0.92rem}}
+  .L[data-l="fr"]{--fb:'Nunito','Helvetica Neue',Arial,sans-serif;--fh:'Fraunces',Georgia,serif;--fs:'Caveat',cursive;font-family:var(--fb)}
+  .L[data-l="de"]{--fb:'Nunito','Helvetica Neue',Arial,sans-serif;--fh:'Fraunces',Georgia,serif;--fs:'Caveat',cursive;font-family:var(--fb)}
+  .lang{position:relative}
+  .lang-btn{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--dark);font-weight:bold;font-size:0.85rem;cursor:pointer;white-space:nowrap;user-select:none;transition:background .2s}
+  .lang-btn:hover,.lang.open .lang-btn{background:var(--soft)}
+  .lang-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;flex-shrink:0}
+  .lang-btn .car{font-size:0.65rem;opacity:.6}
+  .lang-btn .lc{display:none}
+  .lang-menu{display:none;position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.16);padding:6px;min-width:170px;z-index:300;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+  .lang.open .lang-menu{display:block}
+  .lang-menu a{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:9px;color:#2A2622;font-size:0.92rem;cursor:pointer;white-space:nowrap;text-decoration:none}
+  .lang-menu a:hover{background:var(--soft)}
+  .lang-menu a.on{font-weight:bold;background:var(--soft)}
+  .lang-menu a.on::after{content:"✓";color:var(--accent)}
+  @media(max-width:480px){.nav{gap:6px}.lang-btn{padding:7px 9px;font-size:0.76rem}.lang-btn svg{display:none}.lang-btn .ln{display:none}.lang-btn .lc{display:inline}}
+  @media(max-width:480px){.logo{flex-shrink:1;min-width:0}.logo .en{white-space:nowrap;font-size:0.82rem;letter-spacing:1.5px}.logo .ko{white-space:nowrap;font-size:0.56rem;letter-spacing:1px}header{gap:8px}.nav .btn-dark{white-space:nowrap}}
+  @media(max-width:360px){.logo .ko{display:none}}
+  @media(max-width:480px){.tabs{border-radius:22px}.tab{flex:1;justify-content:center;white-space:normal;text-align:center;line-height:1.25;border-radius:18px;padding:8px 10px}.tab-ico{display:none}}
+
+</style>
+</head>
+<body>
+<div class="L" data-l="en">
+<header>
+  <a href="#" class="logo"><span class="en">SAFFRON &amp; CLAY</span><span class="ko">TANDOOR · CURRY HOUSE</span></a>
+  <div class="nav">
+    <a href="#story">Our Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#space">The Space</a>
+    <a href="#location">Visit</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">English</span><span class="lc">EN</span><span class="car">▼</span></span><div class="lang-menu"><a class="on" lang="en" onclick="pickLang('en')">English</a><a lang="hi" onclick="pickLang('hi')">हिन्दी</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Book a Table</span>
+  </div>
+</header>
+<section class="hero">
+  <div>
+    <div class="script">TANDOOR · CURRIES · FRESH NAAN</div>
+    <h1>Spices toasted by hand, <br>bread blistered in a clay oven</h1>
+    <p>Rich, slow-cooked curries and smoky tandoori from North India, <br>served with naan pulled straight from our 900°F tandoor.</p>
+    <div class="cta"><span class="b1" onclick="openPop()">Reserve a Table</span><a class="b2" href="#menu">View the Menu</a></div>
+  </div>
+  <div class="art"><div class="arch"></div><div class="circ"></div><div class="stamp" role="img" aria-label="SPICES GROUND IN-HOUSE"><svg viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="stampt0" d="M21,80 a59,59 0 0,1 118,0"/><path id="stampb0" d="M19,80 a61,61 0 0,0 122,0"/></defs>
+    <circle class="s-out" cx="80" cy="80" r="79"/>
+    <circle class="s-dots" cx="80" cy="80" r="75"/>
+    <circle class="s-ring" cx="80" cy="80" r="69"/>
+    <circle class="s-ring" cx="80" cy="80" r="47"/>
+    <text class="s-txt"><textPath href="#stampt0" startOffset="50%" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs">SPICES GROUND IN-HOUSE</textPath></text>
+    <text class="s-txt s-btm"><textPath href="#stampb0" startOffset="50%" text-anchor="middle">✦ SAFFRON &amp; CLAY ✦</textPath></text>
+    <circle class="s-in" cx="80" cy="80" r="43"/>
+    <path class="s-steam" d="M71 66c-3-3 3-5 0-9M80 64c-3-3 3-5 0-9M89 66c-3-3 3-5 0-9"/><path class="s-bowl" d="M57 76h46a23 19 0 0 1-46 0z"/><path class="s-line" d="M55 76h50"/><path class="s-line" d="M71 95h18"/><path class="s-line" d="M98 52l-12 18M105 55l-15 16"/><path class="s-star" d="M52 92l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4zM108 92l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4z"/>
+  </svg></div></div>
+</section>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 240 70 480 -10 720 30 S 1200 70 1440 30 V60 H0Z" fill="#FFF9F0"/></svg>
+<div class="band">
+<section id="story" class="sec story">
+  <div class="paper"><span class="bd">SPICES GROUND IN-HOUSE</span><h3>Our garam masala is roasted and ground every single morning</h3><p>Chicken marinates for 24 hours in yogurt and Kashmiri chili, our makhani sauce simmers low and slow, and every naan is slapped onto the clay by hand.</p></div>
+  <div><div class="script">Our Story</div><h2>Generous food <br>for generous gatherings</h2><p class="t">Saffron &amp; Clay brings together recipes from Punjab and Delhi, the kind of cooking our family made for weddings, festivals and Sunday lunches.</p><p class="t">Whether it is a quick lunch thali, a date night or a birthday for thirty, we will keep the naan coming and the chai hot.</p></div>
+</section>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1)"><path d="M0 30 C 240 70 480 -10 720 30 S 1200 70 1440 30 V60 H0Z" fill="#FFF9F0"/></svg>
+<section id="menu" class="sec center">
+  <div class="script">SIGNATURE MENU</div>
+  <h2>From the Tandoor</h2>
+  <p class="hint">Tap a category to explore the menu</p>
+  <div class="tabs">
+      <span id="t1" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 7.5 0 0 1-18 0z"/><path d="M6.5 12a5.5 3.6 0 0 1 11 0"/><path d="M9 21.5h6"/><path d="M15.5 2.5l-3 7"/><path d="M19.5 3l-4.5 6.5"/></svg>Curries &amp; Tandoori</span>
+      <span id="t2" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="9" ry="3"/><path d="M3 9v6c0 1.7 4 3 9 3s9-1.3 9-3V9"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>Naan, Sides &amp; Lassi</span>
+    </div>
+    <div id="m1"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37295815/pexels-photo-37295815.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Butter chicken" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Butter Chicken</b><span class="sub">Murgh Makhani</span><p>Tandoor-charred chicken in a silky tomato, butter and fenugreek sauce, finished with cream</p></div><div class="price">$21</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/20371522/pexels-photo-20371522.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tandoori chicken with chutney" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Tandoori Chicken</b><span class="sub">From the Clay Oven</span><p>Bone-in chicken marinated overnight in yogurt and Kashmiri chili, served with mint chutney</p></div><div class="price">$19</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10615283/pexels-photo-10615283.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Paneer curry" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Paneer Tikka Masala</b><span class="sub">Vegetarian</span><p>Smoky cubes of house-made paneer simmered in a spiced onion-tomato masala</p></div><div class="price">$18</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/40262819/pexels-photo-40262819.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Butter chicken with naan" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/36895285/pexels-photo-36895285.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tandoori chicken" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Maharaja Feast for Two</b><span class="sub">Chef’s Selection</span><p>Butter chicken and a half tandoori chicken with basmati rice, two naan and raita</p></div><div class="price">$52<small>serves two</small></div></div>
+    </div></div>
+    <div id="m2" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10337726/pexels-photo-10337726.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Garlic naan" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Garlic Naan</b><span class="sub">Fresh from the Tandoor</span><p>Pillowy leavened bread brushed with garlic butter and fresh cilantro</p></div><div class="price">$5</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/23286188/pexels-photo-23286188.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Samosas" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Vegetable Samosas</b><span class="sub">Crispy Starter</span><p>Flaky pastry stuffed with spiced potato and peas, with tamarind and mint chutneys</p></div><div class="price">$8<small>2 pieces</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/14509267/pexels-photo-14509267.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mango lassi" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Mango Lassi</b><span class="sub">Cool &amp; Creamy</span><p>Alphonso mango blended with house yogurt and a pinch of cardamom</p></div><div class="price">$6</div></div>
+    </div></div>
+</section>
+<section id="space" class="sec center" style="padding-top:20px">
+  <div class="script">OUR SPACE</div>
+  <h2 style="margin-bottom:34px">Room for Every Celebration</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Free Parking</h4><p style="font-size:0.88rem;color:#DDD">Large private lot right outside</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Step-Free Access</h4><p style="font-size:0.88rem;color:#DDD">Wheelchair and stroller friendly</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Banquet Room</h4><p style="font-size:0.88rem;color:#DDD">Private events for up to 40 guests</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38C10 20 22 9 40 8c0 18-11 30-28 30z"/><path d="M10 38 28 20"/></svg><h4 style="color:var(--light);margin-bottom:6px">Vegetarian Friendly</h4><p style="font-size:0.88rem;color:#DDD">Over 15 vegetarian and vegan dishes</p></div>
+  </div>
+</section>
+<section id="location" class="sec" style="padding-top:20px">
+  <div class="loc">
+    <div class="hrs">
+      <h2>Hours &amp; Location</h2>
+      <p><b>Address:</b> 1550 Sample Road, Edison, NJ 08817</p>
+      <p><b>Lunch Buffet:</b> Mon–Fri, 11:30 AM – 3:00 PM</p>
+      <p><b>Dinner:</b> Daily, 5:00 PM – 10:00 PM</p>
+      <p><b>Weekend Brunch:</b> Sat–Sun, 11:30 AM – 3:30 PM</p>
+      <p><b>Phone:</b> (732) 555-0164</p>
+    </div>
+    <div>
+      <a href="tel:+17325550164" class="lb lb1">📞 Call (732) 555-0164</a>
+      <span class="lb lb2" onclick="openMap()">📍 Get Directions on Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Banquet &amp; Catering Inquiry</span>
+    </div>
+  </div>
+</section>
+<div class="credit">Sample website design. The restaurant, address and phone number shown are fictional, and photos are for illustration only.<br>Food photography from <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (free license): <a href="https://www.pexels.com/photo/9792458/" target="_blank" rel="noopener">Indian spread</a> · <a href="https://www.pexels.com/photo/2474661/" target="_blank" rel="noopener">curry with naan</a> · <a href="https://www.pexels.com/photo/38807027/" target="_blank" rel="noopener">curries</a> · <a href="https://www.pexels.com/photo/37295815/" target="_blank" rel="noopener">butter chicken</a> · <a href="https://www.pexels.com/photo/20371522/" target="_blank" rel="noopener">tandoori chicken</a> · <a href="https://www.pexels.com/photo/10615283/" target="_blank" rel="noopener">paneer</a> · <a href="https://www.pexels.com/photo/40262819/" target="_blank" rel="noopener">butter chicken &amp; naan</a> · <a href="https://www.pexels.com/photo/36895285/" target="_blank" rel="noopener">tandoori leg</a> · <a href="https://www.pexels.com/photo/10337726/" target="_blank" rel="noopener">garlic naan</a> · <a href="https://www.pexels.com/photo/23286188/" target="_blank" rel="noopener">samosas</a> · <a href="https://www.pexels.com/photo/14509267/" target="_blank" rel="noopener">mango lassi</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+17325550164">📞 Call</a>
+  <span class="ab-line" onclick="openMap()">📍 Directions</span>
+  <span class="ab-main" onclick="openPop()">Book a Table</span>
+</div>
+<div id="pop" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Reserve a Table</h3>
+    <p class="mp">Planning a party or a family celebration? Let us know the date and we will prepare the perfect table.</p>
+    <label>Name &amp; Phone</label>
+    <input type="text" placeholder="e.g. Jane Smith / (732) 555-0177">
+    <label>Preferred Date &amp; Time</label>
+    <input type="text" placeholder="e.g. Friday, 7:30 PM">
+    <label>Party Size</label>
+    <select><option>2 – 4 guests</option><option>5 – 10 guests</option><option>11 – 40 guests (banquet room)</option></select>
+    <div class="send" onclick="sendForm()">Send Request</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="hi" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SAFFRON &amp; CLAY</span><span class="ko">TANDOOR · CURRY HOUSE</span></a>
+  <div class="nav">
+    <a href="#story_1">हमारी कहानी</a>
+    <a href="#menu_1">मेन्यू</a>
+    <a href="#space_1">हमारी जगह</a>
+    <a href="#location_1">पता</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">हिन्दी</span><span class="lc">हिन्दी</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a class="on" lang="hi" onclick="pickLang('hi')">हिन्दी</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">बुक करें</span>
+  </div>
+</header>
+<section class="hero">
+  <div>
+    <div class="script">तंदूर · करी · ताज़ा नान</div>
+    <h1>हाथ से भुने मसाले, <br>मिट्टी के तंदूर में फूली रोटियाँ</h1>
+    <p>उत्तर भारत की गाढ़ी, धीमी आँच पर पकी करी और धुएँदार तंदूरी, <br>साथ में सीधे तंदूर से निकला गरमागरम नान।</p>
+    <div class="cta"><span class="b1" onclick="openPop()">टेबल बुक करें</span><a class="b2" href="#menu_1">मेन्यू देखें</a></div>
+  </div>
+  <div class="art"><div class="arch"></div><div class="circ"></div><div class="stamp" role="img" aria-label="मसाले रोज़ घर पर पीसे जाते हैं"><svg viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="stampt1" d="M21,80 a59,59 0 0,1 118,0"/><path id="stampb1" d="M19,80 a61,61 0 0,0 122,0"/></defs>
+    <circle class="s-out" cx="80" cy="80" r="79"/>
+    <circle class="s-dots" cx="80" cy="80" r="75"/>
+    <circle class="s-ring" cx="80" cy="80" r="69"/>
+    <circle class="s-ring" cx="80" cy="80" r="47"/>
+    <text class="s-txt"><textPath href="#stampt1" startOffset="50%" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs">मसाले रोज़ घर पर पीसे जाते हैं</textPath></text>
+    <text class="s-txt s-btm"><textPath href="#stampb1" startOffset="50%" text-anchor="middle">✦ SAFFRON &amp; CLAY ✦</textPath></text>
+    <circle class="s-in" cx="80" cy="80" r="43"/>
+    <path class="s-steam" d="M71 66c-3-3 3-5 0-9M80 64c-3-3 3-5 0-9M89 66c-3-3 3-5 0-9"/><path class="s-bowl" d="M57 76h46a23 19 0 0 1-46 0z"/><path class="s-line" d="M55 76h50"/><path class="s-line" d="M71 95h18"/><path class="s-line" d="M98 52l-12 18M105 55l-15 16"/><path class="s-star" d="M52 92l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4zM108 92l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4z"/>
+  </svg></div></div>
+</section>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 240 70 480 -10 720 30 S 1200 70 1440 30 V60 H0Z" fill="#FFF9F0"/></svg>
+<div class="band">
+<section id="story_1" class="sec story">
+  <div class="paper"><span class="bd">मसाले रोज़ घर पर पीसे जाते हैं</span><h3>हमारा गरम मसाला हर सुबह भूनकर ताज़ा पीसा जाता है</h3><p>चिकन 24 घंटे दही और कश्मीरी मिर्च में मैरिनेट होता है, मखनी ग्रेवी धीमी आँच पर पकती है, और हर नान हाथ से तंदूर में लगाया जाता है।</p></div>
+  <div><div class="script">हमारी कहानी</div><h2>खुले दिल का खाना, <br>बड़ी महफ़िलों के लिए</h2><p class="t">सैफ़रन एंड क्ले में पंजाब और दिल्ली के वे व्यंजन हैं जो हमारा परिवार शादियों, त्योहारों और रविवार के खाने पर बनाता था।</p><p class="t">जल्दी का लंच हो, डेट नाइट हो या तीस लोगों की बर्थडे पार्टी, नान आता रहेगा और चाय गरम रहेगी।</p></div>
+</section>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1)"><path d="M0 30 C 240 70 480 -10 720 30 S 1200 70 1440 30 V60 H0Z" fill="#FFF9F0"/></svg>
+<section id="menu_1" class="sec center">
+  <div class="script">खास व्यंजन</div>
+  <h2>तंदूर से</h2>
+  <p class="hint">मेन्यू देखने के लिए किसी श्रेणी पर टैप करें</p>
+  <div class="tabs">
+      <span id="t1_1" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 7.5 0 0 1-18 0z"/><path d="M6.5 12a5.5 3.6 0 0 1 11 0"/><path d="M9 21.5h6"/><path d="M15.5 2.5l-3 7"/><path d="M19.5 3l-4.5 6.5"/></svg>करी और तंदूरी</span>
+      <span id="t2_1" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="9" ry="3"/><path d="M3 9v6c0 1.7 4 3 9 3s9-1.3 9-3V9"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>नान, साइड्स और लस्सी</span>
+    </div>
+    <div id="m1_1"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37295815/pexels-photo-37295815.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Butter chicken" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>बटर चिकन</b><span class="sub">मुर्ग मखनी</span><p>तंदूर में भुना चिकन, टमाटर, मक्खन और कसूरी मेथी की मलाईदार ग्रेवी में</p></div><div class="price">$21</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/20371522/pexels-photo-20371522.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tandoori chicken with chutney" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>तंदूरी चिकन</b><span class="sub">मिट्टी के तंदूर से</span><p>रात भर दही और कश्मीरी मिर्च में मैरिनेट चिकन, पुदीने की चटनी के साथ</p></div><div class="price">$19</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10615283/pexels-photo-10615283.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Paneer curry" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>पनीर टिक्का मसाला</b><span class="sub">शाकाहारी</span><p>घर में बने पनीर के धुएँदार टुकड़े, मसालेदार प्याज़-टमाटर ग्रेवी में</p></div><div class="price">$18</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/40262819/pexels-photo-40262819.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Butter chicken with naan" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/36895285/pexels-photo-36895285.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tandoori chicken" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>महाराजा दावत (दो लोगों के लिए)</b><span class="sub">शेफ़ की पसंद</span><p>बटर चिकन और आधा तंदूरी चिकन, बासमती चावल, दो नान और रायते के साथ</p></div><div class="price">$52<small>दो लोगों के लिए</small></div></div>
+    </div></div>
+    <div id="m2_1" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10337726/pexels-photo-10337726.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Garlic naan" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>गार्लिक नान</b><span class="sub">तंदूर से ताज़ा</span><p>मुलायम खमीरी रोटी, लहसुन वाले मक्खन और हरे धनिये के साथ</p></div><div class="price">$5</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/23286188/pexels-photo-23286188.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Samosas" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>वेज समोसा</b><span class="sub">कुरकुरा स्टार्टर</span><p>मसालेदार आलू-मटर से भरी खस्ता पेस्ट्री, इमली और पुदीने की चटनी के साथ</p></div><div class="price">$8<small>2 पीस</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/14509267/pexels-photo-14509267.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mango lassi" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>मैंगो लस्सी</b><span class="sub">ठंडी और मलाईदार</span><p>अल्फ़ांसो आम, घर का दही और चुटकी भर इलायची</p></div><div class="price">$6</div></div>
+    </div></div>
+</section>
+<section id="space_1" class="sec center" style="padding-top:20px">
+  <div class="script">हमारी जगह</div>
+  <h2 style="margin-bottom:34px">हर जश्न के लिए जगह</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">मुफ़्त पार्किंग</h4><p style="font-size:0.88rem;color:#DDD">ठीक बाहर बड़ी निजी पार्किंग</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">बिना सीढ़ी प्रवेश</h4><p style="font-size:0.88rem;color:#DDD">व्हीलचेयर और स्ट्रॉलर के लिए सुविधाजनक</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">बैंक्वेट हॉल</h4><p style="font-size:0.88rem;color:#DDD">40 मेहमानों तक के निजी कार्यक्रम</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38C10 20 22 9 40 8c0 18-11 30-28 30z"/><path d="M10 38 28 20"/></svg><h4 style="color:var(--light);margin-bottom:6px">शाकाहारी विकल्प</h4><p style="font-size:0.88rem;color:#DDD">15 से ज़्यादा शाकाहारी और वीगन व्यंजन</p></div>
+  </div>
+</section>
+<section id="location_1" class="sec" style="padding-top:20px">
+  <div class="loc">
+    <div class="hrs">
+      <h2>समय और पता</h2>
+      <p><b>पता:</b> 1550 Sample Road, Edison, NJ 08817</p>
+      <p><b>लंच बुफ़े:</b> सोम–शुक्र, 11:30 AM – 3:00 PM</p>
+      <p><b>डिनर:</b> रोज़, 5:00 PM – 10:00 PM</p>
+      <p><b>वीकेंड ब्रंच:</b> शनि–रवि, 11:30 AM – 3:30 PM</p>
+      <p><b>फ़ोन:</b> (732) 555-0164</p>
+    </div>
+    <div>
+      <a href="tel:+17325550164" class="lb lb1">📞 कॉल करें (732) 555-0164</a>
+      <span class="lb lb2" onclick="openMap()">📍 Google Maps पर रास्ता देखें</span>
+      <span class="lb lb3" onclick="openPop()">बैंक्वेट और कैटरिंग पूछताछ</span>
+    </div>
+  </div>
+</section>
+<div class="credit">यह एक नमूना वेबसाइट है। रेस्टोरेंट का नाम, पता और फ़ोन नंबर काल्पनिक हैं, और तस्वीरें केवल उदाहरण के लिए हैं।<br>भोजन की तस्वीरें <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> से (मुफ़्त लाइसेंस): <a href="https://www.pexels.com/photo/9792458/" target="_blank" rel="noopener">Indian spread</a> · <a href="https://www.pexels.com/photo/2474661/" target="_blank" rel="noopener">curry with naan</a> · <a href="https://www.pexels.com/photo/38807027/" target="_blank" rel="noopener">curries</a> · <a href="https://www.pexels.com/photo/37295815/" target="_blank" rel="noopener">butter chicken</a> · <a href="https://www.pexels.com/photo/20371522/" target="_blank" rel="noopener">tandoori chicken</a> · <a href="https://www.pexels.com/photo/10615283/" target="_blank" rel="noopener">paneer</a> · <a href="https://www.pexels.com/photo/40262819/" target="_blank" rel="noopener">butter chicken &amp; naan</a> · <a href="https://www.pexels.com/photo/36895285/" target="_blank" rel="noopener">tandoori leg</a> · <a href="https://www.pexels.com/photo/10337726/" target="_blank" rel="noopener">garlic naan</a> · <a href="https://www.pexels.com/photo/23286188/" target="_blank" rel="noopener">samosas</a> · <a href="https://www.pexels.com/photo/14509267/" target="_blank" rel="noopener">mango lassi</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+17325550164">📞 कॉल</a>
+  <span class="ab-line" onclick="openMap()">📍 रास्ता</span>
+  <span class="ab-main" onclick="openPop()">बुक करें</span>
+</div>
+<div id="pop_1" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>टेबल बुक करें</h3>
+    <p class="mp">पार्टी या पारिवारिक जश्न की योजना है? तारीख बताइए, हम सबसे अच्छी टेबल तैयार रखेंगे।</p>
+    <label>नाम और फ़ोन</label>
+    <input type="text" placeholder="उदा. राहुल शर्मा / (732) 555-0177">
+    <label>पसंदीदा तारीख और समय</label>
+    <input type="text" placeholder="उदा. शुक्रवार, 7:30 PM">
+    <label>मेहमानों की संख्या</label>
+    <select><option>2 – 4 मेहमान</option><option>5 – 10 मेहमान</option><option>11 – 40 मेहमान (बैंक्वेट हॉल)</option></select>
+    <div class="send" onclick="sendForm()">अनुरोध भेजें</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="es" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SAFFRON &amp; CLAY</span><span class="ko">TANDOOR · CURRY HOUSE</span></a>
+  <div class="nav">
+    <a href="#story_2">Nuestra Historia</a>
+    <a href="#menu_2">Menú</a>
+    <a href="#space_2">El Lugar</a>
+    <a href="#location_2">Visítanos</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Español</span><span class="lc">ES</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="hi" onclick="pickLang('hi')">हिन्दी</a><a class="on" lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Reservar</span>
+  </div>
+</header>
+<section class="hero">
+  <div>
+    <div class="script">TANDOOR · CURRIS · NAAN FRESCO</div>
+    <h1>Especias tostadas a mano, <br>pan inflado en horno de barro</h1>
+    <p>Curris intensos a fuego lento y tandoori ahumado del norte de la India, <br>con naan recién salido de nuestro tandoor a 480 °C.</p>
+    <div class="cta"><span class="b1" onclick="openPop()">Reservar Mesa</span><a class="b2" href="#menu_2">Ver el Menú</a></div>
+  </div>
+  <div class="art"><div class="arch"></div><div class="circ"></div><div class="stamp" role="img" aria-label="ESPECIAS MOLIDAS EN CASA"><svg viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="stampt2" d="M21,80 a59,59 0 0,1 118,0"/><path id="stampb2" d="M19,80 a61,61 0 0,0 122,0"/></defs>
+    <circle class="s-out" cx="80" cy="80" r="79"/>
+    <circle class="s-dots" cx="80" cy="80" r="75"/>
+    <circle class="s-ring" cx="80" cy="80" r="69"/>
+    <circle class="s-ring" cx="80" cy="80" r="47"/>
+    <text class="s-txt"><textPath href="#stampt2" startOffset="50%" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs">ESPECIAS MOLIDAS EN CASA</textPath></text>
+    <text class="s-txt s-btm"><textPath href="#stampb2" startOffset="50%" text-anchor="middle">✦ SAFFRON &amp; CLAY ✦</textPath></text>
+    <circle class="s-in" cx="80" cy="80" r="43"/>
+    <path class="s-steam" d="M71 66c-3-3 3-5 0-9M80 64c-3-3 3-5 0-9M89 66c-3-3 3-5 0-9"/><path class="s-bowl" d="M57 76h46a23 19 0 0 1-46 0z"/><path class="s-line" d="M55 76h50"/><path class="s-line" d="M71 95h18"/><path class="s-line" d="M98 52l-12 18M105 55l-15 16"/><path class="s-star" d="M52 92l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4zM108 92l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4z"/>
+  </svg></div></div>
+</section>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 240 70 480 -10 720 30 S 1200 70 1440 30 V60 H0Z" fill="#FFF9F0"/></svg>
+<div class="band">
+<section id="story_2" class="sec story">
+  <div class="paper"><span class="bd">ESPECIAS MOLIDAS EN CASA</span><h3>Tostamos y molemos nuestro garam masala cada mañana</h3><p>El pollo se marina 24 horas en yogur y chile de Cachemira, la salsa makhani se cocina lento y cada naan se pega a mano en el barro.</p></div>
+  <div><div class="script">Nuestra Historia</div><h2>Comida generosa <br>para reuniones generosas</h2><p class="t">Saffron &amp; Clay reúne recetas de Punyab y Delhi, la cocina que nuestra familia preparaba para bodas, festivales y comidas de domingo.</p><p class="t">Ya sea un thali rápido al mediodía, una cita o un cumpleaños para treinta, el naan seguirá llegando y el chai seguirá caliente.</p></div>
+</section>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1)"><path d="M0 30 C 240 70 480 -10 720 30 S 1200 70 1440 30 V60 H0Z" fill="#FFF9F0"/></svg>
+<section id="menu_2" class="sec center">
+  <div class="script">NUESTRO MENÚ</div>
+  <h2>Del Tandoor</h2>
+  <p class="hint">Toca una categoría para ver el menú</p>
+  <div class="tabs">
+      <span id="t1_2" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 7.5 0 0 1-18 0z"/><path d="M6.5 12a5.5 3.6 0 0 1 11 0"/><path d="M9 21.5h6"/><path d="M15.5 2.5l-3 7"/><path d="M19.5 3l-4.5 6.5"/></svg>Curris y Tandoori</span>
+      <span id="t2_2" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="9" ry="3"/><path d="M3 9v6c0 1.7 4 3 9 3s9-1.3 9-3V9"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>Naan, Guarniciones y Lassi</span>
+    </div>
+    <div id="m1_2"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37295815/pexels-photo-37295815.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Butter chicken" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Pollo con Mantequilla</b><span class="sub">Murgh Makhani</span><p>Pollo asado en tandoor en salsa sedosa de tomate, mantequilla y fenogreco, con crema</p></div><div class="price">$21</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/20371522/pexels-photo-20371522.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tandoori chicken with chutney" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Pollo Tandoori</b><span class="sub">Del Horno de Barro</span><p>Pollo con hueso marinado toda la noche en yogur y chile de Cachemira, con chutney de menta</p></div><div class="price">$19</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10615283/pexels-photo-10615283.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Paneer curry" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Paneer Tikka Masala</b><span class="sub">Vegetariano</span><p>Cubos ahumados de paneer casero en masala especiado de cebolla y tomate</p></div><div class="price">$18</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/40262819/pexels-photo-40262819.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Butter chicken with naan" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/36895285/pexels-photo-36895285.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tandoori chicken" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Festín Maharajá para Dos</b><span class="sub">Selección del Chef</span><p>Pollo con mantequilla y medio pollo tandoori con arroz basmati, dos naan y raita</p></div><div class="price">$52<small>para dos</small></div></div>
+    </div></div>
+    <div id="m2_2" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10337726/pexels-photo-10337726.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Garlic naan" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Naan de Ajo</b><span class="sub">Recién Salido del Tandoor</span><p>Pan esponjoso con mantequilla de ajo y cilantro fresco</p></div><div class="price">$5</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/23286188/pexels-photo-23286188.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Samosas" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Samosas de Verdura</b><span class="sub">Entrada Crujiente</span><p>Masa hojaldrada rellena de papa y chícharos especiados, con chutneys de tamarindo y menta</p></div><div class="price">$8<small>2 piezas</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/14509267/pexels-photo-14509267.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mango lassi" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Lassi de Mango</b><span class="sub">Fresco y Cremoso</span><p>Mango Alphonso con yogur casero y una pizca de cardamomo</p></div><div class="price">$6</div></div>
+    </div></div>
+</section>
+<section id="space_2" class="sec center" style="padding-top:20px">
+  <div class="script">EL LUGAR</div>
+  <h2 style="margin-bottom:34px">Espacio para Cada Celebración</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Estacionamiento Gratis</h4><p style="font-size:0.88rem;color:#DDD">Amplio estacionamiento privado en la entrada</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Acceso sin Escalones</h4><p style="font-size:0.88rem;color:#DDD">Apto para sillas de ruedas y carriolas</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Salón de Banquetes</h4><p style="font-size:0.88rem;color:#DDD">Eventos privados para hasta 40 personas</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38C10 20 22 9 40 8c0 18-11 30-28 30z"/><path d="M10 38 28 20"/></svg><h4 style="color:var(--light);margin-bottom:6px">Opciones Vegetarianas</h4><p style="font-size:0.88rem;color:#DDD">Más de 15 platos vegetarianos y veganos</p></div>
+  </div>
+</section>
+<section id="location_2" class="sec" style="padding-top:20px">
+  <div class="loc">
+    <div class="hrs">
+      <h2>Horario y Ubicación</h2>
+      <p><b>Dirección:</b> 1550 Sample Road, Edison, NJ 08817</p>
+      <p><b>Buffet de comida:</b> lun–vie, 11:30 – 15:00</p>
+      <p><b>Cena:</b> todos los días, 17:00 – 22:00</p>
+      <p><b>Brunch de fin de semana:</b> sáb–dom, 11:30 – 15:30</p>
+      <p><b>Teléfono:</b> (732) 555-0164</p>
+    </div>
+    <div>
+      <a href="tel:+17325550164" class="lb lb1">📞 Llamar al (732) 555-0164</a>
+      <span class="lb lb2" onclick="openMap()">📍 Cómo llegar con Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Banquetes y Catering</span>
+    </div>
+  </div>
+</section>
+<div class="credit">Sitio web de muestra. El restaurante, la dirección y el teléfono son ficticios; las fotos son solo ilustrativas.<br>Fotos de <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (licencia gratuita): <a href="https://www.pexels.com/photo/9792458/" target="_blank" rel="noopener">Indian spread</a> · <a href="https://www.pexels.com/photo/2474661/" target="_blank" rel="noopener">curry with naan</a> · <a href="https://www.pexels.com/photo/38807027/" target="_blank" rel="noopener">curries</a> · <a href="https://www.pexels.com/photo/37295815/" target="_blank" rel="noopener">butter chicken</a> · <a href="https://www.pexels.com/photo/20371522/" target="_blank" rel="noopener">tandoori chicken</a> · <a href="https://www.pexels.com/photo/10615283/" target="_blank" rel="noopener">paneer</a> · <a href="https://www.pexels.com/photo/40262819/" target="_blank" rel="noopener">butter chicken &amp; naan</a> · <a href="https://www.pexels.com/photo/36895285/" target="_blank" rel="noopener">tandoori leg</a> · <a href="https://www.pexels.com/photo/10337726/" target="_blank" rel="noopener">garlic naan</a> · <a href="https://www.pexels.com/photo/23286188/" target="_blank" rel="noopener">samosas</a> · <a href="https://www.pexels.com/photo/14509267/" target="_blank" rel="noopener">mango lassi</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+17325550164">📞 Llamar</a>
+  <span class="ab-line" onclick="openMap()">📍 Ubicación</span>
+  <span class="ab-main" onclick="openPop()">Reservar</span>
+</div>
+<div id="pop_2" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Reservar Mesa</h3>
+    <p class="mp">¿Planeas una fiesta o una celebración familiar? Dinos la fecha y prepararemos la mesa perfecta.</p>
+    <label>Nombre y teléfono</label>
+    <input type="text" placeholder="ej. María López / (732) 555-0177">
+    <label>Fecha y hora</label>
+    <input type="text" placeholder="ej. viernes, 19:30">
+    <label>Número de personas</label>
+    <select><option>2 – 4 personas</option><option>5 – 10 personas</option><option>11 – 40 personas (salón de banquetes)</option></select>
+    <div class="send" onclick="sendForm()">Enviar solicitud</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="zh" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SAFFRON &amp; CLAY</span><span class="ko">TANDOOR · CURRY HOUSE</span></a>
+  <div class="nav">
+    <a href="#story_3">品牌故事</a>
+    <a href="#menu_3">菜单</a>
+    <a href="#space_3">用餐环境</a>
+    <a href="#location_3">到店指南</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">简体中文</span><span class="lc">中文</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="hi" onclick="pickLang('hi')">हिन्दी</a><a lang="es" onclick="pickLang('es')">Español</a><a class="on" lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">预订</span>
+  </div>
+</header>
+<section class="hero">
+  <div>
+    <div class="script">泥炉烤制 · 咖喱 · 现烤馕饼</div>
+    <h1>手工烘焙香料，<br>泥炉里鼓起的馕饼</h1>
+    <p>北印度浓郁的慢炖咖喱与烟熏泥炉烤肉，<br>配上刚从480°C泥炉中取出的热馕。</p>
+    <div class="cta"><span class="b1" onclick="openPop()">在线订座</span><a class="b2" href="#menu_3">查看菜单</a></div>
+  </div>
+  <div class="art"><div class="arch"></div><div class="circ"></div><div class="stamp" role="img" aria-label="香料店内现磨"><svg viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="stampt3" d="M21,80 a59,59 0 0,1 118,0"/><path id="stampb3" d="M19,80 a61,61 0 0,0 122,0"/></defs>
+    <circle class="s-out" cx="80" cy="80" r="79"/>
+    <circle class="s-dots" cx="80" cy="80" r="75"/>
+    <circle class="s-ring" cx="80" cy="80" r="69"/>
+    <circle class="s-ring" cx="80" cy="80" r="47"/>
+    <text class="s-txt"><textPath href="#stampt3" startOffset="50%" text-anchor="middle">香料店内现磨</textPath></text>
+    <text class="s-txt s-btm"><textPath href="#stampb3" startOffset="50%" text-anchor="middle">✦ SAFFRON &amp; CLAY ✦</textPath></text>
+    <circle class="s-in" cx="80" cy="80" r="43"/>
+    <path class="s-steam" d="M71 66c-3-3 3-5 0-9M80 64c-3-3 3-5 0-9M89 66c-3-3 3-5 0-9"/><path class="s-bowl" d="M57 76h46a23 19 0 0 1-46 0z"/><path class="s-line" d="M55 76h50"/><path class="s-line" d="M71 95h18"/><path class="s-line" d="M98 52l-12 18M105 55l-15 16"/><path class="s-star" d="M52 92l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4zM108 92l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4z"/>
+  </svg></div></div>
+</section>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 240 70 480 -10 720 30 S 1200 70 1440 30 V60 H0Z" fill="#FFF9F0"/></svg>
+<div class="band">
+<section id="story_3" class="sec story">
+  <div class="paper"><span class="bd">香料店内现磨</span><h3>我们的玛萨拉香料每天早上现烤现磨</h3><p>鸡肉以酸奶与克什米尔辣椒腌制24小时，黄油酱汁慢火熬煮，每张馕都由师傅亲手贴进泥炉。</p></div>
+  <div><div class="script">品牌故事</div><h2>慷慨的美食，<br>献给热闹的聚会</h2><p class="t">Saffron &amp; Clay 汇集旁遮普与德里的家常味道，都是我们家在婚礼、节日和周日午餐时做的菜。</p><p class="t">无论是快捷午餐、约会晚餐，还是三十人的生日宴，馕饼不断供，奶茶始终热。</p></div>
+</section>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1)"><path d="M0 30 C 240 70 480 -10 720 30 S 1200 70 1440 30 V60 H0Z" fill="#FFF9F0"/></svg>
+<section id="menu_3" class="sec center">
+  <div class="script">招牌菜单</div>
+  <h2>泥炉出品</h2>
+  <p class="hint">点击分类查看菜单</p>
+  <div class="tabs">
+      <span id="t1_3" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 7.5 0 0 1-18 0z"/><path d="M6.5 12a5.5 3.6 0 0 1 11 0"/><path d="M9 21.5h6"/><path d="M15.5 2.5l-3 7"/><path d="M19.5 3l-4.5 6.5"/></svg>咖喱与泥炉烤肉</span>
+      <span id="t2_3" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="9" ry="3"/><path d="M3 9v6c0 1.7 4 3 9 3s9-1.3 9-3V9"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>馕饼、小食与拉西</span>
+    </div>
+    <div id="m1_3"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37295815/pexels-photo-37295815.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Butter chicken" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>黄油鸡</b><span class="sub">Murgh Makhani</span><p>泥炉炭烤鸡肉，裹上番茄、黄油与葫芦巴叶熬成的丝滑酱汁，淋上奶油</p></div><div class="price">$21</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/20371522/pexels-photo-20371522.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tandoori chicken with chutney" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>泥炉烤鸡</b><span class="sub">泥炉烤制</span><p>带骨鸡肉以酸奶与克什米尔辣椒腌制一夜，配薄荷酸辣酱</p></div><div class="price">$19</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10615283/pexels-photo-10615283.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Paneer curry" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>奶酪玛萨拉</b><span class="sub">素食</span><p>自制印度奶酪烟熏块，炖入香料洋葱番茄酱</p></div><div class="price">$18</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/40262819/pexels-photo-40262819.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Butter chicken with naan" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/36895285/pexels-photo-36895285.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tandoori chicken" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>大君双人盛宴</b><span class="sub">主厨精选</span><p>黄油鸡与半只泥炉烤鸡，配印度香米、两张馕与酸奶黄瓜酱</p></div><div class="price">$52<small>两人份</small></div></div>
+    </div></div>
+    <div id="m2_3" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10337726/pexels-photo-10337726.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Garlic naan" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>蒜香馕</b><span class="sub">泥炉现烤</span><p>松软发酵面饼，刷上蒜香黄油与新鲜香菜</p></div><div class="price">$5</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/23286188/pexels-photo-23286188.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Samosas" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>蔬菜咖喱角</b><span class="sub">酥脆小食</span><p>酥皮包入香料土豆与豌豆，配罗望子与薄荷酱</p></div><div class="price">$8<small>2个</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/14509267/pexels-photo-14509267.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mango lassi" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>芒果拉西</b><span class="sub">清凉香浓</span><p>阿方索芒果搭配自制酸奶与少许豆蔻</p></div><div class="price">$6</div></div>
+    </div></div>
+</section>
+<section id="space_3" class="sec center" style="padding-top:20px">
+  <div class="script">用餐环境</div>
+  <h2 style="margin-bottom:34px">每一场庆祝都有位置</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">免费停车</h4><p style="font-size:0.88rem;color:#DDD">门口设有大型私人停车场</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">无障碍通行</h4><p style="font-size:0.88rem;color:#DDD">轮椅与婴儿车均可通行</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">宴会厅</h4><p style="font-size:0.88rem;color:#DDD">私人活动最多可容纳40位</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38C10 20 22 9 40 8c0 18-11 30-28 30z"/><path d="M10 38 28 20"/></svg><h4 style="color:var(--light);margin-bottom:6px">素食友好</h4><p style="font-size:0.88rem;color:#DDD">超过15道素食与纯素菜品</p></div>
+  </div>
+</section>
+<section id="location_3" class="sec" style="padding-top:20px">
+  <div class="loc">
+    <div class="hrs">
+      <h2>营业时间与地址</h2>
+      <p><b>地址：</b> 1550 Sample Road, Edison, NJ 08817</p>
+      <p><b>午餐自助:</b> 周一至周五 11:30 – 15:00</p>
+      <p><b>晚餐:</b> 每日 17:00 – 22:00</p>
+      <p><b>周末早午餐:</b> 周六、周日 11:30 – 15:30</p>
+      <p><b>电话：</b> (732) 555-0164</p>
+    </div>
+    <div>
+      <a href="tel:+17325550164" class="lb lb1">📞 致电订座 (732) 555-0164</a>
+      <span class="lb lb2" onclick="openMap()">📍 在 Google 地图中查看路线</span>
+      <span class="lb lb3" onclick="openPop()">宴会及外烩咨询</span>
+    </div>
+  </div>
+</section>
+<div class="credit">本网站为示例设计，餐厅名称、地址和电话均为虚构，图片仅供参考。<br>美食图片来自 <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a>（免费授权）： <a href="https://www.pexels.com/photo/9792458/" target="_blank" rel="noopener">Indian spread</a> · <a href="https://www.pexels.com/photo/2474661/" target="_blank" rel="noopener">curry with naan</a> · <a href="https://www.pexels.com/photo/38807027/" target="_blank" rel="noopener">curries</a> · <a href="https://www.pexels.com/photo/37295815/" target="_blank" rel="noopener">butter chicken</a> · <a href="https://www.pexels.com/photo/20371522/" target="_blank" rel="noopener">tandoori chicken</a> · <a href="https://www.pexels.com/photo/10615283/" target="_blank" rel="noopener">paneer</a> · <a href="https://www.pexels.com/photo/40262819/" target="_blank" rel="noopener">butter chicken &amp; naan</a> · <a href="https://www.pexels.com/photo/36895285/" target="_blank" rel="noopener">tandoori leg</a> · <a href="https://www.pexels.com/photo/10337726/" target="_blank" rel="noopener">garlic naan</a> · <a href="https://www.pexels.com/photo/23286188/" target="_blank" rel="noopener">samosas</a> · <a href="https://www.pexels.com/photo/14509267/" target="_blank" rel="noopener">mango lassi</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+17325550164">📞 致电</a>
+  <span class="ab-line" onclick="openMap()">📍 导航</span>
+  <span class="ab-main" onclick="openPop()">预订</span>
+</div>
+<div id="pop_3" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>在线订座</h3>
+    <p class="mp">计划派对或家庭庆祝？告诉我们日期，我们会准备好最合适的餐桌。</p>
+    <label>姓名及电话</label>
+    <input type="text" placeholder="例： 王小明 / (732) 555-0177">
+    <label>希望到店日期和时间</label>
+    <input type="text" placeholder="例： 周五 晚上7:30">
+    <label>用餐人数</label>
+    <select><option>2 – 4 位</option><option>5 – 10 位</option><option>11 – 40 位（宴会厅）</option></select>
+    <div class="send" onclick="sendForm()">提交预订</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="ko" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SAFFRON &amp; CLAY</span><span class="ko">TANDOOR · CURRY HOUSE</span></a>
+  <div class="nav">
+    <a href="#story_4">스토리</a>
+    <a href="#menu_4">메뉴</a>
+    <a href="#space_4">매장 안내</a>
+    <a href="#location_4">오시는 길</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">한국어</span><span class="lc">한국어</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="hi" onclick="pickLang('hi')">हिन्दी</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a class="on" lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">예약하기</span>
+  </div>
+</header>
+<section class="hero">
+  <div>
+    <div class="script">탄두르 · 커리 · 갓 구운 난</div>
+    <h1>손으로 볶은 향신료,<br>진흙 화덕에서 부풀어 오른 난</h1>
+    <p>북인도식 진하게 끓인 커리와 스모키한 탄두리,<br>480°C 탄두르에서 바로 꺼낸 난과 함께.</p>
+    <div class="cta"><span class="b1" onclick="openPop()">테이블 예약하기</span><a class="b2" href="#menu_4">메뉴 보기</a></div>
+  </div>
+  <div class="art"><div class="arch"></div><div class="circ"></div><div class="stamp" role="img" aria-label="향신료를 매장에서 직접 빻습니다"><svg viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="stampt4" d="M21,80 a59,59 0 0,1 118,0"/><path id="stampb4" d="M19,80 a61,61 0 0,0 122,0"/></defs>
+    <circle class="s-out" cx="80" cy="80" r="79"/>
+    <circle class="s-dots" cx="80" cy="80" r="75"/>
+    <circle class="s-ring" cx="80" cy="80" r="69"/>
+    <circle class="s-ring" cx="80" cy="80" r="47"/>
+    <text class="s-txt"><textPath href="#stampt4" startOffset="50%" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs">향신료를 매장에서 직접 빻습니다</textPath></text>
+    <text class="s-txt s-btm"><textPath href="#stampb4" startOffset="50%" text-anchor="middle">✦ SAFFRON &amp; CLAY ✦</textPath></text>
+    <circle class="s-in" cx="80" cy="80" r="43"/>
+    <path class="s-steam" d="M71 66c-3-3 3-5 0-9M80 64c-3-3 3-5 0-9M89 66c-3-3 3-5 0-9"/><path class="s-bowl" d="M57 76h46a23 19 0 0 1-46 0z"/><path class="s-line" d="M55 76h50"/><path class="s-line" d="M71 95h18"/><path class="s-line" d="M98 52l-12 18M105 55l-15 16"/><path class="s-star" d="M52 92l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4zM108 92l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4z"/>
+  </svg></div></div>
+</section>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 240 70 480 -10 720 30 S 1200 70 1440 30 V60 H0Z" fill="#FFF9F0"/></svg>
+<div class="band">
+<section id="story_4" class="sec story">
+  <div class="paper"><span class="bd">향신료를 매장에서 직접 빻습니다</span><h3>가람 마살라는 매일 아침 볶아서 새로 빻습니다</h3><p>닭고기는 요거트와 카슈미르 고추에 24시간 재우고, 마크니 소스는 약불에 천천히 끓이며, 난은 하나하나 손으로 화덕에 붙여 굽습니다.</p></div>
+  <div><div class="script">스토리</div><h2>넉넉한 음식,<br>넉넉한 모임을 위해</h2><p class="t">사프란 앤 클레이는 펀자브와 델리의 레시피를 담았습니다. 우리 가족이 결혼식, 명절, 일요일 점심에 만들던 음식이죠.</p><p class="t">빠른 점심 탈리도, 데이트도, 서른 명의 생일 파티도 난은 계속, 짜이는 따뜻하게 준비해 둘게요.</p></div>
+</section>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1)"><path d="M0 30 C 240 70 480 -10 720 30 S 1200 70 1440 30 V60 H0Z" fill="#FFF9F0"/></svg>
+<section id="menu_4" class="sec center">
+  <div class="script">SIGNATURE MENU</div>
+  <h2>탄두르에서</h2>
+  <p class="hint">카테고리를 눌러 메뉴를 확인해 보세요</p>
+  <div class="tabs">
+      <span id="t1_4" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 7.5 0 0 1-18 0z"/><path d="M6.5 12a5.5 3.6 0 0 1 11 0"/><path d="M9 21.5h6"/><path d="M15.5 2.5l-3 7"/><path d="M19.5 3l-4.5 6.5"/></svg>커리 & 탄두리</span>
+      <span id="t2_4" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="9" ry="3"/><path d="M3 9v6c0 1.7 4 3 9 3s9-1.3 9-3V9"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>난, 사이드 & 라씨</span>
+    </div>
+    <div id="m1_4"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37295815/pexels-photo-37295815.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Butter chicken" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>버터 치킨</b><span class="sub">Murgh Makhani</span><p>탄두르에 구운 닭고기를 토마토, 버터, 호로파의 부드러운 소스에 크림으로 마무리</p></div><div class="price">$21</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/20371522/pexels-photo-20371522.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tandoori chicken with chutney" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>탄두리 치킨</b><span class="sub">진흙 화덕에서</span><p>요거트와 카슈미르 고추에 하룻밤 재운 뼈 있는 닭고기, 민트 처트니 곁들임</p></div><div class="price">$19</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10615283/pexels-photo-10615283.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Paneer curry" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>파니르 티카 마살라</b><span class="sub">채식</span><p>직접 만든 파니르를 훈연해 향신료 양파·토마토 마살라에 조림</p></div><div class="price">$18</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/40262819/pexels-photo-40262819.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Butter chicken with naan" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/36895285/pexels-photo-36895285.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tandoori chicken" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>마하라자 2인 세트</b><span class="sub">셰프 셀렉션</span><p>버터 치킨과 탄두리 치킨 반 마리, 바스마티 라이스, 난 두 장, 라이타</p></div><div class="price">$52<small>2인</small></div></div>
+    </div></div>
+    <div id="m2_4" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10337726/pexels-photo-10337726.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Garlic naan" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>갈릭 난</b><span class="sub">탄두르에서 바로</span><p>갈릭 버터와 생고수를 바른 폭신한 난</p></div><div class="price">$5</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/23286188/pexels-photo-23286188.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Samosas" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>야채 사모사</b><span class="sub">바삭한 애피타이저</span><p>향신료 감자와 완두콩을 채운 바삭한 페이스트리, 타마린드·민트 처트니</p></div><div class="price">$8<small>2개</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/14509267/pexels-photo-14509267.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mango lassi" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>망고 라씨</b><span class="sub">시원하고 부드럽게</span><p>알폰소 망고에 직접 만든 요거트와 카다멈 한 꼬집</p></div><div class="price">$6</div></div>
+    </div></div>
+</section>
+<section id="space_4" class="sec center" style="padding-top:20px">
+  <div class="script">OUR SPACE</div>
+  <h2 style="margin-bottom:34px">모든 축하 자리를 위한 공간</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">무료 주차</h4><p style="font-size:0.88rem;color:#DDD">바로 앞 넓은 전용 주차장</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">계단 없는 출입</h4><p style="font-size:0.88rem;color:#DDD">휠체어·유모차 이용 가능</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">연회장</h4><p style="font-size:0.88rem;color:#DDD">최대 40명 프라이빗 행사</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38C10 20 22 9 40 8c0 18-11 30-28 30z"/><path d="M10 38 28 20"/></svg><h4 style="color:var(--light);margin-bottom:6px">채식 메뉴</h4><p style="font-size:0.88rem;color:#DDD">채식·비건 메뉴 15가지 이상</p></div>
+  </div>
+</section>
+<section id="location_4" class="sec" style="padding-top:20px">
+  <div class="loc">
+    <div class="hrs">
+      <h2>영업시간 및 위치</h2>
+      <p><b>주소:</b> 1550 Sample Road, Edison, NJ 08817</p>
+      <p><b>점심 뷔페:</b> 월~금 오전 11시 30분 ~ 오후 3시</p>
+      <p><b>저녁:</b> 매일 오후 5시 ~ 10시</p>
+      <p><b>주말 브런치:</b> 토~일 오전 11시 30분 ~ 오후 3시 30분</p>
+      <p><b>전화:</b> (732) 555-0164</p>
+    </div>
+    <div>
+      <a href="tel:+17325550164" class="lb lb1">📞 전화 예약 (732) 555-0164</a>
+      <span class="lb lb2" style="background:#03C75A;color:#fff" onclick="openNaver()">📍 네이버 지도로 길찾기</span> <span class="lb lb2" onclick="openMap()">📍 Google 지도로 길찾기</span>
+      <span class="lb lb3" onclick="openPop()">연회 · 케이터링 문의</span>
+    </div>
+  </div>
+</section>
+<div class="credit">샘플 홈페이지입니다. 가게 이름, 주소, 전화번호는 가상이며 사진은 참고용 이미지입니다.<br>음식 사진 출처: <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (무료 라이선스) <a href="https://www.pexels.com/photo/9792458/" target="_blank" rel="noopener">Indian spread</a> · <a href="https://www.pexels.com/photo/2474661/" target="_blank" rel="noopener">curry with naan</a> · <a href="https://www.pexels.com/photo/38807027/" target="_blank" rel="noopener">curries</a> · <a href="https://www.pexels.com/photo/37295815/" target="_blank" rel="noopener">butter chicken</a> · <a href="https://www.pexels.com/photo/20371522/" target="_blank" rel="noopener">tandoori chicken</a> · <a href="https://www.pexels.com/photo/10615283/" target="_blank" rel="noopener">paneer</a> · <a href="https://www.pexels.com/photo/40262819/" target="_blank" rel="noopener">butter chicken &amp; naan</a> · <a href="https://www.pexels.com/photo/36895285/" target="_blank" rel="noopener">tandoori leg</a> · <a href="https://www.pexels.com/photo/10337726/" target="_blank" rel="noopener">garlic naan</a> · <a href="https://www.pexels.com/photo/23286188/" target="_blank" rel="noopener">samosas</a> · <a href="https://www.pexels.com/photo/14509267/" target="_blank" rel="noopener">mango lassi</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+17325550164">📞 전화</a>
+  <span class="ab-line" onclick="openNaver()">📍 길찾기</span>
+  <span class="ab-main" onclick="openPop()">예약하기</span>
+</div>
+<div id="pop_4" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>테이블 예약</h3>
+    <p class="mp">파티나 가족 행사를 계획 중이신가요? 날짜를 알려주시면 가장 좋은 자리를 준비해 둘게요.</p>
+    <label>성함 / 연락처</label>
+    <input type="text" placeholder="예: 홍길동 / (732) 555-0177">
+    <label>방문 희망 날짜 및 시간</label>
+    <input type="text" placeholder="예: 금요일 오후 7시 30분">
+    <label>방문 인원</label>
+    <select><option>2 ~ 4명</option><option>5 ~ 10명</option><option>11 ~ 40명 (연회장)</option></select>
+    <div class="send" onclick="sendForm()">예약 문의 보내기</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="ja" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SAFFRON &amp; CLAY</span><span class="ko">TANDOOR · CURRY HOUSE</span></a>
+  <div class="nav">
+    <a href="#story_5">私たちについて</a>
+    <a href="#menu_5">お品書き</a>
+    <a href="#space_5">店内のご案内</a>
+    <a href="#location_5">アクセス</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">日本語</span><span class="lc">日本語</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="hi" onclick="pickLang('hi')">हिन्दी</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a class="on" lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">予約する</span>
+  </div>
+</header>
+<section class="hero">
+  <div>
+    <div class="script">タンドール · カレー · 焼きたてナン</div>
+    <h1>手で煎ったスパイス、<br>土窯でふくらむナン</h1>
+    <p>北インドのじっくり煮込んだ濃厚カレーとスモーキーなタンドリー、<br>480°Cのタンドールから出したてのナンとともに。</p>
+    <div class="cta"><span class="b1" onclick="openPop()">席を予約する</span><a class="b2" href="#menu_5">お品書きを見る</a></div>
+  </div>
+  <div class="art"><div class="arch"></div><div class="circ"></div><div class="stamp" role="img" aria-label="スパイスは店内で挽いています"><svg viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="stampt5" d="M21,80 a59,59 0 0,1 118,0"/><path id="stampb5" d="M19,80 a61,61 0 0,0 122,0"/></defs>
+    <circle class="s-out" cx="80" cy="80" r="79"/>
+    <circle class="s-dots" cx="80" cy="80" r="75"/>
+    <circle class="s-ring" cx="80" cy="80" r="69"/>
+    <circle class="s-ring" cx="80" cy="80" r="47"/>
+    <text class="s-txt"><textPath href="#stampt5" startOffset="50%" text-anchor="middle">スパイスは店内で挽いています</textPath></text>
+    <text class="s-txt s-btm"><textPath href="#stampb5" startOffset="50%" text-anchor="middle">✦ SAFFRON &amp; CLAY ✦</textPath></text>
+    <circle class="s-in" cx="80" cy="80" r="43"/>
+    <path class="s-steam" d="M71 66c-3-3 3-5 0-9M80 64c-3-3 3-5 0-9M89 66c-3-3 3-5 0-9"/><path class="s-bowl" d="M57 76h46a23 19 0 0 1-46 0z"/><path class="s-line" d="M55 76h50"/><path class="s-line" d="M71 95h18"/><path class="s-line" d="M98 52l-12 18M105 55l-15 16"/><path class="s-star" d="M52 92l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4zM108 92l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4z"/>
+  </svg></div></div>
+</section>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 240 70 480 -10 720 30 S 1200 70 1440 30 V60 H0Z" fill="#FFF9F0"/></svg>
+<div class="band">
+<section id="story_5" class="sec story">
+  <div class="paper"><span class="bd">スパイスは店内で挽いています</span><h3>ガラムマサラは毎朝煎って挽きたてに</h3><p>チキンはヨーグルトとカシミールチリに24時間漬け込み、マッカニーソースは弱火でじっくり。ナンは一枚ずつ手で窯に貼り付けます。</p></div>
+  <div><div class="script">私たちについて</div><h2>気前のいい料理を、<br>にぎやかな集まりに</h2><p class="t">サフラン＆クレイはパンジャブとデリーのレシピを集めました。私たち家族が結婚式やお祭り、日曜のお昼に作ってきた料理です。</p><p class="t">さっとランチのターリーも、デートも、30名様の誕生日会も。ナンはどんどん、チャイはいつでも温かく。</p></div>
+</section>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1)"><path d="M0 30 C 240 70 480 -10 720 30 S 1200 70 1440 30 V60 H0Z" fill="#FFF9F0"/></svg>
+<section id="menu_5" class="sec center">
+  <div class="script">SIGNATURE MENU</div>
+  <h2>タンドールより</h2>
+  <p class="hint">カテゴリーをタップしてメニューをご覧ください</p>
+  <div class="tabs">
+      <span id="t1_5" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 7.5 0 0 1-18 0z"/><path d="M6.5 12a5.5 3.6 0 0 1 11 0"/><path d="M9 21.5h6"/><path d="M15.5 2.5l-3 7"/><path d="M19.5 3l-4.5 6.5"/></svg>カレー＆タンドリー</span>
+      <span id="t2_5" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="9" ry="3"/><path d="M3 9v6c0 1.7 4 3 9 3s9-1.3 9-3V9"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>ナン・サイド＆ラッシー</span>
+    </div>
+    <div id="m1_5"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37295815/pexels-photo-37295815.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Butter chicken" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>バターチキン</b><span class="sub">Murgh Makhani</span><p>タンドールで焼いたチキンを、トマト、バター、フェヌグリークのなめらかなソースで。仕上げに生クリーム</p></div><div class="price">$21</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/20371522/pexels-photo-20371522.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tandoori chicken with chutney" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>タンドリーチキン</b><span class="sub">土窯焼き</span><p>ヨーグルトとカシミールチリに一晩漬けた骨付きチキン、ミントチャツネ添え</p></div><div class="price">$19</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10615283/pexels-photo-10615283.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Paneer curry" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>パニール・ティッカ・マサラ</b><span class="sub">ベジタリアン</span><p>自家製パニールをスモークし、スパイスの効いた玉ねぎとトマトのマサラで</p></div><div class="price">$18</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/40262819/pexels-photo-40262819.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Butter chicken with naan" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/36895285/pexels-photo-36895285.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tandoori chicken" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>マハラジャの宴 2名様用</b><span class="sub">シェフのおすすめ</span><p>バターチキンとタンドリーチキン半羽、バスマティライス、ナン2枚、ライタ</p></div><div class="price">$52<small>2名様</small></div></div>
+    </div></div>
+    <div id="m2_5" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10337726/pexels-photo-10337726.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Garlic naan" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>ガーリックナン</b><span class="sub">タンドールから焼きたて</span><p>ガーリックバターとパクチーを塗ったふわふわのナン</p></div><div class="price">$5</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/23286188/pexels-photo-23286188.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Samosas" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>野菜サモサ</b><span class="sub">サクサク前菜</span><p>スパイスの効いたじゃがいもと豆を包んだパイ、タマリンドとミントのチャツネ</p></div><div class="price">$8<small>2個</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/14509267/pexels-photo-14509267.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mango lassi" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>マンゴーラッシー</b><span class="sub">ひんやりクリーミー</span><p>アルフォンソマンゴーと自家製ヨーグルト、カルダモンをひとつまみ</p></div><div class="price">$6</div></div>
+    </div></div>
+</section>
+<section id="space_5" class="sec center" style="padding-top:20px">
+  <div class="script">OUR SPACE</div>
+  <h2 style="margin-bottom:34px">あらゆるお祝いのための空間</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">無料駐車場</h4><p style="font-size:0.88rem;color:#DDD">店のすぐ外に広い専用駐車場</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">段差のない入口</h4><p style="font-size:0.88rem;color:#DDD">車いすやベビーカーも安心</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">宴会場</h4><p style="font-size:0.88rem;color:#DDD">最大40名様の貸切パーティー</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38C10 20 22 9 40 8c0 18-11 30-28 30z"/><path d="M10 38 28 20"/></svg><h4 style="color:var(--light);margin-bottom:6px">ベジタリアン対応</h4><p style="font-size:0.88rem;color:#DDD">ベジタリアン・ヴィーガン料理15品以上</p></div>
+  </div>
+</section>
+<section id="location_5" class="sec" style="padding-top:20px">
+  <div class="loc">
+    <div class="hrs">
+      <h2>営業時間・アクセス</h2>
+      <p><b>住所：</b> 1550 Sample Road, Edison, NJ 08817</p>
+      <p><b>ランチビュッフェ:</b> 月〜金 11:30〜15:00</p>
+      <p><b>ディナー:</b> 毎日 17:00〜22:00</p>
+      <p><b>週末ブランチ:</b> 土・日 11:30〜15:30</p>
+      <p><b>電話：</b> (732) 555-0164</p>
+    </div>
+    <div>
+      <a href="tel:+17325550164" class="lb lb1">📞 電話で予約する (732) 555-0164</a>
+      <span class="lb lb2" onclick="openMap()">📍 Google マップで道順を見る</span>
+      <span class="lb lb3" onclick="openPop()">宴会・ケータリングのご相談</span>
+    </div>
+  </div>
+</section>
+<div class="credit">これはサンプルのウェブサイトです。店名・住所・電話番号は架空のものであり、写真はイメージです。<br>料理写真：<a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a>（フリーライセンス） <a href="https://www.pexels.com/photo/9792458/" target="_blank" rel="noopener">Indian spread</a> · <a href="https://www.pexels.com/photo/2474661/" target="_blank" rel="noopener">curry with naan</a> · <a href="https://www.pexels.com/photo/38807027/" target="_blank" rel="noopener">curries</a> · <a href="https://www.pexels.com/photo/37295815/" target="_blank" rel="noopener">butter chicken</a> · <a href="https://www.pexels.com/photo/20371522/" target="_blank" rel="noopener">tandoori chicken</a> · <a href="https://www.pexels.com/photo/10615283/" target="_blank" rel="noopener">paneer</a> · <a href="https://www.pexels.com/photo/40262819/" target="_blank" rel="noopener">butter chicken &amp; naan</a> · <a href="https://www.pexels.com/photo/36895285/" target="_blank" rel="noopener">tandoori leg</a> · <a href="https://www.pexels.com/photo/10337726/" target="_blank" rel="noopener">garlic naan</a> · <a href="https://www.pexels.com/photo/23286188/" target="_blank" rel="noopener">samosas</a> · <a href="https://www.pexels.com/photo/14509267/" target="_blank" rel="noopener">mango lassi</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+17325550164">📞 電話</a>
+  <span class="ab-line" onclick="openMap()">📍 道順</span>
+  <span class="ab-main" onclick="openPop()">予約する</span>
+</div>
+<div id="pop_5" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>席を予約する</h3>
+    <p class="mp">パーティーやご家族のお祝いのご予定は？日付をお知らせいただければ最高のお席をご用意します。</p>
+    <label>お名前・電話番号</label>
+    <input type="text" placeholder="例： 山田 花子 / (732) 555-0177">
+    <label>ご希望の日時</label>
+    <input type="text" placeholder="例： 金曜日 19:30">
+    <label>人数</label>
+    <select><option>2〜4名様</option><option>5〜10名様</option><option>11〜40名様（宴会場）</option></select>
+    <div class="send" onclick="sendForm()">予約リクエストを送信</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="fr" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SAFFRON &amp; CLAY</span><span class="ko">TANDOOR · CURRY HOUSE</span></a>
+  <div class="nav">
+    <a href="#story_6">Notre Histoire</a>
+    <a href="#menu_6">La Carte</a>
+    <a href="#space_6">Le Lieu</a>
+    <a href="#location_6">Nous Trouver</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Français</span><span class="lc">FR</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="hi" onclick="pickLang('hi')">हिन्दी</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a class="on" lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Réserver</span>
+  </div>
+</header>
+<section class="hero">
+  <div>
+    <div class="script">TANDOOR · CURRYS · NAAN FRAIS</div>
+    <h1>Épices torréfiées à la main, <br>pains gonflés au four en terre</h1>
+    <p>Currys riches et mijotés et tandoori fumé du nord de l’Inde, <br>avec du naan sorti de notre tandoor à 480 °C.</p>
+    <div class="cta"><span class="b1" onclick="openPop()">Réserver une Table</span><a class="b2" href="#menu_6">Voir la Carte</a></div>
+  </div>
+  <div class="art"><div class="arch"></div><div class="circ"></div><div class="stamp" role="img" aria-label="ÉPICES MOULUES SUR PLACE"><svg viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="stampt6" d="M21,80 a59,59 0 0,1 118,0"/><path id="stampb6" d="M19,80 a61,61 0 0,0 122,0"/></defs>
+    <circle class="s-out" cx="80" cy="80" r="79"/>
+    <circle class="s-dots" cx="80" cy="80" r="75"/>
+    <circle class="s-ring" cx="80" cy="80" r="69"/>
+    <circle class="s-ring" cx="80" cy="80" r="47"/>
+    <text class="s-txt"><textPath href="#stampt6" startOffset="50%" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs">ÉPICES MOULUES SUR PLACE</textPath></text>
+    <text class="s-txt s-btm"><textPath href="#stampb6" startOffset="50%" text-anchor="middle">✦ SAFFRON &amp; CLAY ✦</textPath></text>
+    <circle class="s-in" cx="80" cy="80" r="43"/>
+    <path class="s-steam" d="M71 66c-3-3 3-5 0-9M80 64c-3-3 3-5 0-9M89 66c-3-3 3-5 0-9"/><path class="s-bowl" d="M57 76h46a23 19 0 0 1-46 0z"/><path class="s-line" d="M55 76h50"/><path class="s-line" d="M71 95h18"/><path class="s-line" d="M98 52l-12 18M105 55l-15 16"/><path class="s-star" d="M52 92l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4zM108 92l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4z"/>
+  </svg></div></div>
+</section>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 240 70 480 -10 720 30 S 1200 70 1440 30 V60 H0Z" fill="#FFF9F0"/></svg>
+<div class="band">
+<section id="story_6" class="sec story">
+  <div class="paper"><span class="bd">ÉPICES MOULUES SUR PLACE</span><h3>Notre garam masala est torréfié et moulu chaque matin</h3><p>Le poulet marine 24 heures dans le yaourt et le piment du Cachemire, la sauce makhani mijote doucement et chaque naan est plaqué à la main.</p></div>
+  <div><div class="script">Notre Histoire</div><h2>Une cuisine généreuse <br>pour les grandes tablées</h2><p class="t">Saffron &amp; Clay réunit des recettes du Pendjab et de Delhi, la cuisine que notre famille préparait pour les mariages, les fêtes et les déjeuners du dimanche.</p><p class="t">Thali rapide le midi, dîner en amoureux ou anniversaire pour trente : le naan continue d’arriver et le chai reste chaud.</p></div>
+</section>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1)"><path d="M0 30 C 240 70 480 -10 720 30 S 1200 70 1440 30 V60 H0Z" fill="#FFF9F0"/></svg>
+<section id="menu_6" class="sec center">
+  <div class="script">NOTRE CARTE</div>
+  <h2>Du Tandoor</h2>
+  <p class="hint">Touchez une catégorie pour découvrir la carte</p>
+  <div class="tabs">
+      <span id="t1_6" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 7.5 0 0 1-18 0z"/><path d="M6.5 12a5.5 3.6 0 0 1 11 0"/><path d="M9 21.5h6"/><path d="M15.5 2.5l-3 7"/><path d="M19.5 3l-4.5 6.5"/></svg>Currys et Tandoori</span>
+      <span id="t2_6" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="9" ry="3"/><path d="M3 9v6c0 1.7 4 3 9 3s9-1.3 9-3V9"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>Naan, Accompagnements et Lassi</span>
+    </div>
+    <div id="m1_6"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37295815/pexels-photo-37295815.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Butter chicken" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Poulet au Beurre</b><span class="sub">Murgh Makhani</span><p>Poulet grillé au tandoor dans une sauce soyeuse tomate, beurre et fenugrec, finie à la crème</p></div><div class="price">$21</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/20371522/pexels-photo-20371522.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tandoori chicken with chutney" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Poulet Tandoori</b><span class="sub">Du Four en Terre</span><p>Poulet mariné une nuit au yaourt et piment du Cachemire, chutney à la menthe</p></div><div class="price">$19</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10615283/pexels-photo-10615283.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Paneer curry" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Paneer Tikka Masala</b><span class="sub">Végétarien</span><p>Paneer maison fumé dans un masala épicé oignon-tomate</p></div><div class="price">$18</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/40262819/pexels-photo-40262819.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Butter chicken with naan" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/36895285/pexels-photo-36895285.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tandoori chicken" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Festin du Maharaja pour Deux</b><span class="sub">Sélection du Chef</span><p>Poulet au beurre et demi-poulet tandoori, riz basmati, deux naans et raïta</p></div><div class="price">$52<small>pour deux</small></div></div>
+    </div></div>
+    <div id="m2_6" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10337726/pexels-photo-10337726.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Garlic naan" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Naan à l’Ail</b><span class="sub">Sorti du Tandoor</span><p>Pain moelleux badigeonné de beurre à l’ail et coriandre fraîche</p></div><div class="price">$5</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/23286188/pexels-photo-23286188.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Samosas" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Samosas aux Légumes</b><span class="sub">Entrée Croustillante</span><p>Pâte feuilletée farcie pommes de terre et petits pois épicés, chutneys tamarin et menthe</p></div><div class="price">$8<small>2 pièces</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/14509267/pexels-photo-14509267.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mango lassi" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Lassi à la Mangue</b><span class="sub">Frais et Crémeux</span><p>Mangue Alphonso, yaourt maison et une pincée de cardamome</p></div><div class="price">$6</div></div>
+    </div></div>
+</section>
+<section id="space_6" class="sec center" style="padding-top:20px">
+  <div class="script">LE LIEU</div>
+  <h2 style="margin-bottom:34px">De la Place pour Chaque Fête</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Parking Gratuit</h4><p style="font-size:0.88rem;color:#DDD">Grand parking privé devant la porte</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Accès de Plain-Pied</h4><p style="font-size:0.88rem;color:#DDD">Fauteuils et poussettes bienvenus</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Salle de Banquet</h4><p style="font-size:0.88rem;color:#DDD">Événements privés jusqu’à 40 personnes</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38C10 20 22 9 40 8c0 18-11 30-28 30z"/><path d="M10 38 28 20"/></svg><h4 style="color:var(--light);margin-bottom:6px">Options Végétariennes</h4><p style="font-size:0.88rem;color:#DDD">Plus de 15 plats végétariens et vegan</p></div>
+  </div>
+</section>
+<section id="location_6" class="sec" style="padding-top:20px">
+  <div class="loc">
+    <div class="hrs">
+      <h2>Horaires et Adresse</h2>
+      <p><b>Adresse :</b> 1550 Sample Road, Edison, NJ 08817</p>
+      <p><b>Buffet du midi:</b> lun–ven, 11h30 – 15h00</p>
+      <p><b>Dîner:</b> tous les jours, 17h00 – 22h00</p>
+      <p><b>Brunch du week-end:</b> sam–dim, 11h30 – 15h30</p>
+      <p><b>Téléphone :</b> (732) 555-0164</p>
+    </div>
+    <div>
+      <a href="tel:+17325550164" class="lb lb1">📞 Appeler le (732) 555-0164</a>
+      <span class="lb lb2" onclick="openMap()">📍 Itinéraire avec Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Banquets et Traiteur</span>
+    </div>
+  </div>
+</section>
+<div class="credit">Site web d’exemple. Le restaurant, l’adresse et le numéro de téléphone sont fictifs ; les photos sont non contractuelles.<br>Photos de <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (licence gratuite) : <a href="https://www.pexels.com/photo/9792458/" target="_blank" rel="noopener">Indian spread</a> · <a href="https://www.pexels.com/photo/2474661/" target="_blank" rel="noopener">curry with naan</a> · <a href="https://www.pexels.com/photo/38807027/" target="_blank" rel="noopener">curries</a> · <a href="https://www.pexels.com/photo/37295815/" target="_blank" rel="noopener">butter chicken</a> · <a href="https://www.pexels.com/photo/20371522/" target="_blank" rel="noopener">tandoori chicken</a> · <a href="https://www.pexels.com/photo/10615283/" target="_blank" rel="noopener">paneer</a> · <a href="https://www.pexels.com/photo/40262819/" target="_blank" rel="noopener">butter chicken &amp; naan</a> · <a href="https://www.pexels.com/photo/36895285/" target="_blank" rel="noopener">tandoori leg</a> · <a href="https://www.pexels.com/photo/10337726/" target="_blank" rel="noopener">garlic naan</a> · <a href="https://www.pexels.com/photo/23286188/" target="_blank" rel="noopener">samosas</a> · <a href="https://www.pexels.com/photo/14509267/" target="_blank" rel="noopener">mango lassi</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+17325550164">📞 Appeler</a>
+  <span class="ab-line" onclick="openMap()">📍 Itinéraire</span>
+  <span class="ab-main" onclick="openPop()">Réserver</span>
+</div>
+<div id="pop_6" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Réserver une Table</h3>
+    <p class="mp">Une fête ou une célébration en famille ? Donnez-nous la date, nous préparerons la table idéale.</p>
+    <label>Nom et téléphone</label>
+    <input type="text" placeholder="ex. Camille Martin / (732) 555-0177">
+    <label>Date et heure souhaitées</label>
+    <input type="text" placeholder="ex. vendredi, 19h30">
+    <label>Nombre de personnes</label>
+    <select><option>2 – 4 personnes</option><option>5 – 10 personnes</option><option>11 – 40 personnes (salle de banquet)</option></select>
+    <div class="send" onclick="sendForm()">Envoyer la demande</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="de" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">SAFFRON &amp; CLAY</span><span class="ko">TANDOOR · CURRY HOUSE</span></a>
+  <div class="nav">
+    <a href="#story_7">Unsere Geschichte</a>
+    <a href="#menu_7">Speisekarte</a>
+    <a href="#space_7">Ambiente</a>
+    <a href="#location_7">Anfahrt</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Deutsch</span><span class="lc">DE</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="hi" onclick="pickLang('hi')">हिन्दी</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a class="on" lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Reservieren</span>
+  </div>
+</header>
+<section class="hero">
+  <div>
+    <div class="script">TANDOOR · CURRYS · FRISCHES NAAN</div>
+    <h1>Von Hand geröstete Gewürze, <br>Brot, das im Lehmofen aufgeht</h1>
+    <p>Reichhaltige, langsam gekochte Currys und rauchiges Tandoori aus Nordindien, <br>mit Naan direkt aus unserem 480 °C heißen Tandoor.</p>
+    <div class="cta"><span class="b1" onclick="openPop()">Tisch reservieren</span><a class="b2" href="#menu_7">Zur Speisekarte</a></div>
+  </div>
+  <div class="art"><div class="arch"></div><div class="circ"></div><div class="stamp" role="img" aria-label="GEWÜRZE IM HAUS GEMAHLEN"><svg viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="stampt7" d="M21,80 a59,59 0 0,1 118,0"/><path id="stampb7" d="M19,80 a61,61 0 0,0 122,0"/></defs>
+    <circle class="s-out" cx="80" cy="80" r="79"/>
+    <circle class="s-dots" cx="80" cy="80" r="75"/>
+    <circle class="s-ring" cx="80" cy="80" r="69"/>
+    <circle class="s-ring" cx="80" cy="80" r="47"/>
+    <text class="s-txt"><textPath href="#stampt7" startOffset="50%" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs">GEWÜRZE IM HAUS GEMAHLEN</textPath></text>
+    <text class="s-txt s-btm"><textPath href="#stampb7" startOffset="50%" text-anchor="middle">✦ SAFFRON &amp; CLAY ✦</textPath></text>
+    <circle class="s-in" cx="80" cy="80" r="43"/>
+    <path class="s-steam" d="M71 66c-3-3 3-5 0-9M80 64c-3-3 3-5 0-9M89 66c-3-3 3-5 0-9"/><path class="s-bowl" d="M57 76h46a23 19 0 0 1-46 0z"/><path class="s-line" d="M55 76h50"/><path class="s-line" d="M71 95h18"/><path class="s-line" d="M98 52l-12 18M105 55l-15 16"/><path class="s-star" d="M52 92l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4zM108 92l1.4 3 3 1.4-3 1.4-1.4 3-1.4-3-3-1.4 3-1.4z"/>
+  </svg></div></div>
+</section>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 240 70 480 -10 720 30 S 1200 70 1440 30 V60 H0Z" fill="#FFF9F0"/></svg>
+<div class="band">
+<section id="story_7" class="sec story">
+  <div class="paper"><span class="bd">GEWÜRZE IM HAUS GEMAHLEN</span><h3>Unser Garam Masala wird jeden Morgen frisch geröstet und gemahlen</h3><p>Das Hähnchen mariniert 24 Stunden in Joghurt und Kaschmir-Chili, die Makhani-Sauce köchelt langsam, und jedes Naan wird von Hand an den Lehm geklatscht.</p></div>
+  <div><div class="script">Unsere Geschichte</div><h2>Großzügiges Essen <br>für große Runden</h2><p class="t">Saffron &amp; Clay vereint Rezepte aus dem Punjab und Delhi, die Küche, die unsere Familie für Hochzeiten, Feste und Sonntagsessen kochte.</p><p class="t">Ob schnelles Mittags-Thali, Date-Abend oder Geburtstag für dreißig: Das Naan kommt nach, und der Chai bleibt heiß.</p></div>
+</section>
+</div>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleY(-1)"><path d="M0 30 C 240 70 480 -10 720 30 S 1200 70 1440 30 V60 H0Z" fill="#FFF9F0"/></svg>
+<section id="menu_7" class="sec center">
+  <div class="script">SIGNATURE-GERICHTE</div>
+  <h2>Aus dem Tandoor</h2>
+  <p class="hint">Tippen Sie auf eine Kategorie</p>
+  <div class="tabs">
+      <span id="t1_7" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18a9 7.5 0 0 1-18 0z"/><path d="M6.5 12a5.5 3.6 0 0 1 11 0"/><path d="M9 21.5h6"/><path d="M15.5 2.5l-3 7"/><path d="M19.5 3l-4.5 6.5"/></svg>Currys und Tandoori</span>
+      <span id="t2_7" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="9" ry="3"/><path d="M3 9v6c0 1.7 4 3 9 3s9-1.3 9-3V9"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>Naan, Beilagen und Lassi</span>
+    </div>
+    <div id="m1_7"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37295815/pexels-photo-37295815.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Butter chicken" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Butter Chicken</b><span class="sub">Murgh Makhani</span><p>Im Tandoor gegrilltes Hähnchen in seidiger Tomaten-Butter-Bockshornklee-Sauce mit Sahne</p></div><div class="price">$21</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/20371522/pexels-photo-20371522.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tandoori chicken with chutney" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Tandoori-Hähnchen</b><span class="sub">Aus dem Lehmofen</span><p>Über Nacht in Joghurt und Kaschmir-Chili mariniertes Hähnchen mit Minz-Chutney</p></div><div class="price">$19</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10615283/pexels-photo-10615283.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Paneer curry" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Paneer Tikka Masala</b><span class="sub">Vegetarisch</span><p>Rauchige Würfel hausgemachten Paneers in würzigem Zwiebel-Tomaten-Masala</p></div><div class="price">$18</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/40262819/pexels-photo-40262819.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Butter chicken with naan" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/36895285/pexels-photo-36895285.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Tandoori chicken" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Maharadscha-Festmahl für Zwei</b><span class="sub">Auswahl des Chefs</span><p>Butter Chicken und ein halbes Tandoori-Hähnchen mit Basmatireis, zwei Naan und Raita</p></div><div class="price">$52<small>für zwei</small></div></div>
+    </div></div>
+    <div id="m2_7" style="display:none"><div class="mgrid">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10337726/pexels-photo-10337726.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Garlic naan" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Knoblauch-Naan</b><span class="sub">Frisch aus dem Tandoor</span><p>Fluffiges Fladenbrot mit Knoblauchbutter und frischem Koriander</p></div><div class="price">$5</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/23286188/pexels-photo-23286188.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Samosas" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Gemüse-Samosas</b><span class="sub">Knusprige Vorspeise</span><p>Blätterteig mit gewürzten Kartoffeln und Erbsen, Tamarinden- und Minz-Chutney</p></div><div class="price">$8<small>2 Stück</small></div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/14509267/pexels-photo-14509267.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Mango lassi" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Mango-Lassi</b><span class="sub">Kühl und cremig</span><p>Alphonso-Mango mit hausgemachtem Joghurt und einer Prise Kardamom</p></div><div class="price">$6</div></div>
+    </div></div>
+</section>
+<section id="space_7" class="sec center" style="padding-top:20px">
+  <div class="script">UNSER LOKAL</div>
+  <h2 style="margin-bottom:34px">Platz für jede Feier</h2>
+  <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="7"/><path d="M19 34V14h7.5a6 6 0 0 1 0 12H19"/></svg><h4 style="color:var(--light);margin-bottom:6px">Kostenlose Parkplätze</h4><p style="font-size:0.88rem;color:#DDD">Großer Privatparkplatz direkt vor der Tür</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Stufenloser Zugang</h4><p style="font-size:0.88rem;color:#DDD">Rollstuhl- und kinderwagengerecht</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Bankettsaal</h4><p style="font-size:0.88rem;color:#DDD">Private Feiern für bis zu 40 Gäste</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38C10 20 22 9 40 8c0 18-11 30-28 30z"/><path d="M10 38 28 20"/></svg><h4 style="color:var(--light);margin-bottom:6px">Vegetarierfreundlich</h4><p style="font-size:0.88rem;color:#DDD">Über 15 vegetarische und vegane Gerichte</p></div>
+  </div>
+</section>
+<section id="location_7" class="sec" style="padding-top:20px">
+  <div class="loc">
+    <div class="hrs">
+      <h2>Öffnungszeiten &amp; Anfahrt</h2>
+      <p><b>Adresse:</b> 1550 Sample Road, Edison, NJ 08817</p>
+      <p><b>Mittagsbuffet:</b> Mo–Fr, 11:30 – 15:00</p>
+      <p><b>Abend:</b> täglich, 17:00 – 22:00</p>
+      <p><b>Wochenend-Brunch:</b> Sa–So, 11:30 – 15:30</p>
+      <p><b>Telefon:</b> (732) 555-0164</p>
+    </div>
+    <div>
+      <a href="tel:+17325550164" class="lb lb1">📞 Anrufen: (732) 555-0164</a>
+      <span class="lb lb2" onclick="openMap()">📍 Route in Google Maps</span>
+      <span class="lb lb3" onclick="openPop()">Bankett und Catering</span>
+    </div>
+  </div>
+</section>
+<div class="credit">Beispiel-Website. Restaurant, Adresse und Telefonnummer sind fiktiv, die Fotos dienen nur zur Illustration.<br>Food-Fotos von <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (freie Lizenz): <a href="https://www.pexels.com/photo/9792458/" target="_blank" rel="noopener">Indian spread</a> · <a href="https://www.pexels.com/photo/2474661/" target="_blank" rel="noopener">curry with naan</a> · <a href="https://www.pexels.com/photo/38807027/" target="_blank" rel="noopener">curries</a> · <a href="https://www.pexels.com/photo/37295815/" target="_blank" rel="noopener">butter chicken</a> · <a href="https://www.pexels.com/photo/20371522/" target="_blank" rel="noopener">tandoori chicken</a> · <a href="https://www.pexels.com/photo/10615283/" target="_blank" rel="noopener">paneer</a> · <a href="https://www.pexels.com/photo/40262819/" target="_blank" rel="noopener">butter chicken &amp; naan</a> · <a href="https://www.pexels.com/photo/36895285/" target="_blank" rel="noopener">tandoori leg</a> · <a href="https://www.pexels.com/photo/10337726/" target="_blank" rel="noopener">garlic naan</a> · <a href="https://www.pexels.com/photo/23286188/" target="_blank" rel="noopener">samosas</a> · <a href="https://www.pexels.com/photo/14509267/" target="_blank" rel="noopener">mango lassi</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+17325550164">📞 Anrufen</a>
+  <span class="ab-line" onclick="openMap()">📍 Route</span>
+  <span class="ab-main" onclick="openPop()">Reservieren</span>
+</div>
+<div id="pop_7" class="modal">
+  <div class="modal-in">
+    <span class="x" onclick="closePop()">&times;</span>
+    <h3>Tisch reservieren</h3>
+    <p class="mp">Planen Sie eine Feier oder ein Familienfest? Nennen Sie uns das Datum, wir bereiten den perfekten Tisch vor.</p>
+    <label>Name &amp; Telefon</label>
+    <input type="text" placeholder="z. B. Anna Schmidt / (732) 555-0177">
+    <label>Wunschdatum &amp; Uhrzeit</label>
+    <input type="text" placeholder="z. B. Freitag, 19:30">
+    <label>Personenzahl</label>
+    <select><option>2 – 4 Personen</option><option>5 – 10 Personen</option><option>11 – 40 Personen (Bankettsaal)</option></select>
+    <div class="send" onclick="sendForm()">Anfrage senden</div>
+  </div>
+</div>
+</div>
+<script>
+  var C = {"codes": ["en", "hi", "es", "zh", "ko", "ja", "fr", "de"], "idx": {"en": 0, "hi": 1, "es": 2, "zh": 3, "ko": 4, "ja": 5, "fr": 6, "de": 7}, "T": {"en": "Saffron & Clay | Indian Curry House & Tandoor", "hi": "सैफ़रन एंड क्ले | इंडियन करी हाउस और तंदूर", "es": "Saffron & Clay | Curris Indios y Tandoor", "zh": "Saffron & Clay | 印度咖喱与泥炉烤肉", "ko": "사프란 앤 클레이 | 인도 커리 & 탄두리", "ja": "サフラン＆クレイ | インドカレー＆タンドール", "fr": "Saffron & Clay | Currys Indiens et Tandoor", "de": "Saffron & Clay | Indische Currys und Tandoor"}, "AL": {"en": "Thank you! Your request has been received. We will contact you shortly to confirm.", "hi": "धन्यवाद! आपका अनुरोध हमें मिल गया है। पुष्टि के लिए हम जल्द ही आपसे संपर्क करेंगे।", "es": "¡Gracias! Recibimos tu solicitud. Te contactaremos en breve para confirmar.", "zh": "感谢您的预订！我们已收到您的请求，将尽快与您联系确认。", "ko": "예약 문의가 접수되었습니다! 확인 후 연락드리겠습니다.", "ja": "ありがとうございます。ご予約リクエストを受け付けました。確認のため、折り返しご連絡いたします。", "fr": "Merci ! Nous avons bien reçu votre demande. Nous vous recontactons très vite pour la confirmer.", "de": "Vielen Dank! Ihre Anfrage ist eingegangen. Wir melden uns in Kürze zur Bestätigung."}, "AD": {"en": "1550 Sample Road, Edison, NJ 08817", "hi": "1550 Sample Road, Edison, NJ 08817", "es": "1550 Sample Road, Edison, NJ 08817", "zh": "1550 Sample Road, Edison, NJ 08817", "ko": "1550 Sample Road, Edison, NJ 08817", "ja": "1550 Sample Road, Edison, NJ 08817", "fr": "1550 Sample Road, Edison, NJ 08817", "de": "1550 Sample Road, Edison, NJ 08817"}};
+  var CUR = 0;
+  function $i(id) { return document.getElementById(id + (CUR ? '_' + CUR : '')); }
+  function openPop() { $i('pop').style.display = 'flex'; }
+  function closePop() { $i('pop').style.display = 'none'; }
+  function code() { return C.codes[CUR]; }
+  function sendForm() { alert(C.AL[code()]); closePop(); }
+  function showTab(n) {
+    $i('m1').style.display = (n === 1) ? 'block' : 'none';
+    $i('m2').style.display = (n === 2) ? 'block' : 'none';
+    $i('t1').className = (n === 1) ? 'tab on' : 'tab';
+    $i('t2').className = (n === 2) ? 'tab on' : 'tab';
+  }
+  function openNaver() {
+    window.open('https://map.naver.com/p/search/' + encodeURIComponent(C.AD[code()]), '_blank');
+  }
+  function openMap() {
+    window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.AD[code()]), '_blank');
+  }
+  function closeMenus() {
+    var o = document.querySelectorAll('.lang.open');
+    for (var i = 0; i < o.length; i++) { o[i].classList.remove('open'); }
+  }
+  function langMenu(e, el) {
+    e.stopPropagation();
+    var p = el.parentNode, was = p.classList.contains('open');
+    closeMenus();
+    if (!was) { p.classList.add('open'); }
+  }
+  document.addEventListener('click', closeMenus);
+  function setLang(c) {
+    if (!(c in C.idx)) { c = C.codes[0]; }
+    CUR = C.idx[c];
+    var els = document.querySelectorAll('.L');
+    for (var i = 0; i < els.length; i++) { els[i].hidden = (els[i].getAttribute('data-l') !== c); }
+    document.documentElement.lang = c;
+    document.title = C.T[c];
+  }
+  function pickLang(c) {
+    var y = window.scrollY;
+    closeMenus();
+    setLang(c);
+    window.scrollTo(0, y);
+    try { localStorage.setItem('site-lang', c); } catch (e) {}
+  }
+  function detect() {
+    var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < ls.length; i++) {
+      var l = String(ls[i]).toLowerCase(), p = l.split('-')[0];
+      if (p === 'zh') {
+        var trad = /hant|tw|hk|mo/.test(l);
+        var pref = trad ? ['zh-Hant', 'zh'] : ['zh', 'zh-Hant'];
+        for (var k = 0; k < 2; k++) { if (pref[k] in C.idx) { return pref[k]; } }
+      } else {
+        for (var j = 0; j < C.codes.length; j++) { if (C.codes[j].split('-')[0] === p) { return C.codes[j]; } }
+      }
+    }
+    return C.codes[0];
+  }
+  (function () {
+    var s = null;
+    try { s = localStorage.getItem('site-lang'); } catch (e) {}
+    setLang(s && (s in C.idx) ? s : detect());
+  })();
+</script>
+</body>
+</html>

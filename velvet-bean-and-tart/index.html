@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velvet Bean & Tart | Specialty Coffee & Dessert Bar</title>
+<meta name="description" content="Single-origin espresso, ceremonial matcha and French pastries baked daily in Portland, Oregon.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/libre-baskerville@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/libre-baskerville@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/work-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/work-sans@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kr@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-jp@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-jp@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-jp@5/700.css">
+<style>
+  :root{--dark:#2E2230;--card:#3C2E3F;--accent:#B5677D;--light:#F1D1C6;--bg:#FBF7F4;--tabon:#4A3550;--line:#DFD7C8;--soft:#EFECE6}
+  *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+  body{background:var(--bg);color:#232220;line-height:1.6}
+  header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:15px 5%;background:var(--bg);border-bottom:1px solid var(--line)}
+  .nav{display:flex;gap:22px;align-items:center}
+  .nav a{text-decoration:none;color:#232220;font-size:0.95rem;font-weight:bold}
+  .btn-dark{background:var(--dark);color:#fff;padding:10px 18px;border-radius:4px;font-weight:bold;cursor:pointer;display:inline-block;white-space:nowrap}
+  .hero{min-height:75vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 20px 80px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(rgba(20,16,12,0.30),rgba(20,16,12,0.60)),url('https://images.pexels.com/photos/30948318/pexels-photo-30948318.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover no-repeat,var(--dark)}
+  .hero h1{font-size:2.3rem;line-height:1.3;margin:14px 0 18px}
+  .hero p{color:#ECE7DF;margin-bottom:30px;font-size:1.05rem}
+  .hero h1,.hero p,.hero span{text-shadow:0 2px 10px rgba(0,0,0,0.55)}
+  .hero-in{position:relative;z-index:2}
+  .slides{position:absolute;inset:0;z-index:1}
+  .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:heroFade 18s infinite}
+  .slide::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(20,16,12,0.30),rgba(20,16,12,0.60))}
+  .slide:nth-child(1){background-image:url('https://images.pexels.com/photos/30948318/pexels-photo-30948318.jpeg?auto=compress&cs=tinysrgb&w=1920');animation-delay:0s}
+  .slide:nth-child(2){background-image:url('https://images.pexels.com/photos/459489/pexels-photo-459489.jpeg?auto=compress&cs=tinysrgb&w=1920');animation-delay:6s}
+  .slide:nth-child(3){background-image:url('https://images.pexels.com/photos/4748367/pexels-photo-4748367.jpeg?auto=compress&cs=tinysrgb&w=1920');animation-delay:12s}
+  @keyframes heroFade{0%{opacity:0;transform:scale(1)}5%{opacity:1}33%{opacity:1}38%{opacity:0;transform:scale(1.08)}100%{opacity:0;transform:scale(1.08)}}
+  @media(prefers-reduced-motion:reduce){.slide{animation:none}.slide:nth-child(1){opacity:1}}
+  .btn-gold{background:var(--accent);color:#fff;padding:14px 28px;border-radius:4px;font-size:1rem;font-weight:bold;cursor:pointer;display:inline-block}
+  .btn-line{border:1px solid #fff;color:#fff;text-decoration:none;padding:14px 28px;border-radius:4px;font-size:1rem;display:inline-block}
+  .wrap{max-width:880px;margin:0 auto;padding:75px 20px}
+  .title{text-align:center;margin-bottom:32px}
+  .title span{color:var(--accent);font-size:0.85rem;font-weight:bold;letter-spacing:1.5px}
+  .title h2{font-size:1.9rem;color:var(--dark);margin-top:5px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+  .card-dark{background:var(--card);color:#fff;padding:36px 24px;border-radius:8px;text-align:center}
+  .badge{display:inline-block;background:var(--accent);color:#fff;padding:5px 14px;border-radius:4px;font-size:0.85rem;font-weight:bold;margin-bottom:14px;letter-spacing:0.5px}
+  .white-bg{background:#fff;border-top:1px solid #E5DEC9;border-bottom:1px solid #E5DEC9}
+  .tab-hint{text-align:center;font-size:0.85rem;color:#9A948A;margin-bottom:10px}
+  .tabs{display:flex;width:max-content;max-width:100%;margin:0 auto 28px;background:var(--soft);padding:6px;border-radius:999px;gap:4px}
+  .tab{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border:none;background:transparent;color:#5A544B;border-radius:999px;font-weight:bold;cursor:pointer;white-space:nowrap;user-select:none;transition:background .2s,color .2s}
+  .tab:hover:not(.on){background:#E2DBCD;color:#232220}
+  .tab.on{background:var(--tabon);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.18)}
+  .tab-ico{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  @media(max-width:480px){.tabs{padding:5px;gap:2px}.tab{padding:9px 11px;font-size:0.82rem}}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--soft);gap:15px}
+  .row>div:not(.price):not(.thumb){flex:1}
+  .row b{font-size:1.05rem}
+  .row .sub{font-family:var(--fs);font-weight:400;color:var(--accent);font-size:0.85rem;margin-left:6px;font-style:italic}
+  .row p{font-size:0.9rem;color:#666}
+  .price{font-weight:bold;color:var(--accent);white-space:nowrap;font-size:1.1rem;text-align:right}
+  .price small{display:block;font-size:0.72rem;color:#9A948A;font-weight:normal;font-family:var(--fb)}
+  .thumb{width:120px;height:90px;object-fit:cover;border-radius:6px;flex-shrink:0;background:var(--soft)}
+  .thumb.combo{position:relative;overflow:hidden}
+  .thumb.combo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .thumb.combo img.right{clip-path:polygon(58% 0,100% 0,100% 100%,42% 100%);transition:clip-path .35s ease}
+  .thumb.combo::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 49.3%,#fff 49.6%,#fff 50.4%,transparent 50.7%);transition:opacity .25s}
+  .thumb.combo:hover::after{opacity:0}
+  .combo .zone{position:absolute;top:0;bottom:0;width:50%;z-index:3;cursor:pointer}
+  .combo .zl{left:0}.combo .zr{right:0}
+  .combo .zl:hover~img.right{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}
+  .combo .zr:hover~img.right{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  #m1 .thumb{position:relative;transform-origin:left center;transition:transform .3s ease,box-shadow .3s ease}
+  #m1 .thumb:hover{transform:scale(1.6);z-index:20;box-shadow:0 10px 28px rgba(0,0,0,0.28)}
+  .space-bg{background:var(--dark);color:#fff}
+  .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;text-align:center}
+  .box{border:1px solid rgba(255,255,255,0.25);padding:20px 14px;border-radius:6px}
+  .picto{width:46px;height:46px;display:block;margin:0 auto 12px;fill:none;stroke:var(--light);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .loc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px;display:grid;grid-template-columns:1.3fr 1fr;gap:20px}
+  .loc p{margin-bottom:8px}
+  .link-btn{display:block;text-align:center;padding:12px;border-radius:6px;text-decoration:none;font-weight:bold;margin-bottom:8px;cursor:pointer}
+  .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);z-index:999;align-items:center;justify-content:center}
+  .modal-in{background:var(--bg);width:90%;max-width:380px;padding:26px;border-radius:8px;border:2px solid var(--accent);position:relative}
+  .modal-in input,.modal-in select{width:100%;padding:10px;margin:6px 0 14px;border:1px solid #CCC;border-radius:4px;font-family:inherit}
+  h1,h2,h3,h4,.row b,.price{font-family:var(--fh)}
+  .logo{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--dark);border:2px solid var(--dark);padding:7px 14px 6px;box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4px rgba(0,0,0,0.3);line-height:1}
+  .logo .en{font-family:var(--fh);font-weight:700;font-size:1.15rem;letter-spacing:4px}
+  .logo .ko{font-family:var(--fs);font-size:0.7rem;letter-spacing:3px;margin-top:4px;color:#5A544B}
+  .credit{text-align:center;font-size:0.72rem;color:#8A847A;padding:22px 20px 30px;line-height:1.7}
+  .credit a{color:#8A847A}
+  .actionbar{display:none}
+  @media(max-width:768px){.grid2,.loc{grid-template-columns:1fr}.nav a{display:none}.thumb{width:84px;height:66px}.hero h1{font-size:1.8rem}.hero br{display:none}
+    .actionbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:150;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,0.08);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px}
+    .actionbar a,.actionbar span{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 4px;border-radius:6px;font-weight:bold;font-size:0.88rem;text-decoration:none;cursor:pointer}
+    .actionbar .ab-line{border:1px solid var(--line);color:var(--dark);background:#fff}
+    .actionbar .ab-main{background:var(--accent);color:#fff}
+    body{padding-bottom:70px}}
+  @media(max-width:480px){.row{gap:12px}.row .sub{display:block;margin:2px 0 0}.price{font-size:1rem}.price small{white-space:normal;max-width:64px;margin-left:auto;line-height:1.3;margin-top:2px}.logo .en{font-size:0.95rem;letter-spacing:3px}.logo{padding:6px 10px 5px}.btn-dark{padding:9px 12px;font-size:0.88rem}}
+
+  .L[hidden]{display:none!important}
+  .L[data-l="en"]{--fb:'Work Sans','Helvetica Neue',Arial,sans-serif;--fh:'Libre Baskerville',Georgia,serif;--fs:'Libre Baskerville',Georgia,serif;font-family:var(--fb)}
+  .L[data-l="es"]{--fb:'Work Sans','Helvetica Neue',Arial,sans-serif;--fh:'Libre Baskerville',Georgia,serif;--fs:'Libre Baskerville',Georgia,serif;font-family:var(--fb)}
+  .L[data-l="zh"]{--fb:'Work Sans','Noto Sans SC','Helvetica Neue',Arial,sans-serif;--fh:'Libre Baskerville','Noto Serif SC',Georgia,serif;--fs:'Libre Baskerville','Noto Serif SC',Georgia,serif;font-family:var(--fb)}
+  .L[data-l="zh"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="zh"] .hero br{display:inline}.L[data-l="zh"] .hero h1{font-size:1.5rem}.L[data-l="zh"] .hero p{font-size:0.92rem}}
+  .L[data-l="ko"]{--fb:'Work Sans','Noto Sans KR','Helvetica Neue',Arial,sans-serif;--fh:'Libre Baskerville','Noto Serif KR',Georgia,serif;--fs:'Libre Baskerville','Noto Serif KR',Georgia,serif;font-family:var(--fb)}
+  .L[data-l="ko"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="ko"] .hero br{display:inline}.L[data-l="ko"] .hero h1{font-size:1.5rem}.L[data-l="ko"] .hero p{font-size:0.92rem}}
+  .L[data-l="ja"]{--fb:'Work Sans','Noto Sans JP','Helvetica Neue',Arial,sans-serif;--fh:'Libre Baskerville','Noto Serif JP',Georgia,serif;--fs:'Libre Baskerville','Noto Serif JP',Georgia,serif;font-family:var(--fb)}
+  .L[data-l="ja"] .row .sub{font-style:normal;font-size:0.8rem}
+  @media(max-width:768px){.L[data-l="ja"] .hero br{display:inline}.L[data-l="ja"] .hero h1{font-size:1.5rem}.L[data-l="ja"] .hero p{font-size:0.92rem}}
+  .L[data-l="fr"]{--fb:'Work Sans','Helvetica Neue',Arial,sans-serif;--fh:'Libre Baskerville',Georgia,serif;--fs:'Libre Baskerville',Georgia,serif;font-family:var(--fb)}
+  .L[data-l="de"]{--fb:'Work Sans','Helvetica Neue',Arial,sans-serif;--fh:'Libre Baskerville',Georgia,serif;--fs:'Libre Baskerville',Georgia,serif;font-family:var(--fb)}
+  .lang{position:relative}
+  .lang-btn{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--dark);font-weight:bold;font-size:0.85rem;cursor:pointer;white-space:nowrap;user-select:none;transition:background .2s}
+  .lang-btn:hover,.lang.open .lang-btn{background:var(--soft)}
+  .lang-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;flex-shrink:0}
+  .lang-btn .car{font-size:0.65rem;opacity:.6}
+  .lang-btn .lc{display:none}
+  .lang-menu{display:none;position:absolute;right:0;top:calc(100% + 8px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.16);padding:6px;min-width:170px;z-index:300;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+  .lang.open .lang-menu{display:block}
+  .lang-menu a{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:9px;color:#2A2622;font-size:0.92rem;cursor:pointer;white-space:nowrap;text-decoration:none}
+  .lang-menu a:hover{background:var(--soft)}
+  .lang-menu a.on{font-weight:bold;background:var(--soft)}
+  .lang-menu a.on::after{content:"✓";color:var(--accent)}
+  @media(max-width:480px){.nav{gap:6px}.lang-btn{padding:7px 9px;font-size:0.76rem}.lang-btn svg{display:none}.lang-btn .ln{display:none}.lang-btn .lc{display:inline}}
+  @media(max-width:480px){.logo{flex-shrink:1;min-width:0}.logo .en{white-space:nowrap;font-size:0.82rem;letter-spacing:1.5px}.logo .ko{white-space:nowrap;font-size:0.56rem;letter-spacing:1px}header{gap:8px}.nav .btn-dark{white-space:nowrap}}
+  @media(max-width:360px){.logo .ko{display:none}}
+  @media(max-width:480px){.tabs{border-radius:22px}.tab{flex:1;justify-content:center;white-space:normal;text-align:center;line-height:1.25;border-radius:18px;padding:8px 10px}.tab-ico{display:none}}
+
+</style>
+</head>
+<body>
+<div class="L" data-l="en">
+<header>
+  <a href="#" class="logo"><span class="en">VELVET BEAN</span><span class="ko">&amp; TART · COFFEE BAR</span></a>
+  <div class="nav">
+    <a href="#story">Our Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#space">The Space</a>
+    <a href="#location">Visit</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">English</span><span class="lc">EN</span><span class="car">▼</span></span><div class="lang-menu"><a class="on" lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Reserve</span>
+  </div>
+</header>
+<div class="hero">
+  <div class="slides"><div class="slide"></div><div class="slide"></div><div class="slide"></div></div>
+  <div class="hero-in" style="max-width:680px">
+    <span style="color:var(--light);font-size:0.85rem;letter-spacing:2px">SPECIALTY COFFEE · PATISSERIE · DESSERT BAR</span>
+    <h1>Slow coffee, sweet things <br>and a seat by the window</h1>
+    <p>Single-origin espresso, hand-whisked matcha and glossy fruit tarts <br>made fresh each morning in our open pastry kitchen.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <span class="btn-gold" onclick="openPop()">Reserve a Table</span>
+      <a href="#menu" class="btn-line">View the Menu</a>
+    </div>
+  </div>
+</div>
+<div id="story" class="wrap">
+  <div class="grid2">
+    <div class="card-dark">
+      <span class="badge">BAKED FRESH EVERY MORNING</span>
+      <h3 style="color:var(--light);margin-bottom:10px">Every pastry is laminated, glazed and finished by hand</h3>
+      <p style="font-size:0.92rem;color:#DDD">We roast in small batches with a local roaster, steam milk to silky perfection and pair every drink with something made by our pastry chef that morning.</p>
+    </div>
+    <div>
+      <h3 style="font-size:1.5rem;margin-bottom:12px;line-height:1.4">A little luxury <br>in your everyday</h3>
+      <p style="color:#555;margin-bottom:10px">Velvet Bean &amp; Tart was opened by a barista and a pastry chef who believed a great cup of coffee deserves an equally great dessert beside it.</p>
+      <p style="color:#555">Settle in with your laptop on a quiet morning, meet a friend for an afternoon treat, or pick up a whole tart for a celebration.</p>
+    </div>
+  </div>
+</div>
+<div id="menu" class="white-bg">
+  <div class="wrap">
+    <div class="title"><span>SIGNATURE MENU</span><h2>The Menu</h2></div>
+    <p class="tab-hint">Tap a category to explore the menu</p>
+    <div class="tabs">
+      <span id="t1" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>Signature Drinks</span>
+      <span id="t2" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M5 20v-7h14v7"/><path d="M5 15.5c1.5 1 2.5 1 3.5 0s2.5-1 3.5 0 2.5 1 3.5 0 2-1 3.5 0"/><path d="M12 13V9"/><path d="M12 6.5c-.8-1 0-2 0-3 .8 1 .8 2 0 3z"/></svg>Artisan Pastries &amp; Desserts</span>
+    </div>
+    <div id="m1">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/459489/pexels-photo-459489.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Latte with latte art" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Velvet Honey Latte</b><span class="sub">House Signature</span><p>Double espresso, local wildflower honey and silky steamed milk with a pinch of sea salt</p></div><div class="price">$6.50</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/17366787/pexels-photo-17366787.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Matcha latte" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Ceremonial Matcha Latte</b><span class="sub">Hand-Whisked</span><p>Uji ceremonial-grade matcha whisked to order with your choice of milk</p></div><div class="price">$7</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/35028555/pexels-photo-35028555.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Iced latte" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Brown Sugar Oat Iced Latte</b><span class="sub">Over Ice</span><p>Espresso shaken with brown sugar syrup and topped with creamy oat milk</p></div><div class="price">$6.75</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/32972513/pexels-photo-32972513.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Affogato" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/32609373/pexels-photo-32609373.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Macarons" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Affogato &amp; Macaron Pairing</b><span class="sub">Sweet Duo</span><p>Vanilla bean gelato drowned in hot espresso, served with three seasonal macarons</p></div><div class="price">$12<small>for one</small></div></div>
+    </div>
+    <div id="m2" style="display:none">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/38673820/pexels-photo-38673820.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Berry tart" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Seasonal Berry Tart</b><span class="sub">Pastry Chef’s Pick</span><p>Vanilla bean crème pâtissière in a buttery tart shell, crowned with fresh berries</p></div><div class="price">$8.50</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/13425794/pexels-photo-13425794.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Croissants" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Butter Croissant</b><span class="sub">Laminated Daily</span><p>Flaky, golden and made with French-style cultured butter over three days</p></div><div class="price">$4.75</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37678304/pexels-photo-37678304.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Cheesecake slice" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Berry Cheesecake</b><span class="sub">Creamy Classic</span><p>Silky New York-style cheesecake topped with mixed berry compote</p></div><div class="price">$8</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10249461/pexels-photo-10249461.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Chocolate cake slices" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Dark Chocolate Gâteau</b><span class="sub">Rich &amp; Decadent</span><p>Layers of chocolate sponge and 70% ganache with a cocoa nib crunch</p></div><div class="price">$8.50</div></div>
+    </div>
+  </div>
+</div>
+<div id="space" class="space-bg">
+  <div class="wrap">
+    <div class="title"><span>OUR SPACE</span><h2 style="color:#fff">Your Cozy Corner in the City</h2></div>
+    <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19a26 26 0 0 1 36 0"/><path d="M12 25a17 17 0 0 1 24 0"/><path d="M18 31a8.5 8.5 0 0 1 12 0"/><circle cx="24" cy="37" r="2"/></svg><h4 style="color:var(--light);margin-bottom:6px">Free Wi-Fi</h4><p style="font-size:0.88rem;color:#DDD">Plenty of outlets and laptop-friendly tables</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Step-Free Access</h4><p style="font-size:0.88rem;color:#DDD">Wheelchair and stroller friendly</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Private Tastings</h4><p style="font-size:0.88rem;color:#DDD">Dessert and coffee parties for up to 16</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 18h26v10a10 10 0 0 1-10 10h-6A10 10 0 0 1 7 28z"/><path d="M33 21h3a5 5 0 0 1 0 10h-3"/><path d="M15 6c-2 3 2 5 0 8"/><path d="M22 6c-2 3 2 5 0 8"/><path d="M29 6c-2 3 2 5 0 8"/></svg><h4 style="color:var(--light);margin-bottom:6px">Whole Cakes to Order</h4><p style="font-size:0.88rem;color:#DDD">Celebration tarts and cakes with 48 hours notice</p></div>
+    </div>
+  </div>
+</div>
+<div id="location" class="wrap">
+  <div class="loc">
+    <div>
+      <h3 style="margin-bottom:14px">Hours &amp; Location</h3>
+      <p><b>Address:</b> 415 Sample Avenue, Portland, OR 97209</p>
+      <p><b>Weekdays:</b> Mon–Fri, 7:00 AM – 7:00 PM</p>
+      <p><b>Weekends:</b> Sat–Sun, 8:00 AM – 8:00 PM</p>
+      <p><b>Pastry Case:</b> Fresh bakes out at 7 AM and 12 PM</p>
+      <p><b>Phone:</b> (503) 555-0131</p>
+    </div>
+    <div>
+      <a href="tel:+15035550131" class="link-btn" style="background:var(--dark);color:#fff">📞 Call (503) 555-0131</a>
+      <span class="link-btn" style="background:#4285F4;color:#fff" onclick="openMap()">Get Directions on Google Maps</span>
+      <span class="link-btn" style="background:var(--accent);color:#fff" onclick="openPop()">Private Tasting &amp; Cake Order Inquiry</span>
+    </div>
+  </div>
+</div>
+<div class="credit">Sample website design. The restaurant, address and phone number shown are fictional, and photos are for illustration only.<br>Food photography from <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (free license): <a href="https://www.pexels.com/photo/30948318/" target="_blank" rel="noopener">cafe interior</a> · <a href="https://www.pexels.com/photo/459489/" target="_blank" rel="noopener">latte</a> · <a href="https://www.pexels.com/photo/4748367/" target="_blank" rel="noopener">fruit tart</a> · <a href="https://www.pexels.com/photo/17366787/" target="_blank" rel="noopener">matcha latte</a> · <a href="https://www.pexels.com/photo/35028555/" target="_blank" rel="noopener">iced latte</a> · <a href="https://www.pexels.com/photo/32972513/" target="_blank" rel="noopener">affogato</a> · <a href="https://www.pexels.com/photo/32609373/" target="_blank" rel="noopener">macarons</a> · <a href="https://www.pexels.com/photo/38673820/" target="_blank" rel="noopener">berry tart</a> · <a href="https://www.pexels.com/photo/13425794/" target="_blank" rel="noopener">croissants</a> · <a href="https://www.pexels.com/photo/37678304/" target="_blank" rel="noopener">cheesecake</a> · <a href="https://www.pexels.com/photo/10249461/" target="_blank" rel="noopener">chocolate cake</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+15035550131">📞 Call</a>
+  <span class="ab-line" onclick="openMap()">📍 Directions</span>
+  <span class="ab-main" onclick="openPop()">Reserve</span>
+</div>
+<div id="pop" class="modal">
+  <div class="modal-in">
+    <span onclick="closePop()" style="position:absolute;top:10px;right:14px;font-size:1.5rem;cursor:pointer">&times;</span>
+    <h3 style="margin-bottom:6px">Reserve a Table</h3>
+    <p style="font-size:0.85rem;color:#666;margin-bottom:14px">Planning a dessert date, a baby shower or a small celebration? Let us know and we will save you the best seats.</p>
+    <label style="font-size:0.85rem;font-weight:bold">Name &amp; Phone</label>
+    <input type="text" placeholder="e.g. Jane Smith / (503) 555-0166">
+    <label style="font-size:0.85rem;font-weight:bold">Preferred Date &amp; Time</label>
+    <input type="text" placeholder="e.g. Sunday, 2:00 PM">
+    <label style="font-size:0.85rem;font-weight:bold">Party Size</label>
+    <select><option>1 – 4 guests</option><option>5 – 8 guests</option><option>9 – 16 guests (private tasting)</option></select>
+    <div class="btn-gold" style="width:100%;text-align:center" onclick="sendForm()">Send Request</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="es" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">VELVET BEAN</span><span class="ko">&amp; TART · COFFEE BAR</span></a>
+  <div class="nav">
+    <a href="#story_1">Nuestra Historia</a>
+    <a href="#menu_1">Menú</a>
+    <a href="#space_1">El Lugar</a>
+    <a href="#location_1">Visítanos</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Español</span><span class="lc">ES</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a class="on" lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Reservar</span>
+  </div>
+</header>
+<div class="hero">
+  <div class="slides"><div class="slide"></div><div class="slide"></div><div class="slide"></div></div>
+  <div class="hero-in" style="max-width:680px">
+    <span style="color:var(--light);font-size:0.85rem;letter-spacing:2px">CAFÉ DE ESPECIALIDAD · PASTELERÍA · BAR DE POSTRES</span>
+    <h1>Café sin prisa, cosas dulces <br>y un asiento junto a la ventana</h1>
+    <p>Espresso de origen único, matcha batido a mano y tartas de fruta brillantes <br>hechas cada mañana en nuestra cocina de pastelería abierta.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <span class="btn-gold" onclick="openPop()">Reservar Mesa</span>
+      <a href="#menu_1" class="btn-line">Ver el Menú</a>
+    </div>
+  </div>
+</div>
+<div id="story_1" class="wrap">
+  <div class="grid2">
+    <div class="card-dark">
+      <span class="badge">HORNEADO CADA MAÑANA</span>
+      <h3 style="color:var(--light);margin-bottom:10px">Cada pieza se lamina, glasea y termina a mano</h3>
+      <p style="font-size:0.92rem;color:#DDD">Tostamos en pequeños lotes con un tostador local, texturizamos la leche a la perfección y acompañamos cada bebida con algo hecho esa mañana por nuestra pastelera.</p>
+    </div>
+    <div>
+      <h3 style="font-size:1.5rem;margin-bottom:12px;line-height:1.4">Un pequeño lujo <br>en tu día a día</h3>
+      <p style="color:#555;margin-bottom:10px">Velvet Bean &amp; Tart lo abrieron un barista y una pastelera convencidos de que un gran café merece un postre igual de bueno a su lado.</p>
+      <p style="color:#555">Ven con tu laptop en una mañana tranquila, queda con una amiga para la merienda o llévate una tarta entera para celebrar.</p>
+    </div>
+  </div>
+</div>
+<div id="menu_1" class="white-bg">
+  <div class="wrap">
+    <div class="title"><span>NUESTRO MENÚ</span><h2>El Menú</h2></div>
+    <p class="tab-hint">Toca una categoría para ver el menú</p>
+    <div class="tabs">
+      <span id="t1_1" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>Bebidas de la Casa</span>
+      <span id="t2_1" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M5 20v-7h14v7"/><path d="M5 15.5c1.5 1 2.5 1 3.5 0s2.5-1 3.5 0 2.5 1 3.5 0 2-1 3.5 0"/><path d="M12 13V9"/><path d="M12 6.5c-.8-1 0-2 0-3 .8 1 .8 2 0 3z"/></svg>Repostería y Postres Artesanales</span>
+    </div>
+    <div id="m1_1">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/459489/pexels-photo-459489.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Latte with latte art" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Latte Velvet de Miel</b><span class="sub">Firma de la Casa</span><p>Doble espresso, miel local de flores silvestres y leche cremosa con una pizca de sal de mar</p></div><div class="price">$6.50</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/17366787/pexels-photo-17366787.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Matcha latte" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Matcha Latte Ceremonial</b><span class="sub">Batido a Mano</span><p>Matcha ceremonial de Uji batido al momento con la leche que prefieras</p></div><div class="price">$7</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/35028555/pexels-photo-35028555.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Iced latte" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Latte Helado de Avena y Azúcar Morena</b><span class="sub">Con Hielo</span><p>Espresso agitado con jarabe de azúcar morena y cubierto de leche de avena cremosa</p></div><div class="price">$6.75</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/32972513/pexels-photo-32972513.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Affogato" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/32609373/pexels-photo-32609373.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Macarons" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Affogato con Macarons</b><span class="sub">Dúo Dulce</span><p>Gelato de vainilla bañado en espresso caliente, con tres macarons de temporada</p></div><div class="price">$12<small>individual</small></div></div>
+    </div>
+    <div id="m2_1" style="display:none">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/38673820/pexels-photo-38673820.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Berry tart" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Tarta de Frutos Rojos</b><span class="sub">Favorita de la Pastelera</span><p>Crema pastelera de vainilla en masa de mantequilla, coronada con frutos rojos frescos</p></div><div class="price">$8.50</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/13425794/pexels-photo-13425794.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Croissants" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Croissant de Mantequilla</b><span class="sub">Laminado Diario</span><p>Hojaldrado, dorado y hecho con mantequilla cultivada estilo francés durante tres días</p></div><div class="price">$4.75</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37678304/pexels-photo-37678304.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Cheesecake slice" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Cheesecake de Frutos Rojos</b><span class="sub">Clásico Cremoso</span><p>Cheesecake estilo Nueva York con compota de frutos rojos</p></div><div class="price">$8</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10249461/pexels-photo-10249461.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Chocolate cake slices" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Gâteau de Chocolate Amargo</b><span class="sub">Intenso</span><p>Capas de bizcocho de chocolate y ganache al 70 % con crocante de cacao</p></div><div class="price">$8.50</div></div>
+    </div>
+  </div>
+</div>
+<div id="space_1" class="space-bg">
+  <div class="wrap">
+    <div class="title"><span>EL LUGAR</span><h2 style="color:#fff">Tu Rincón Acogedor en la Ciudad</h2></div>
+    <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19a26 26 0 0 1 36 0"/><path d="M12 25a17 17 0 0 1 24 0"/><path d="M18 31a8.5 8.5 0 0 1 12 0"/><circle cx="24" cy="37" r="2"/></svg><h4 style="color:var(--light);margin-bottom:6px">Wi-Fi Gratis</h4><p style="font-size:0.88rem;color:#DDD">Muchos enchufes y mesas ideales para laptop</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Acceso sin Escalones</h4><p style="font-size:0.88rem;color:#DDD">Apto para sillas de ruedas y carriolas</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Degustaciones Privadas</h4><p style="font-size:0.88rem;color:#DDD">Fiestas de café y postres para hasta 16</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 18h26v10a10 10 0 0 1-10 10h-6A10 10 0 0 1 7 28z"/><path d="M33 21h3a5 5 0 0 1 0 10h-3"/><path d="M15 6c-2 3 2 5 0 8"/><path d="M22 6c-2 3 2 5 0 8"/><path d="M29 6c-2 3 2 5 0 8"/></svg><h4 style="color:var(--light);margin-bottom:6px">Pasteles por Encargo</h4><p style="font-size:0.88rem;color:#DDD">Tartas y pasteles de celebración con 48 horas de aviso</p></div>
+    </div>
+  </div>
+</div>
+<div id="location_1" class="wrap">
+  <div class="loc">
+    <div>
+      <h3 style="margin-bottom:14px">Horario y Ubicación</h3>
+      <p><b>Dirección:</b> 415 Sample Avenue, Portland, OR 97209</p>
+      <p><b>Entre semana:</b> lun–vie, 7:00 – 19:00</p>
+      <p><b>Fin de semana:</b> sáb–dom, 8:00 – 20:00</p>
+      <p><b>Vitrina:</b> Horneados frescos a las 7:00 y a las 12:00</p>
+      <p><b>Teléfono:</b> (503) 555-0131</p>
+    </div>
+    <div>
+      <a href="tel:+15035550131" class="link-btn" style="background:var(--dark);color:#fff">📞 Llamar al (503) 555-0131</a>
+      <span class="link-btn" style="background:#4285F4;color:#fff" onclick="openMap()">Cómo llegar con Google Maps</span>
+      <span class="link-btn" style="background:var(--accent);color:#fff" onclick="openPop()">Degustaciones Privadas y Pedidos de Pasteles</span>
+    </div>
+  </div>
+</div>
+<div class="credit">Sitio web de muestra. El restaurante, la dirección y el teléfono son ficticios; las fotos son solo ilustrativas.<br>Fotos de <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (licencia gratuita): <a href="https://www.pexels.com/photo/30948318/" target="_blank" rel="noopener">cafe interior</a> · <a href="https://www.pexels.com/photo/459489/" target="_blank" rel="noopener">latte</a> · <a href="https://www.pexels.com/photo/4748367/" target="_blank" rel="noopener">fruit tart</a> · <a href="https://www.pexels.com/photo/17366787/" target="_blank" rel="noopener">matcha latte</a> · <a href="https://www.pexels.com/photo/35028555/" target="_blank" rel="noopener">iced latte</a> · <a href="https://www.pexels.com/photo/32972513/" target="_blank" rel="noopener">affogato</a> · <a href="https://www.pexels.com/photo/32609373/" target="_blank" rel="noopener">macarons</a> · <a href="https://www.pexels.com/photo/38673820/" target="_blank" rel="noopener">berry tart</a> · <a href="https://www.pexels.com/photo/13425794/" target="_blank" rel="noopener">croissants</a> · <a href="https://www.pexels.com/photo/37678304/" target="_blank" rel="noopener">cheesecake</a> · <a href="https://www.pexels.com/photo/10249461/" target="_blank" rel="noopener">chocolate cake</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+15035550131">📞 Llamar</a>
+  <span class="ab-line" onclick="openMap()">📍 Ubicación</span>
+  <span class="ab-main" onclick="openPop()">Reservar</span>
+</div>
+<div id="pop_1" class="modal">
+  <div class="modal-in">
+    <span onclick="closePop()" style="position:absolute;top:10px;right:14px;font-size:1.5rem;cursor:pointer">&times;</span>
+    <h3 style="margin-bottom:6px">Reservar Mesa</h3>
+    <p style="font-size:0.85rem;color:#666;margin-bottom:14px">¿Una cita dulce, un baby shower o una pequeña celebración? Avísanos y te guardamos los mejores lugares.</p>
+    <label style="font-size:0.85rem;font-weight:bold">Nombre y teléfono</label>
+    <input type="text" placeholder="ej. María López / (503) 555-0166">
+    <label style="font-size:0.85rem;font-weight:bold">Fecha y hora</label>
+    <input type="text" placeholder="ej. domingo, 14:00">
+    <label style="font-size:0.85rem;font-weight:bold">Número de personas</label>
+    <select><option>1 – 4 personas</option><option>5 – 8 personas</option><option>9 – 16 personas (degustación privada)</option></select>
+    <div class="btn-gold" style="width:100%;text-align:center" onclick="sendForm()">Enviar solicitud</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="zh" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">VELVET BEAN</span><span class="ko">&amp; TART · COFFEE BAR</span></a>
+  <div class="nav">
+    <a href="#story_2">品牌故事</a>
+    <a href="#menu_2">菜单</a>
+    <a href="#space_2">用餐环境</a>
+    <a href="#location_2">到店指南</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">简体中文</span><span class="lc">中文</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a class="on" lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">预订</span>
+  </div>
+</header>
+<div class="hero">
+  <div class="slides"><div class="slide"></div><div class="slide"></div><div class="slide"></div></div>
+  <div class="hero-in" style="max-width:680px">
+    <span style="color:var(--light);font-size:0.85rem;letter-spacing:2px">精品咖啡 · 法式甜点 · 甜品吧</span>
+    <h1>慢慢喝咖啡，吃点甜的，<br>坐在窗边</h1>
+    <p>单一产地浓缩、手刷抹茶与亮泽水果挞，<br>每天早上在开放式甜点厨房新鲜制作。</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <span class="btn-gold" onclick="openPop()">在线订座</span>
+      <a href="#menu_2" class="btn-line">查看菜单</a>
+    </div>
+  </div>
+</div>
+<div id="story_2" class="wrap">
+  <div class="grid2">
+    <div class="card-dark">
+      <span class="badge">每天早上新鲜出炉</span>
+      <h3 style="color:var(--light);margin-bottom:10px">每一款甜点都手工开酥、上光、装饰</h3>
+      <p style="font-size:0.92rem;color:#DDD">与本地烘豆师小批量烘焙，奶泡打得丝滑细腻，每杯饮品都可搭配甜点师当天早上做的点心。</p>
+    </div>
+    <div>
+      <h3 style="font-size:1.5rem;margin-bottom:12px;line-height:1.4">日常里的<br>一点小奢侈</h3>
+      <p style="color:#555;margin-bottom:10px">Velvet Bean &amp; Tart 由一位咖啡师和一位甜点师创立，他们相信一杯好咖啡，值得一份同样出色的甜点相伴。</p>
+      <p style="color:#555">安静的早晨带上电脑，下午约朋友吃点心，或订一整个挞来庆祝。</p>
+    </div>
+  </div>
+</div>
+<div id="menu_2" class="white-bg">
+  <div class="wrap">
+    <div class="title"><span>招牌菜单</span><h2>菜单</h2></div>
+    <p class="tab-hint">点击分类查看菜单</p>
+    <div class="tabs">
+      <span id="t1_2" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>招牌饮品</span>
+      <span id="t2_2" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M5 20v-7h14v7"/><path d="M5 15.5c1.5 1 2.5 1 3.5 0s2.5-1 3.5 0 2.5 1 3.5 0 2-1 3.5 0"/><path d="M12 13V9"/><path d="M12 6.5c-.8-1 0-2 0-3 .8 1 .8 2 0 3z"/></svg>手工甜点与糕点</span>
+    </div>
+    <div id="m1_2">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/459489/pexels-photo-459489.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Latte with latte art" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>丝绒蜂蜜拿铁</b><span class="sub">店内招牌</span><p>双份浓缩、本地野花蜜与丝滑热牛奶，撒少许海盐</p></div><div class="price">$6.50</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/17366787/pexels-photo-17366787.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Matcha latte" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>礼仪级抹茶拿铁</b><span class="sub">现点手刷</span><p>宇治礼仪级抹茶现刷，可选喜欢的奶</p></div><div class="price">$7</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/35028555/pexels-photo-35028555.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Iced latte" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>黑糖燕麦冰拿铁</b><span class="sub">加冰</span><p>浓缩咖啡与黑糖糖浆摇匀，再铺上绵密燕麦奶</p></div><div class="price">$6.75</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/32972513/pexels-photo-32972513.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Affogato" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/32609373/pexels-photo-32609373.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Macarons" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>阿芙佳朵配马卡龙</b><span class="sub">甜蜜组合</span><p>香草冰淇淋淋上热浓缩，配三枚季节马卡龙</p></div><div class="price">$12<small>单人份</small></div></div>
+    </div>
+    <div id="m2_2" style="display:none">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/38673820/pexels-photo-38673820.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Berry tart" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>季节莓果挞</b><span class="sub">甜点师推荐</span><p>黄油挞皮填入香草卡仕达，铺满新鲜莓果</p></div><div class="price">$8.50</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/13425794/pexels-photo-13425794.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Croissants" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>黄油可颂</b><span class="sub">每日现做</span><p>使用法式发酵黄油，历时三天开酥，酥脆金黄</p></div><div class="price">$4.75</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37678304/pexels-photo-37678304.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Cheesecake slice" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>莓果芝士蛋糕</b><span class="sub">经典绵滑</span><p>纽约式芝士蛋糕，淋上综合莓果酱</p></div><div class="price">$8</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10249461/pexels-photo-10249461.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Chocolate cake slices" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>黑巧克力蛋糕</b><span class="sub">浓郁醇厚</span><p>巧克力海绵蛋糕与70%甘纳许层层叠加，点缀可可碎粒</p></div><div class="price">$8.50</div></div>
+    </div>
+  </div>
+</div>
+<div id="space_2" class="space-bg">
+  <div class="wrap">
+    <div class="title"><span>用餐环境</span><h2 style="color:#fff">城市里的温馨角落</h2></div>
+    <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19a26 26 0 0 1 36 0"/><path d="M12 25a17 17 0 0 1 24 0"/><path d="M18 31a8.5 8.5 0 0 1 12 0"/><circle cx="24" cy="37" r="2"/></svg><h4 style="color:var(--light);margin-bottom:6px">免费 Wi-Fi</h4><p style="font-size:0.88rem;color:#DDD">插座充足，适合办公的桌位</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">无障碍通行</h4><p style="font-size:0.88rem;color:#DDD">轮椅与婴儿车均可通行</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">私人品鉴会</h4><p style="font-size:0.88rem;color:#DDD">咖啡甜点派对最多16位</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 18h26v10a10 10 0 0 1-10 10h-6A10 10 0 0 1 7 28z"/><path d="M33 21h3a5 5 0 0 1 0 10h-3"/><path d="M15 6c-2 3 2 5 0 8"/><path d="M22 6c-2 3 2 5 0 8"/><path d="M29 6c-2 3 2 5 0 8"/></svg><h4 style="color:var(--light);margin-bottom:6px">整模蛋糕预订</h4><p style="font-size:0.88rem;color:#DDD">庆祝挞与蛋糕请提前48小时预订</p></div>
+    </div>
+  </div>
+</div>
+<div id="location_2" class="wrap">
+  <div class="loc">
+    <div>
+      <h3 style="margin-bottom:14px">营业时间与地址</h3>
+      <p><b>地址：</b> 415 Sample Avenue, Portland, OR 97209</p>
+      <p><b>平日:</b> 周一至周五 7:00 – 19:00</p>
+      <p><b>周末:</b> 周六、周日 8:00 – 20:00</p>
+      <p><b>甜点柜:</b> 早上7点和中午12点新鲜出炉</p>
+      <p><b>电话：</b> (503) 555-0131</p>
+    </div>
+    <div>
+      <a href="tel:+15035550131" class="link-btn" style="background:var(--dark);color:#fff">📞 致电订座 (503) 555-0131</a>
+      <span class="link-btn" style="background:#4285F4;color:#fff" onclick="openMap()">在 Google 地图中查看路线</span>
+      <span class="link-btn" style="background:var(--accent);color:#fff" onclick="openPop()">私人品鉴与蛋糕预订</span>
+    </div>
+  </div>
+</div>
+<div class="credit">本网站为示例设计，餐厅名称、地址和电话均为虚构，图片仅供参考。<br>美食图片来自 <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a>（免费授权）： <a href="https://www.pexels.com/photo/30948318/" target="_blank" rel="noopener">cafe interior</a> · <a href="https://www.pexels.com/photo/459489/" target="_blank" rel="noopener">latte</a> · <a href="https://www.pexels.com/photo/4748367/" target="_blank" rel="noopener">fruit tart</a> · <a href="https://www.pexels.com/photo/17366787/" target="_blank" rel="noopener">matcha latte</a> · <a href="https://www.pexels.com/photo/35028555/" target="_blank" rel="noopener">iced latte</a> · <a href="https://www.pexels.com/photo/32972513/" target="_blank" rel="noopener">affogato</a> · <a href="https://www.pexels.com/photo/32609373/" target="_blank" rel="noopener">macarons</a> · <a href="https://www.pexels.com/photo/38673820/" target="_blank" rel="noopener">berry tart</a> · <a href="https://www.pexels.com/photo/13425794/" target="_blank" rel="noopener">croissants</a> · <a href="https://www.pexels.com/photo/37678304/" target="_blank" rel="noopener">cheesecake</a> · <a href="https://www.pexels.com/photo/10249461/" target="_blank" rel="noopener">chocolate cake</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+15035550131">📞 致电</a>
+  <span class="ab-line" onclick="openMap()">📍 导航</span>
+  <span class="ab-main" onclick="openPop()">预订</span>
+</div>
+<div id="pop_2" class="modal">
+  <div class="modal-in">
+    <span onclick="closePop()" style="position:absolute;top:10px;right:14px;font-size:1.5rem;cursor:pointer">&times;</span>
+    <h3 style="margin-bottom:6px">在线订座</h3>
+    <p style="font-size:0.85rem;color:#666;margin-bottom:14px">计划甜点约会、迎婴派对或小型庆祝？告诉我们，我们为您留好最佳座位。</p>
+    <label style="font-size:0.85rem;font-weight:bold">姓名及电话</label>
+    <input type="text" placeholder="例： 王小明 / (503) 555-0166">
+    <label style="font-size:0.85rem;font-weight:bold">希望到店日期和时间</label>
+    <input type="text" placeholder="例： 周日 下午2点">
+    <label style="font-size:0.85rem;font-weight:bold">用餐人数</label>
+    <select><option>1 – 4 位</option><option>5 – 8 位</option><option>9 – 16 位（私人品鉴）</option></select>
+    <div class="btn-gold" style="width:100%;text-align:center" onclick="sendForm()">提交预订</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="ko" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">VELVET BEAN</span><span class="ko">&amp; TART · COFFEE BAR</span></a>
+  <div class="nav">
+    <a href="#story_3">스토리</a>
+    <a href="#menu_3">메뉴</a>
+    <a href="#space_3">매장 안내</a>
+    <a href="#location_3">오시는 길</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">한국어</span><span class="lc">한국어</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a class="on" lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">예약하기</span>
+  </div>
+</header>
+<div class="hero">
+  <div class="slides"><div class="slide"></div><div class="slide"></div><div class="slide"></div></div>
+  <div class="hero-in" style="max-width:680px">
+    <span style="color:var(--light);font-size:0.85rem;letter-spacing:2px">스페셜티 커피 · 파티스리 · 디저트 바</span>
+    <h1>천천히 마시는 커피, 달콤한 디저트,<br>그리고 창가 자리</h1>
+    <p>싱글 오리진 에스프레소, 손으로 저은 말차, 윤기 나는 과일 타르트를<br>매일 아침 오픈 키친에서 새로 만듭니다.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <span class="btn-gold" onclick="openPop()">테이블 예약하기</span>
+      <a href="#menu_3" class="btn-line">메뉴 보기</a>
+    </div>
+  </div>
+</div>
+<div id="story_3" class="wrap">
+  <div class="grid2">
+    <div class="card-dark">
+      <span class="badge">매일 아침 새로 굽습니다</span>
+      <h3 style="color:var(--light);margin-bottom:10px">모든 페이스트리는 손으로 접고, 글레이즈하고, 마무리합니다</h3>
+      <p style="font-size:0.92rem;color:#DDD">동네 로스터와 소량씩 로스팅하고, 우유는 실크처럼 스티밍하며, 모든 음료에 파티시에가 그날 아침 만든 디저트를 곁들여 드립니다.</p>
+    </div>
+    <div>
+      <h3 style="font-size:1.5rem;margin-bottom:12px;line-height:1.4">일상 속<br>작은 사치</h3>
+      <p style="color:#555;margin-bottom:10px">벨벳 빈 앤 타르트는 좋은 커피에는 그만큼 좋은 디저트가 어울린다고 믿는 바리스타와 파티시에가 함께 열었습니다.</p>
+      <p style="color:#555">조용한 아침엔 노트북과 함께, 오후엔 친구와 디저트 타임, 축하할 일이 있다면 홀 타르트를 가져가세요.</p>
+    </div>
+  </div>
+</div>
+<div id="menu_3" class="white-bg">
+  <div class="wrap">
+    <div class="title"><span>SIGNATURE MENU</span><h2>메뉴</h2></div>
+    <p class="tab-hint">카테고리를 눌러 메뉴를 확인해 보세요</p>
+    <div class="tabs">
+      <span id="t1_3" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>시그니처 음료</span>
+      <span id="t2_3" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M5 20v-7h14v7"/><path d="M5 15.5c1.5 1 2.5 1 3.5 0s2.5-1 3.5 0 2.5 1 3.5 0 2-1 3.5 0"/><path d="M12 13V9"/><path d="M12 6.5c-.8-1 0-2 0-3 .8 1 .8 2 0 3z"/></svg>수제 페이스트리 & 디저트</span>
+    </div>
+    <div id="m1_3">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/459489/pexels-photo-459489.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Latte with latte art" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>벨벳 허니 라테</b><span class="sub">하우스 시그니처</span><p>더블 에스프레소, 로컬 야생화 꿀, 부드러운 스팀 밀크에 바다소금 한 꼬집</p></div><div class="price">$6.50</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/17366787/pexels-photo-17366787.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Matcha latte" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>세레모니얼 말차 라테</b><span class="sub">직접 격불</span><p>우지산 세레모니얼 등급 말차를 주문 즉시 저어 원하는 우유와</p></div><div class="price">$7</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/35028555/pexels-photo-35028555.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Iced latte" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>흑당 오트 아이스 라테</b><span class="sub">아이스</span><p>에스프레소를 흑당 시럽과 흔들어 크리미한 오트밀크를 올림</p></div><div class="price">$6.75</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/32972513/pexels-photo-32972513.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Affogato" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/32609373/pexels-photo-32609373.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Macarons" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>아포가토 & 마카롱 페어링</b><span class="sub">달콤한 듀오</span><p>바닐라 빈 젤라토에 뜨거운 에스프레소, 시즌 마카롱 3개와 함께</p></div><div class="price">$12<small>1인</small></div></div>
+    </div>
+    <div id="m2_3" style="display:none">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/38673820/pexels-photo-38673820.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Berry tart" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>시즌 베리 타르트</b><span class="sub">파티시에 추천</span><p>버터 타르트지에 바닐라 빈 크렘 파티시에르, 생베리를 가득</p></div><div class="price">$8.50</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/13425794/pexels-photo-13425794.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Croissants" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>버터 크루아상</b><span class="sub">매일 접어 만듭니다</span><p>프랑스식 발효 버터로 사흘에 걸쳐 만든 바삭하고 노릇한 크루아상</p></div><div class="price">$4.75</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37678304/pexels-photo-37678304.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Cheesecake slice" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>베리 치즈케이크</b><span class="sub">크리미 클래식</span><p>부드러운 뉴욕 스타일 치즈케이크에 믹스 베리 콩포트</p></div><div class="price">$8</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10249461/pexels-photo-10249461.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Chocolate cake slices" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>다크 초콜릿 가토</b><span class="sub">진하고 깊게</span><p>초콜릿 스펀지와 70% 가나슈를 층층이, 카카오닙 크런치</p></div><div class="price">$8.50</div></div>
+    </div>
+  </div>
+</div>
+<div id="space_3" class="space-bg">
+  <div class="wrap">
+    <div class="title"><span>OUR SPACE</span><h2 style="color:#fff">도시 속 아늑한 쉼터</h2></div>
+    <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19a26 26 0 0 1 36 0"/><path d="M12 25a17 17 0 0 1 24 0"/><path d="M18 31a8.5 8.5 0 0 1 12 0"/><circle cx="24" cy="37" r="2"/></svg><h4 style="color:var(--light);margin-bottom:6px">무료 Wi-Fi</h4><p style="font-size:0.88rem;color:#DDD">넉넉한 콘센트와 노트북 하기 좋은 테이블</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">계단 없는 출입</h4><p style="font-size:0.88rem;color:#DDD">휠체어·유모차 이용 가능</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">프라이빗 테이스팅</h4><p style="font-size:0.88rem;color:#DDD">커피 & 디저트 파티 최대 16명</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 18h26v10a10 10 0 0 1-10 10h-6A10 10 0 0 1 7 28z"/><path d="M33 21h3a5 5 0 0 1 0 10h-3"/><path d="M15 6c-2 3 2 5 0 8"/><path d="M22 6c-2 3 2 5 0 8"/><path d="M29 6c-2 3 2 5 0 8"/></svg><h4 style="color:var(--light);margin-bottom:6px">홀케이크 주문</h4><p style="font-size:0.88rem;color:#DDD">축하용 타르트·케이크 48시간 전 예약</p></div>
+    </div>
+  </div>
+</div>
+<div id="location_3" class="wrap">
+  <div class="loc">
+    <div>
+      <h3 style="margin-bottom:14px">영업시간 및 위치</h3>
+      <p><b>주소:</b> 415 Sample Avenue, Portland, OR 97209</p>
+      <p><b>평일:</b> 월~금 오전 7시 ~ 오후 7시</p>
+      <p><b>주말:</b> 토~일 오전 8시 ~ 오후 8시</p>
+      <p><b>쇼케이스:</b> 오전 7시, 낮 12시 갓 구운 빵 진열</p>
+      <p><b>전화:</b> (503) 555-0131</p>
+    </div>
+    <div>
+      <a href="tel:+15035550131" class="link-btn" style="background:var(--dark);color:#fff">📞 전화 예약 (503) 555-0131</a>
+      <span class="link-btn" style="background:#03C75A;color:#fff" onclick="openNaver()">네이버 지도로 길찾기</span> <span class="link-btn" style="background:#4285F4;color:#fff" onclick="openMap()">Google 지도로 길찾기</span>
+      <span class="link-btn" style="background:var(--accent);color:#fff" onclick="openPop()">프라이빗 테이스팅 · 케이크 주문 문의</span>
+    </div>
+  </div>
+</div>
+<div class="credit">샘플 홈페이지입니다. 가게 이름, 주소, 전화번호는 가상이며 사진은 참고용 이미지입니다.<br>음식 사진 출처: <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (무료 라이선스) <a href="https://www.pexels.com/photo/30948318/" target="_blank" rel="noopener">cafe interior</a> · <a href="https://www.pexels.com/photo/459489/" target="_blank" rel="noopener">latte</a> · <a href="https://www.pexels.com/photo/4748367/" target="_blank" rel="noopener">fruit tart</a> · <a href="https://www.pexels.com/photo/17366787/" target="_blank" rel="noopener">matcha latte</a> · <a href="https://www.pexels.com/photo/35028555/" target="_blank" rel="noopener">iced latte</a> · <a href="https://www.pexels.com/photo/32972513/" target="_blank" rel="noopener">affogato</a> · <a href="https://www.pexels.com/photo/32609373/" target="_blank" rel="noopener">macarons</a> · <a href="https://www.pexels.com/photo/38673820/" target="_blank" rel="noopener">berry tart</a> · <a href="https://www.pexels.com/photo/13425794/" target="_blank" rel="noopener">croissants</a> · <a href="https://www.pexels.com/photo/37678304/" target="_blank" rel="noopener">cheesecake</a> · <a href="https://www.pexels.com/photo/10249461/" target="_blank" rel="noopener">chocolate cake</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+15035550131">📞 전화</a>
+  <span class="ab-line" onclick="openNaver()">📍 길찾기</span>
+  <span class="ab-main" onclick="openPop()">예약하기</span>
+</div>
+<div id="pop_3" class="modal">
+  <div class="modal-in">
+    <span onclick="closePop()" style="position:absolute;top:10px;right:14px;font-size:1.5rem;cursor:pointer">&times;</span>
+    <h3 style="margin-bottom:6px">테이블 예약</h3>
+    <p style="font-size:0.85rem;color:#666;margin-bottom:14px">디저트 데이트, 베이비 샤워, 작은 축하 자리를 계획 중이신가요? 알려주시면 가장 좋은 자리를 맡아 둘게요.</p>
+    <label style="font-size:0.85rem;font-weight:bold">성함 / 연락처</label>
+    <input type="text" placeholder="예: 홍길동 / (503) 555-0166">
+    <label style="font-size:0.85rem;font-weight:bold">방문 희망 날짜 및 시간</label>
+    <input type="text" placeholder="예: 일요일 오후 2시">
+    <label style="font-size:0.85rem;font-weight:bold">방문 인원</label>
+    <select><option>1 ~ 4명</option><option>5 ~ 8명</option><option>9 ~ 16명 (프라이빗 테이스팅)</option></select>
+    <div class="btn-gold" style="width:100%;text-align:center" onclick="sendForm()">예약 문의 보내기</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="ja" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">VELVET BEAN</span><span class="ko">&amp; TART · COFFEE BAR</span></a>
+  <div class="nav">
+    <a href="#story_4">私たちについて</a>
+    <a href="#menu_4">お品書き</a>
+    <a href="#space_4">店内のご案内</a>
+    <a href="#location_4">アクセス</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">日本語</span><span class="lc">日本語</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a class="on" lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">予約する</span>
+  </div>
+</header>
+<div class="hero">
+  <div class="slides"><div class="slide"></div><div class="slide"></div><div class="slide"></div></div>
+  <div class="hero-in" style="max-width:680px">
+    <span style="color:var(--light);font-size:0.85rem;letter-spacing:2px">スペシャルティコーヒー · パティスリー · デザートバー</span>
+    <h1>ゆっくりコーヒー、甘いもの、<br>そして窓際の席</h1>
+    <p>シングルオリジンのエスプレッソ、手で点てる抹茶、つややかなフルーツタルトを<br>毎朝オープンキッチンでつくっています。</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <span class="btn-gold" onclick="openPop()">席を予約する</span>
+      <a href="#menu_4" class="btn-line">お品書きを見る</a>
+    </div>
+  </div>
+</div>
+<div id="story_4" class="wrap">
+  <div class="grid2">
+    <div class="card-dark">
+      <span class="badge">毎朝焼き上げています</span>
+      <h3 style="color:var(--light);margin-bottom:10px">すべての焼き菓子を、手で折り、艶出しし、仕上げています</h3>
+      <p style="font-size:0.92rem;color:#DDD">地元のロースターと少量ずつ焙煎し、ミルクはなめらかにスチーム。どのドリンクにもパティシエがその朝つくったお菓子を添えて。</p>
+    </div>
+    <div>
+      <h3 style="font-size:1.5rem;margin-bottom:12px;line-height:1.4">毎日に、<br>ちいさな贅沢を</h3>
+      <p style="color:#555;margin-bottom:10px">ベルベット・ビーン＆タルトは、おいしいコーヒーには同じくらいおいしいデザートが似合うと信じるバリスタとパティシエが開きました。</p>
+      <p style="color:#555">静かな朝はノートPCと、午後は友だちとおやつタイム、お祝いにはホールのタルトをお持ち帰りに。</p>
+    </div>
+  </div>
+</div>
+<div id="menu_4" class="white-bg">
+  <div class="wrap">
+    <div class="title"><span>SIGNATURE MENU</span><h2>メニュー</h2></div>
+    <p class="tab-hint">カテゴリーをタップしてメニューをご覧ください</p>
+    <div class="tabs">
+      <span id="t1_4" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>シグネチャードリンク</span>
+      <span id="t2_4" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M5 20v-7h14v7"/><path d="M5 15.5c1.5 1 2.5 1 3.5 0s2.5-1 3.5 0 2.5 1 3.5 0 2-1 3.5 0"/><path d="M12 13V9"/><path d="M12 6.5c-.8-1 0-2 0-3 .8 1 .8 2 0 3z"/></svg>手づくりペストリー＆デザート</span>
+    </div>
+    <div id="m1_4">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/459489/pexels-photo-459489.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Latte with latte art" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>ベルベット・ハニーラテ</b><span class="sub">ハウスシグネチャー</span><p>ダブルエスプレッソ、地元の野花はちみつ、なめらかなスチームミルクに海塩をひとつまみ</p></div><div class="price">$6.50</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/17366787/pexels-photo-17366787.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Matcha latte" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>セレモニアル抹茶ラテ</b><span class="sub">一杯ずつ点てて</span><p>宇治のセレモニアルグレード抹茶を注文ごとに点て、お好みのミルクで</p></div><div class="price">$7</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/35028555/pexels-photo-35028555.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Iced latte" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>黒糖オーツ・アイスラテ</b><span class="sub">アイス</span><p>エスプレッソを黒糖シロップとシェイクし、クリーミーなオーツミルクをのせて</p></div><div class="price">$6.75</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/32972513/pexels-photo-32972513.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Affogato" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/32609373/pexels-photo-32609373.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Macarons" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>アフォガート＆マカロン</b><span class="sub">甘いデュオ</span><p>バニラジェラートに熱いエスプレッソを注いで、季節のマカロン3個と</p></div><div class="price">$12<small>1名様</small></div></div>
+    </div>
+    <div id="m2_4" style="display:none">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/38673820/pexels-photo-38673820.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Berry tart" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>季節のベリータルト</b><span class="sub">パティシエのおすすめ</span><p>バターたっぷりのタルト生地にバニラのカスタード、フレッシュベリーをたっぷり</p></div><div class="price">$8.50</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/13425794/pexels-photo-13425794.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Croissants" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>バタークロワッサン</b><span class="sub">毎日折り込み</span><p>フランス式発酵バターで3日かけてつくる、サクサクで黄金色のクロワッサン</p></div><div class="price">$4.75</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37678304/pexels-photo-37678304.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Cheesecake slice" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>ベリーチーズケーキ</b><span class="sub">クリーミーな定番</span><p>なめらかなニューヨークチーズケーキにミックスベリーのコンポート</p></div><div class="price">$8</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10249461/pexels-photo-10249461.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Chocolate cake slices" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>ダークチョコレートのガトー</b><span class="sub">濃厚</span><p>チョコレートスポンジと70%ガナッシュを重ね、カカオニブのクランチを添えて</p></div><div class="price">$8.50</div></div>
+    </div>
+  </div>
+</div>
+<div id="space_4" class="space-bg">
+  <div class="wrap">
+    <div class="title"><span>OUR SPACE</span><h2 style="color:#fff">街なかの居心地のいい場所</h2></div>
+    <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19a26 26 0 0 1 36 0"/><path d="M12 25a17 17 0 0 1 24 0"/><path d="M18 31a8.5 8.5 0 0 1 12 0"/><circle cx="24" cy="37" r="2"/></svg><h4 style="color:var(--light);margin-bottom:6px">無料Wi-Fi</h4><p style="font-size:0.88rem;color:#DDD">コンセント多数、PC作業しやすいテーブル</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">段差のない入口</h4><p style="font-size:0.88rem;color:#DDD">車いすやベビーカーも安心</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">プライベートテイスティング</h4><p style="font-size:0.88rem;color:#DDD">コーヒーとデザートのパーティーに最大16名様</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 18h26v10a10 10 0 0 1-10 10h-6A10 10 0 0 1 7 28z"/><path d="M33 21h3a5 5 0 0 1 0 10h-3"/><path d="M15 6c-2 3 2 5 0 8"/><path d="M22 6c-2 3 2 5 0 8"/><path d="M29 6c-2 3 2 5 0 8"/></svg><h4 style="color:var(--light);margin-bottom:6px">ホールケーキのご注文</h4><p style="font-size:0.88rem;color:#DDD">お祝い用タルト・ケーキは48時間前までに</p></div>
+    </div>
+  </div>
+</div>
+<div id="location_4" class="wrap">
+  <div class="loc">
+    <div>
+      <h3 style="margin-bottom:14px">営業時間・アクセス</h3>
+      <p><b>住所：</b> 415 Sample Avenue, Portland, OR 97209</p>
+      <p><b>平日:</b> 月〜金 7:00〜19:00</p>
+      <p><b>週末:</b> 土・日 8:00〜20:00</p>
+      <p><b>ショーケース:</b> 7時と12時に焼きたてが並びます</p>
+      <p><b>電話：</b> (503) 555-0131</p>
+    </div>
+    <div>
+      <a href="tel:+15035550131" class="link-btn" style="background:var(--dark);color:#fff">📞 電話で予約する (503) 555-0131</a>
+      <span class="link-btn" style="background:#4285F4;color:#fff" onclick="openMap()">Google マップで道順を見る</span>
+      <span class="link-btn" style="background:var(--accent);color:#fff" onclick="openPop()">プライベートテイスティング・ケーキのご注文</span>
+    </div>
+  </div>
+</div>
+<div class="credit">これはサンプルのウェブサイトです。店名・住所・電話番号は架空のものであり、写真はイメージです。<br>料理写真：<a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a>（フリーライセンス） <a href="https://www.pexels.com/photo/30948318/" target="_blank" rel="noopener">cafe interior</a> · <a href="https://www.pexels.com/photo/459489/" target="_blank" rel="noopener">latte</a> · <a href="https://www.pexels.com/photo/4748367/" target="_blank" rel="noopener">fruit tart</a> · <a href="https://www.pexels.com/photo/17366787/" target="_blank" rel="noopener">matcha latte</a> · <a href="https://www.pexels.com/photo/35028555/" target="_blank" rel="noopener">iced latte</a> · <a href="https://www.pexels.com/photo/32972513/" target="_blank" rel="noopener">affogato</a> · <a href="https://www.pexels.com/photo/32609373/" target="_blank" rel="noopener">macarons</a> · <a href="https://www.pexels.com/photo/38673820/" target="_blank" rel="noopener">berry tart</a> · <a href="https://www.pexels.com/photo/13425794/" target="_blank" rel="noopener">croissants</a> · <a href="https://www.pexels.com/photo/37678304/" target="_blank" rel="noopener">cheesecake</a> · <a href="https://www.pexels.com/photo/10249461/" target="_blank" rel="noopener">chocolate cake</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+15035550131">📞 電話</a>
+  <span class="ab-line" onclick="openMap()">📍 道順</span>
+  <span class="ab-main" onclick="openPop()">予約する</span>
+</div>
+<div id="pop_4" class="modal">
+  <div class="modal-in">
+    <span onclick="closePop()" style="position:absolute;top:10px;right:14px;font-size:1.5rem;cursor:pointer">&times;</span>
+    <h3 style="margin-bottom:6px">席を予約する</h3>
+    <p style="font-size:0.85rem;color:#666;margin-bottom:14px">デザートデート、ベビーシャワー、小さなお祝いのご予定は？お知らせいただければ一番いいお席をご用意します。</p>
+    <label style="font-size:0.85rem;font-weight:bold">お名前・電話番号</label>
+    <input type="text" placeholder="例： 山田 花子 / (503) 555-0166">
+    <label style="font-size:0.85rem;font-weight:bold">ご希望の日時</label>
+    <input type="text" placeholder="例： 日曜日 14:00">
+    <label style="font-size:0.85rem;font-weight:bold">人数</label>
+    <select><option>1〜4名様</option><option>5〜8名様</option><option>9〜16名様（プライベートテイスティング）</option></select>
+    <div class="btn-gold" style="width:100%;text-align:center" onclick="sendForm()">予約リクエストを送信</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="fr" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">VELVET BEAN</span><span class="ko">&amp; TART · COFFEE BAR</span></a>
+  <div class="nav">
+    <a href="#story_5">Notre Histoire</a>
+    <a href="#menu_5">La Carte</a>
+    <a href="#space_5">Le Lieu</a>
+    <a href="#location_5">Nous Trouver</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Français</span><span class="lc">FR</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a class="on" lang="fr" onclick="pickLang('fr')">Français</a><a lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Réserver</span>
+  </div>
+</header>
+<div class="hero">
+  <div class="slides"><div class="slide"></div><div class="slide"></div><div class="slide"></div></div>
+  <div class="hero-in" style="max-width:680px">
+    <span style="color:var(--light);font-size:0.85rem;letter-spacing:2px">CAFÉ DE SPÉCIALITÉ · PÂTISSERIE · BAR À DESSERTS</span>
+    <h1>Café sans hâte, douceurs <br>et une place près de la fenêtre</h1>
+    <p>Espresso d’origine unique, matcha fouetté à la main et tartes aux fruits brillantes, <br>préparés chaque matin dans notre laboratoire ouvert.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <span class="btn-gold" onclick="openPop()">Réserver une Table</span>
+      <a href="#menu_5" class="btn-line">Voir la Carte</a>
+    </div>
+  </div>
+</div>
+<div id="story_5" class="wrap">
+  <div class="grid2">
+    <div class="card-dark">
+      <span class="badge">CUIT CHAQUE MATIN</span>
+      <h3 style="color:var(--light);margin-bottom:10px">Chaque pâtisserie est feuilletée, glacée et finie à la main</h3>
+      <p style="font-size:0.92rem;color:#DDD">Torréfaction en petits lots avec un torréfacteur local, lait parfaitement soyeux et, pour chaque boisson, une douceur de notre pâtissière du matin.</p>
+    </div>
+    <div>
+      <h3 style="font-size:1.5rem;margin-bottom:12px;line-height:1.4">Un petit luxe <br>au quotidien</h3>
+      <p style="color:#555;margin-bottom:10px">Velvet Bean &amp; Tart a été ouvert par un barista et une pâtissière convaincus qu’un grand café mérite un dessert tout aussi bon à ses côtés.</p>
+      <p style="color:#555">Votre ordinateur par un matin calme, un goûter entre amis ou une tarte entière pour fêter quelque chose.</p>
+    </div>
+  </div>
+</div>
+<div id="menu_5" class="white-bg">
+  <div class="wrap">
+    <div class="title"><span>NOTRE CARTE</span><h2>La Carte</h2></div>
+    <p class="tab-hint">Touchez une catégorie pour découvrir la carte</p>
+    <div class="tabs">
+      <span id="t1_5" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>Boissons Signature</span>
+      <span id="t2_5" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M5 20v-7h14v7"/><path d="M5 15.5c1.5 1 2.5 1 3.5 0s2.5-1 3.5 0 2.5 1 3.5 0 2-1 3.5 0"/><path d="M12 13V9"/><path d="M12 6.5c-.8-1 0-2 0-3 .8 1 .8 2 0 3z"/></svg>Pâtisseries et Desserts</span>
+    </div>
+    <div id="m1_5">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/459489/pexels-photo-459489.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Latte with latte art" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Latte Velours au Miel</b><span class="sub">Signature Maison</span><p>Double espresso, miel de fleurs sauvages local et lait soyeux, pincée de sel marin</p></div><div class="price">$6.50</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/17366787/pexels-photo-17366787.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Matcha latte" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Matcha Latte de Cérémonie</b><span class="sub">Fouetté Main</span><p>Matcha d’Uji de qualité cérémonie fouetté minute, avec le lait de votre choix</p></div><div class="price">$7</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/35028555/pexels-photo-35028555.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Iced latte" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Latte Glacé Avoine et Sucre Brun</b><span class="sub">Sur Glace</span><p>Espresso secoué au sirop de sucre brun, nappé de lait d’avoine crémeux</p></div><div class="price">$6.75</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/32972513/pexels-photo-32972513.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Affogato" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/32609373/pexels-photo-32609373.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Macarons" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Affogato et Macarons</b><span class="sub">Duo Gourmand</span><p>Glace vanille noyée d’espresso chaud, avec trois macarons de saison</p></div><div class="price">$12<small>pour un</small></div></div>
+    </div>
+    <div id="m2_5" style="display:none">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/38673820/pexels-photo-38673820.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Berry tart" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Tarte aux Fruits Rouges</b><span class="sub">Choix de la Pâtissière</span><p>Crème pâtissière vanille dans une pâte au beurre, couronnée de fruits rouges frais</p></div><div class="price">$8.50</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/13425794/pexels-photo-13425794.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Croissants" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Croissant au Beurre</b><span class="sub">Feuilleté Chaque Jour</span><p>Croustillant et doré, au beurre de baratte à la française, en trois jours</p></div><div class="price">$4.75</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37678304/pexels-photo-37678304.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Cheesecake slice" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Cheesecake aux Fruits Rouges</b><span class="sub">Classique Crémeux</span><p>Cheesecake façon New York et compotée de fruits rouges</p></div><div class="price">$8</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10249461/pexels-photo-10249461.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Chocolate cake slices" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Gâteau au Chocolat Noir</b><span class="sub">Intense</span><p>Biscuit chocolat et ganache 70 % avec éclats de grué de cacao</p></div><div class="price">$8.50</div></div>
+    </div>
+  </div>
+</div>
+<div id="space_5" class="space-bg">
+  <div class="wrap">
+    <div class="title"><span>LE LIEU</span><h2 style="color:#fff">Votre Coin Douillet en Ville</h2></div>
+    <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19a26 26 0 0 1 36 0"/><path d="M12 25a17 17 0 0 1 24 0"/><path d="M18 31a8.5 8.5 0 0 1 12 0"/><circle cx="24" cy="37" r="2"/></svg><h4 style="color:var(--light);margin-bottom:6px">Wi-Fi Gratuit</h4><p style="font-size:0.88rem;color:#DDD">Prises et tables idéales pour travailler</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Accès de Plain-Pied</h4><p style="font-size:0.88rem;color:#DDD">Fauteuils et poussettes bienvenus</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Dégustations Privées</h4><p style="font-size:0.88rem;color:#DDD">Fêtes café et desserts jusqu’à 16 personnes</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 18h26v10a10 10 0 0 1-10 10h-6A10 10 0 0 1 7 28z"/><path d="M33 21h3a5 5 0 0 1 0 10h-3"/><path d="M15 6c-2 3 2 5 0 8"/><path d="M22 6c-2 3 2 5 0 8"/><path d="M29 6c-2 3 2 5 0 8"/></svg><h4 style="color:var(--light);margin-bottom:6px">Gâteaux sur Commande</h4><p style="font-size:0.88rem;color:#DDD">Tartes et gâteaux de fête, 48 heures à l’avance</p></div>
+    </div>
+  </div>
+</div>
+<div id="location_5" class="wrap">
+  <div class="loc">
+    <div>
+      <h3 style="margin-bottom:14px">Horaires et Adresse</h3>
+      <p><b>Adresse :</b> 415 Sample Avenue, Portland, OR 97209</p>
+      <p><b>En semaine:</b> lun–ven, 7h00 – 19h00</p>
+      <p><b>Week-end:</b> sam–dim, 8h00 – 20h00</p>
+      <p><b>Vitrine:</b> Fournées fraîches à 7h et à 12h</p>
+      <p><b>Téléphone :</b> (503) 555-0131</p>
+    </div>
+    <div>
+      <a href="tel:+15035550131" class="link-btn" style="background:var(--dark);color:#fff">📞 Appeler le (503) 555-0131</a>
+      <span class="link-btn" style="background:#4285F4;color:#fff" onclick="openMap()">Itinéraire avec Google Maps</span>
+      <span class="link-btn" style="background:var(--accent);color:#fff" onclick="openPop()">Dégustations Privées et Commandes</span>
+    </div>
+  </div>
+</div>
+<div class="credit">Site web d’exemple. Le restaurant, l’adresse et le numéro de téléphone sont fictifs ; les photos sont non contractuelles.<br>Photos de <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (licence gratuite) : <a href="https://www.pexels.com/photo/30948318/" target="_blank" rel="noopener">cafe interior</a> · <a href="https://www.pexels.com/photo/459489/" target="_blank" rel="noopener">latte</a> · <a href="https://www.pexels.com/photo/4748367/" target="_blank" rel="noopener">fruit tart</a> · <a href="https://www.pexels.com/photo/17366787/" target="_blank" rel="noopener">matcha latte</a> · <a href="https://www.pexels.com/photo/35028555/" target="_blank" rel="noopener">iced latte</a> · <a href="https://www.pexels.com/photo/32972513/" target="_blank" rel="noopener">affogato</a> · <a href="https://www.pexels.com/photo/32609373/" target="_blank" rel="noopener">macarons</a> · <a href="https://www.pexels.com/photo/38673820/" target="_blank" rel="noopener">berry tart</a> · <a href="https://www.pexels.com/photo/13425794/" target="_blank" rel="noopener">croissants</a> · <a href="https://www.pexels.com/photo/37678304/" target="_blank" rel="noopener">cheesecake</a> · <a href="https://www.pexels.com/photo/10249461/" target="_blank" rel="noopener">chocolate cake</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+15035550131">📞 Appeler</a>
+  <span class="ab-line" onclick="openMap()">📍 Itinéraire</span>
+  <span class="ab-main" onclick="openPop()">Réserver</span>
+</div>
+<div id="pop_5" class="modal">
+  <div class="modal-in">
+    <span onclick="closePop()" style="position:absolute;top:10px;right:14px;font-size:1.5rem;cursor:pointer">&times;</span>
+    <h3 style="margin-bottom:6px">Réserver une Table</h3>
+    <p style="font-size:0.85rem;color:#666;margin-bottom:14px">Un rendez-vous gourmand, une baby shower ou une petite fête ? Prévenez-nous, on vous garde les meilleures places.</p>
+    <label style="font-size:0.85rem;font-weight:bold">Nom et téléphone</label>
+    <input type="text" placeholder="ex. Camille Martin / (503) 555-0166">
+    <label style="font-size:0.85rem;font-weight:bold">Date et heure souhaitées</label>
+    <input type="text" placeholder="ex. dimanche, 14h00">
+    <label style="font-size:0.85rem;font-weight:bold">Nombre de personnes</label>
+    <select><option>1 – 4 personnes</option><option>5 – 8 personnes</option><option>9 – 16 personnes (dégustation privée)</option></select>
+    <div class="btn-gold" style="width:100%;text-align:center" onclick="sendForm()">Envoyer la demande</div>
+  </div>
+</div>
+</div>
+<div class="L" data-l="de" hidden>
+<header>
+  <a href="#" class="logo"><span class="en">VELVET BEAN</span><span class="ko">&amp; TART · COFFEE BAR</span></a>
+  <div class="nav">
+    <a href="#story_6">Unsere Geschichte</a>
+    <a href="#menu_6">Speisekarte</a>
+    <a href="#space_6">Ambiente</a>
+    <a href="#location_6">Anfahrt</a>
+    <div class="lang"><span class="lang-btn" onclick="langMenu(event,this)" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span class="ln">Deutsch</span><span class="lc">DE</span><span class="car">▼</span></span><div class="lang-menu"><a lang="en" onclick="pickLang('en')">English</a><a lang="es" onclick="pickLang('es')">Español</a><a lang="zh" onclick="pickLang('zh')">简体中文</a><a lang="ko" onclick="pickLang('ko')">한국어</a><a lang="ja" onclick="pickLang('ja')">日本語</a><a lang="fr" onclick="pickLang('fr')">Français</a><a class="on" lang="de" onclick="pickLang('de')">Deutsch</a></div></div><span class="btn-dark" onclick="openPop()">Reservieren</span>
+  </div>
+</header>
+<div class="hero">
+  <div class="slides"><div class="slide"></div><div class="slide"></div><div class="slide"></div></div>
+  <div class="hero-in" style="max-width:680px">
+    <span style="color:var(--light);font-size:0.85rem;letter-spacing:2px">SPECIALTY COFFEE · PATISSERIE · DESSERTBAR</span>
+    <h1>Kaffee in Ruhe, Süßes <br>und ein Platz am Fenster</h1>
+    <p>Single-Origin-Espresso, von Hand geschlagener Matcha und glänzende Obsttartes, <br>jeden Morgen frisch in unserer offenen Patisserie-Küche.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <span class="btn-gold" onclick="openPop()">Tisch reservieren</span>
+      <a href="#menu_6" class="btn-line">Zur Speisekarte</a>
+    </div>
+  </div>
+</div>
+<div id="story_6" class="wrap">
+  <div class="grid2">
+    <div class="card-dark">
+      <span class="badge">JEDEN MORGEN FRISCH GEBACKEN</span>
+      <h3 style="color:var(--light);margin-bottom:10px">Jedes Gebäck wird von Hand gefaltet, glasiert und vollendet</h3>
+      <p style="font-size:0.92rem;color:#DDD">Wir rösten in kleinen Chargen mit einer lokalen Rösterei, schäumen Milch seidig auf und servieren zu jedem Getränk etwas, das unsere Patissière am Morgen gemacht hat.</p>
+    </div>
+    <div>
+      <h3 style="font-size:1.5rem;margin-bottom:12px;line-height:1.4">Ein kleiner Luxus <br>im Alltag</h3>
+      <p style="color:#555;margin-bottom:10px">Velvet Bean &amp; Tart wurde von einem Barista und einer Patissière eröffnet, die überzeugt sind, dass großartiger Kaffee ein ebenso gutes Dessert verdient.</p>
+      <p style="color:#555">Mit dem Laptop an einem ruhigen Morgen, zum Kaffeeklatsch mit Freunden oder eine ganze Tarte zum Feiern mitnehmen.</p>
+    </div>
+  </div>
+</div>
+<div id="menu_6" class="white-bg">
+  <div class="wrap">
+    <div class="title"><span>SIGNATURE-GERICHTE</span><h2>Die Karte</h2></div>
+    <p class="tab-hint">Tippen Sie auf eine Kategorie</p>
+    <div class="tabs">
+      <span id="t1_6" class="tab on" onclick="showTab(1)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4"/><path d="M12 3c-1 1.5 1 2.5 0 4"/></svg>Signature-Getränke</span>
+      <span id="t2_6" class="tab" onclick="showTab(2)"><svg class="tab-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M5 20v-7h14v7"/><path d="M5 15.5c1.5 1 2.5 1 3.5 0s2.5-1 3.5 0 2.5 1 3.5 0 2-1 3.5 0"/><path d="M12 13V9"/><path d="M12 6.5c-.8-1 0-2 0-3 .8 1 .8 2 0 3z"/></svg>Gebäck und Desserts</span>
+    </div>
+    <div id="m1_6">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/459489/pexels-photo-459489.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Latte with latte art" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Velvet-Honig-Latte</b><span class="sub">Haus-Signature</span><p>Doppelter Espresso, lokaler Wildblütenhonig und seidige Milch mit einer Prise Meersalz</p></div><div class="price">$6.50</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/17366787/pexels-photo-17366787.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Matcha latte" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Zeremonieller Matcha Latte</b><span class="sub">Von Hand geschlagen</span><p>Uji-Matcha in Zeremonie-Qualität, frisch geschlagen, mit Milch nach Wahl</p></div><div class="price">$7</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/35028555/pexels-photo-35028555.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Iced latte" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Eis-Latte mit Hafer und braunem Zucker</b><span class="sub">Auf Eis</span><p>Espresso mit Braunzuckersirup geschüttelt, mit cremiger Hafermilch</p></div><div class="price">$6.75</div></div>
+      <div class="row"><div class="thumb combo"><span class="zone zl"></span><span class="zone zr"></span><img src="https://images.pexels.com/photos/32972513/pexels-photo-32972513.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Affogato" loading="lazy" onerror="this.style.visibility='hidden'"><img class="right" src="https://images.pexels.com/photos/32609373/pexels-photo-32609373.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Macarons" loading="lazy" onerror="this.style.visibility='hidden'"></div><div><b>Affogato und Macarons</b><span class="sub">Süßes Duo</span><p>Vanilleeis mit heißem Espresso übergossen, dazu drei saisonale Macarons</p></div><div class="price">$12<small>für eine Person</small></div></div>
+    </div>
+    <div id="m2_6" style="display:none">
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/38673820/pexels-photo-38673820.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Berry tart" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Beeren-Tarte der Saison</b><span class="sub">Tipp der Patissière</span><p>Vanille-Konditorcreme im Butterteig, mit frischen Beeren gekrönt</p></div><div class="price">$8.50</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/13425794/pexels-photo-13425794.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Croissants" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Buttercroissant</b><span class="sub">Täglich gefaltet</span><p>Blättrig und goldbraun, mit französischer Sauerrahmbutter über drei Tage gemacht</p></div><div class="price">$4.75</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/37678304/pexels-photo-37678304.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Cheesecake slice" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Beeren-Cheesecake</b><span class="sub">Cremiger Klassiker</span><p>Seidiger New-York-Cheesecake mit Beerenkompott</p></div><div class="price">$8</div></div>
+      <div class="row"><img class="thumb" src="https://images.pexels.com/photos/10249461/pexels-photo-10249461.jpeg?auto=compress&cs=tinysrgb&w=480" alt="Chocolate cake slices" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>Dunkler Schokoladenkuchen</b><span class="sub">Reichhaltig</span><p>Schichten aus Schokobiskuit und 70-%-Ganache mit Kakaonibs-Crunch</p></div><div class="price">$8.50</div></div>
+    </div>
+  </div>
+</div>
+<div id="space_6" class="space-bg">
+  <div class="wrap">
+    <div class="title"><span>UNSER LOKAL</span><h2 style="color:#fff">Ihre gemütliche Ecke in der Stadt</h2></div>
+    <div class="grid4">
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 19a26 26 0 0 1 36 0"/><path d="M12 25a17 17 0 0 1 24 0"/><path d="M18 31a8.5 8.5 0 0 1 12 0"/><circle cx="24" cy="37" r="2"/></svg><h4 style="color:var(--light);margin-bottom:6px">Kostenloses WLAN</h4><p style="font-size:0.88rem;color:#DDD">Viele Steckdosen und laptopfreundliche Tische</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4"/><line x1="24" y1="5" x2="24" y2="43"/><path d="M14 17l3.5-4 3.5 4"/><path d="M27 13l3.5 4 3.5-4"/></svg><h4 style="color:var(--light);margin-bottom:6px">Stufenloser Zugang</h4><p style="font-size:0.88rem;color:#DDD">Rollstuhl- und kinderwagengerecht</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="5"/><circle cx="11" cy="18" r="4"/><circle cx="37" cy="18" r="4"/><path d="M15 38v-6a9 9 0 0 1 18 0v6"/><path d="M4 36v-3a7 7 0 0 1 9-6.7"/><path d="M44 36v-3a7 7 0 0 0-9-6.7"/></svg><h4 style="color:var(--light);margin-bottom:6px">Private Verkostungen</h4><p style="font-size:0.88rem;color:#DDD">Kaffee- und Dessertpartys für bis zu 16</p></div>
+      <div class="box"><svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 18h26v10a10 10 0 0 1-10 10h-6A10 10 0 0 1 7 28z"/><path d="M33 21h3a5 5 0 0 1 0 10h-3"/><path d="M15 6c-2 3 2 5 0 8"/><path d="M22 6c-2 3 2 5 0 8"/><path d="M29 6c-2 3 2 5 0 8"/></svg><h4 style="color:var(--light);margin-bottom:6px">Ganze Kuchen auf Bestellung</h4><p style="font-size:0.88rem;color:#DDD">Festtartes und Kuchen mit 48 Stunden Vorlauf</p></div>
+    </div>
+  </div>
+</div>
+<div id="location_6" class="wrap">
+  <div class="loc">
+    <div>
+      <h3 style="margin-bottom:14px">Öffnungszeiten &amp; Anfahrt</h3>
+      <p><b>Adresse:</b> 415 Sample Avenue, Portland, OR 97209</p>
+      <p><b>Wochentags:</b> Mo–Fr, 7:00 – 19:00</p>
+      <p><b>Wochenende:</b> Sa–So, 8:00 – 20:00</p>
+      <p><b>Vitrine:</b> Frisches Gebäck um 7 und 12 Uhr</p>
+      <p><b>Telefon:</b> (503) 555-0131</p>
+    </div>
+    <div>
+      <a href="tel:+15035550131" class="link-btn" style="background:var(--dark);color:#fff">📞 Anrufen: (503) 555-0131</a>
+      <span class="link-btn" style="background:#4285F4;color:#fff" onclick="openMap()">Route in Google Maps</span>
+      <span class="link-btn" style="background:var(--accent);color:#fff" onclick="openPop()">Private Verkostungen und Kuchenbestellungen</span>
+    </div>
+  </div>
+</div>
+<div class="credit">Beispiel-Website. Restaurant, Adresse und Telefonnummer sind fiktiv, die Fotos dienen nur zur Illustration.<br>Food-Fotos von <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (freie Lizenz): <a href="https://www.pexels.com/photo/30948318/" target="_blank" rel="noopener">cafe interior</a> · <a href="https://www.pexels.com/photo/459489/" target="_blank" rel="noopener">latte</a> · <a href="https://www.pexels.com/photo/4748367/" target="_blank" rel="noopener">fruit tart</a> · <a href="https://www.pexels.com/photo/17366787/" target="_blank" rel="noopener">matcha latte</a> · <a href="https://www.pexels.com/photo/35028555/" target="_blank" rel="noopener">iced latte</a> · <a href="https://www.pexels.com/photo/32972513/" target="_blank" rel="noopener">affogato</a> · <a href="https://www.pexels.com/photo/32609373/" target="_blank" rel="noopener">macarons</a> · <a href="https://www.pexels.com/photo/38673820/" target="_blank" rel="noopener">berry tart</a> · <a href="https://www.pexels.com/photo/13425794/" target="_blank" rel="noopener">croissants</a> · <a href="https://www.pexels.com/photo/37678304/" target="_blank" rel="noopener">cheesecake</a> · <a href="https://www.pexels.com/photo/10249461/" target="_blank" rel="noopener">chocolate cake</a></div>
+<div class="actionbar">
+  <a class="ab-line" href="tel:+15035550131">📞 Anrufen</a>
+  <span class="ab-line" onclick="openMap()">📍 Route</span>
+  <span class="ab-main" onclick="openPop()">Reservieren</span>
+</div>
+<div id="pop_6" class="modal">
+  <div class="modal-in">
+    <span onclick="closePop()" style="position:absolute;top:10px;right:14px;font-size:1.5rem;cursor:pointer">&times;</span>
+    <h3 style="margin-bottom:6px">Tisch reservieren</h3>
+    <p style="font-size:0.85rem;color:#666;margin-bottom:14px">Ein süßes Date, eine Babyparty oder eine kleine Feier? Sagen Sie Bescheid, wir halten die besten Plätze frei.</p>
+    <label style="font-size:0.85rem;font-weight:bold">Name &amp; Telefon</label>
+    <input type="text" placeholder="z. B. Anna Schmidt / (503) 555-0166">
+    <label style="font-size:0.85rem;font-weight:bold">Wunschdatum &amp; Uhrzeit</label>
+    <input type="text" placeholder="z. B. Sonntag, 14:00">
+    <label style="font-size:0.85rem;font-weight:bold">Personenzahl</label>
+    <select><option>1 – 4 Personen</option><option>5 – 8 Personen</option><option>9 – 16 Personen (private Verkostung)</option></select>
+    <div class="btn-gold" style="width:100%;text-align:center" onclick="sendForm()">Anfrage senden</div>
+  </div>
+</div>
+</div>
+<script>
+  var C = {"codes": ["en", "es", "zh", "ko", "ja", "fr", "de"], "idx": {"en": 0, "es": 1, "zh": 2, "ko": 3, "ja": 4, "fr": 5, "de": 6}, "T": {"en": "Velvet Bean & Tart | Specialty Coffee & Dessert Bar", "es": "Velvet Bean & Tart | Café de Especialidad y Postres", "zh": "Velvet Bean & Tart | 精品咖啡与甜点吧", "ko": "벨벳 빈 앤 타르트 | 스페셜티 커피 & 디저트 바", "ja": "ベルベット・ビーン＆タルト | スペシャルティコーヒー＆デザートバー", "fr": "Velvet Bean & Tart | Café de Spécialité et Desserts", "de": "Velvet Bean & Tart | Specialty Coffee und Dessertbar"}, "AL": {"en": "Thank you! Your request has been received. We will contact you shortly to confirm.", "es": "¡Gracias! Recibimos tu solicitud. Te contactaremos en breve para confirmar.", "zh": "感谢您的预订！我们已收到您的请求，将尽快与您联系确认。", "ko": "예약 문의가 접수되었습니다! 확인 후 연락드리겠습니다.", "ja": "ありがとうございます。ご予約リクエストを受け付けました。確認のため、折り返しご連絡いたします。", "fr": "Merci ! Nous avons bien reçu votre demande. Nous vous recontactons très vite pour la confirmer.", "de": "Vielen Dank! Ihre Anfrage ist eingegangen. Wir melden uns in Kürze zur Bestätigung."}, "AD": {"en": "415 Sample Avenue, Portland, OR 97209", "es": "415 Sample Avenue, Portland, OR 97209", "zh": "415 Sample Avenue, Portland, OR 97209", "ko": "415 Sample Avenue, Portland, OR 97209", "ja": "415 Sample Avenue, Portland, OR 97209", "fr": "415 Sample Avenue, Portland, OR 97209", "de": "415 Sample Avenue, Portland, OR 97209"}};
+  var CUR = 0;
+  function $i(id) { return document.getElementById(id + (CUR ? '_' + CUR : '')); }
+  function openPop() { $i('pop').style.display = 'flex'; }
+  function closePop() { $i('pop').style.display = 'none'; }
+  function code() { return C.codes[CUR]; }
+  function sendForm() { alert(C.AL[code()]); closePop(); }
+  function showTab(n) {
+    $i('m1').style.display = (n === 1) ? 'block' : 'none';
+    $i('m2').style.display = (n === 2) ? 'block' : 'none';
+    $i('t1').className = (n === 1) ? 'tab on' : 'tab';
+    $i('t2').className = (n === 2) ? 'tab on' : 'tab';
+  }
+  function openNaver() {
+    window.open('https://map.naver.com/p/search/' + encodeURIComponent(C.AD[code()]), '_blank');
+  }
+  function openMap() {
+    window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.AD[code()]), '_blank');
+  }
+  function closeMenus() {
+    var o = document.querySelectorAll('.lang.open');
+    for (var i = 0; i < o.length; i++) { o[i].classList.remove('open'); }
+  }
+  function langMenu(e, el) {
+    e.stopPropagation();
+    var p = el.parentNode, was = p.classList.contains('open');
+    closeMenus();
+    if (!was) { p.classList.add('open'); }
+  }
+  document.addEventListener('click', closeMenus);
+  function setLang(c) {
+    if (!(c in C.idx)) { c = C.codes[0]; }
+    CUR = C.idx[c];
+    var els = document.querySelectorAll('.L');
+    for (var i = 0; i < els.length; i++) { els[i].hidden = (els[i].getAttribute('data-l') !== c); }
+    document.documentElement.lang = c;
+    document.title = C.T[c];
+  }
+  function pickLang(c) {
+    var y = window.scrollY;
+    closeMenus();
+    setLang(c);
+    window.scrollTo(0, y);
+    try { localStorage.setItem('site-lang', c); } catch (e) {}
+  }
+  function detect() {
+    var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < ls.length; i++) {
+      var l = String(ls[i]).toLowerCase(), p = l.split('-')[0];
+      if (p === 'zh') {
+        var trad = /hant|tw|hk|mo/.test(l);
+        var pref = trad ? ['zh-Hant', 'zh'] : ['zh', 'zh-Hant'];
+        for (var k = 0; k < 2; k++) { if (pref[k] in C.idx) { return pref[k]; } }
+      } else {
+        for (var j = 0; j < C.codes.length; j++) { if (C.codes[j].split('-')[0] === p) { return C.codes[j]; } }
+      }
+    }
+    return C.codes[0];
+  }
+  (function () {
+    var s = null;
+    try { s = localStorage.getItem('site-lang'); } catch (e) {}
+    setLang(s && (s in C.idx) ? s : detect());
+  })();
+</script>
+</body>
+</html>
