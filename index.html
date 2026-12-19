@@ -776,6 +776,7 @@ var IMGS = {"0": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQs
     for (var b = 0; b < bs.length; b++) { bs[b].className = bs[b].getAttribute('data-lang') === LANG ? 'on' : ''; }
     document.getElementById('langCur').textContent = LANG_LABEL[LANG];
     applyDemos();
+    if (SW_LEAD !== null) buildSwitch();
     try { localStorage.setItem('mn-lang', LANG); } catch (e) {}
   }
 
@@ -887,17 +888,31 @@ var IMGS = {"0": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQs
     }
     READY.then(function () { fr.removeAttribute('src'); fr.srcdoc = siteHTML(style, key); });
   }
-  function buildSwitch() {
-    var box = document.getElementById('switch');
-    for (var i = 0; i < PHONE_BEST.length; i++) {
+  var PHONE_LEAD = {ko:'korean', ja:'japanese', fr:'french', zh:'dimsum', vi:'vietnamese', es:'mexican', de:'italian', en:'korean'};
+  function phoneList() {
+    var lead = PHONE_LEAD[LANG] || 'korean', out = [[lead, 'base']];
+    for (var i = 0; i < PHONE_BEST.length && out.length < 5; i++) {
       var k = PHONE_BEST[i][0], s = PHONE_BEST[i][1];
+      if (k !== lead) out.push([k, s]);
+      else if (s !== 'base' && out.length < 5 && lead === 'korean') out.push([k, s]);
+    }
+    if (lead !== 'korean' && !out.some(function (x) { return x[0] === 'korean'; })) out.splice(1, 0, ['korean', 'base']);
+    return out.slice(0, 5);
+  }
+  var SW_LEAD = null;
+  function buildSwitch() {
+    var box = document.getElementById('switch'), L = phoneList();
+    if (SW_LEAD === L[0][0]) return;
+    SW_LEAD = L[0][0]; box.innerHTML = '';
+    for (var i = 0; i < L.length; i++) {
+      var k = L[i][0], s = L[i][1];
       var b = document.createElement('button');
       b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('data-k', k); b.setAttribute('data-s', s);
       b.innerHTML = phoneLabel(k, s);
       b.onclick = (function (k, s) { return function () { showDemo(k, s); }; })(k, s);
       box.appendChild(b);
     }
-    if (PHONE_BEST.length) showDemo(PHONE_BEST[0][0], PHONE_BEST[0][1]);
+    showDemo(L[0][0], L[0][1]);
   }
 
   /* scale a 390px-wide site into the phone screen */
