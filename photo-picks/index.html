@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>한식 데모 사진 후보</title>
+<style>
+body{margin:0;background:#0d1117;color:#eef1f5;font:16px/1.55 -apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:26px;margin:0 0 6px}
+.lead{color:#9aa3af;margin:0 0 28px}
+section{margin:0 0 44px}
+h2{font-size:20px;margin:0 0 4px}
+.use{color:#9aa3af;font-size:14px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+figure{margin:0;background:#161b22;border:1px solid #262c36;border-radius:14px;overflow:hidden}
+figure.now{border-color:#FF9358}
+figure img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+figcaption{padding:10px 12px;font-size:14px}
+figcaption b{display:inline-block;min-width:26px;color:#FF9358;font-size:17px}
+figcaption a{color:#9aa3af;font-size:12px;display:block;margin-top:2px}
+.tag{font-size:12px;background:#FF9358;color:#1a0f07;border-radius:6px;padding:1px 6px;margin-left:6px;font-weight:700}
+.note{background:#1c222b;border-radius:12px;padding:12px 14px;color:#cbd2db;font-size:14px;margin:0 0 14px}
+</style>
+</head>
+<body>
+<main>
+<h1>한식 데모 사진 후보</h1>
+<p class="lead">주황 테두리가 지금 쓰는 사진(위키미디어)이고, 나머지는 Pexels 무료 사진 후보예요. 마음에 드는 번호를 알려주세요. (이 페이지는 검색에 안 나오는 임시 페이지예요.)</p>
+
+<section>
+<h2>1. 보쌈 자리</h2>
+<p class="use">쓰이는 곳: 한식 데모 첫 화면 슬라이드 2번째, 세트 메뉴 사진, 메인 홈페이지 한식 카드</p>
+<div class="grid" id="g1"></div>
+</section>
+
+<section>
+<h2>2. 부추전 자리</h2>
+<p class="use">쓰이는 곳: 한식 데모 메뉴 '바삭한 부추전'</p>
+<div class="grid" id="g2"></div>
+</section>
+
+<section>
+<h2>3. 도토리묵 무침 자리</h2>
+<p class="use">쓰이는 곳: 한식 데모 메뉴 '도토리묵 무침'</p>
+<p class="note">Pexels에는 도토리묵 사진이 없어요. 아래 사진 중 하나를 고르면 메뉴 이름도 사진에 맞게 바꿔야 해요 (예: 오이무침, 모둠 반찬).</p>
+<div class="grid" id="g3"></div>
+</section>
+</main>
+<script>
+{
+const P=id=>`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=600`;
+const W=f=>`https://commons.wikimedia.org/wiki/Special:FilePath/${f}?width=600`;
+const G={
+ g1:[['지금',W('KOCIS_BOSSAM,_napa_wraps_with_pork_(4617666185).jpg'),'',1],
+  ['A',P(31649639),'traditional-korean-bossam-with-kimchi-and-garlic-31649639'],
+  ['B',P(36964140),'fresh-asian-cuisine-with-lettuce-wraps-and-kimchi-36964140'],
+  ['C',P(8995922),'slices-of-fried-pork-belly-on-serving-plate-8995922'],
+  ['D',P(37396293),'authentic-korean-cuisine-spread-on-table-37396293'],
+  ['E',P(38141844),'traditional-korean-meal-with-side-dishes-on-rustic-table-38141844'],
+  ['F',P(8999080),'an-assortment-of-korean-food-on-a-table-8999080']],
+ g2:[['지금',W('Buchujeon(garlic_chive_pancake).jpg'),'',1],
+  ['G',P(12913663),'delicious-pajeon-on-a-plate-12913663'],
+  ['H',P(12913666),'close-up-of-dish-and-sauce-on-table-in-restaurant-12913666'],
+  ['I',P(8366715),'a-seafood-pancake-on-a-white-ceramic-plate-8366715'],
+  ['J',P(38976233),'close-up-of-spicy-kimchi-pancake-on-desk-38976233'],
+  ['K',P(15622969),'close-up-of-food-15622969']],
+ g3:[['지금',W('Korean_acorn_jelly-Dotorimuk-04.jpg'),'',1],
+  ['L',P(8994863),'a-close-up-shot-of-a-korean-side-dish-8994863'],
+  ['M',P(39044849),'authentic-korean-meal-with-kimchi-and-cucumber-salad-39044849'],
+  ['N',P(8983115),'slices-of-cucumber-with-chili-on-a-black-container-8983115'],
+  ['O',P(8954381),'close-up-shot-of-side-dish-in-a-white-plate-8954381'],
+  ['Q',P(8952662),'variety-of-cooked-vegetables-on-plate-8952662']]
+};
+for(const k in G){document.getElementById(k).innerHTML=G[k].map(([n,src,slug,now])=>`<figure class="${now?'now':''}"><img src="${src}" alt="" loading="lazy"><figcaption><b>${n}</b>${now?'<span class="tag">현재 사진</span>':''}${slug?`<a href="https://www.pexels.com/photo/${slug}/" target="_blank" rel="noopener">Pexels에서 크게 보기 ↗</a>`:''}</figcaption></figure>`).join('');}
+}
+</script>
+</body>
+</html>
