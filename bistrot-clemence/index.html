@@ -946,10 +946,38 @@
     }
     return C.codes[0];
   }
+  function fitLang(w) {
+    if (!w) return null;
+    if (w in C.idx) return w;
+    var p = String(w).split('-')[0];
+    for (var j = 0; j < C.codes.length; j++) { if (C.codes[j].split('-')[0] === p) return C.codes[j]; }
+    return null;
+  }
   (function () {
-    var s = null;
-    try { s = localStorage.getItem('site-lang'); } catch (e) {}
-    setLang(s && (s in C.idx) ? s : detect());
+    var s = null, geo = null;
+    try { s = localStorage.getItem('site-lang'); geo = localStorage.getItem('mn-geo'); } catch (e) {}
+    var c = fitLang(s);
+    if (s) { setLang(c || C.codes[0]); }
+    else {
+      setLang(fitLang(geo) || C.codes[0]);
+      if (/^https?:/.test(location.protocol)) {
+        var GEO = {KR:'ko', JP:'ja', CN:'zh', TW:'zh', HK:'zh', MO:'zh', VN:'vi', FR:'fr', MC:'fr', DE:'de', AT:'de', CH:'de', LI:'de',
+          ES:'es', MX:'es', AR:'es', CO:'es', CL:'es', PE:'es', VE:'es', EC:'es', GT:'es', CU:'es', BO:'es', DO:'es', HN:'es', PY:'es', SV:'es', NI:'es', CR:'es', PA:'es', UY:'es'};
+        fetch('/cdn-cgi/trace', { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.text() : ''; })
+          .then(function (t) {
+            var m = /(^|\n)loc=([A-Z]{2})/.exec(t || ''); if (!m) return;
+            var g = GEO[m[2]] || 'en';
+            try { localStorage.setItem('mn-geo', g); if (localStorage.getItem('site-lang')) return; } catch (e) {}
+            setLang(fitLang(g) || C.codes[0]);
+          }).catch(function () {});
+      }
+    }
+    window.addEventListener('storage', function (e) {
+      if (e.key !== 'site-lang') return;
+      if (!e.newValue) return; var c2 = fitLang(e.newValue) || C.codes[0];
+      var y = window.scrollY; setLang(c2); window.scrollTo(0, y);
+    });
   })();
 </script>
 </body>

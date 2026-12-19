@@ -768,6 +768,7 @@ var IMGS = {"0": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQs
   function saveLang() { try { localStorage.setItem('mn-lang-v2', LANG); } catch (e) {} }
   function setLang(l) {
     LANG = T[l] ? l : 'en';
+    try { localStorage.setItem('site-lang', LANG); } catch (e) {}
     var D = T[LANG];
     document.documentElement.lang = LANG;
     document.title = D.title;
