@@ -933,11 +933,6 @@
           }).catch(function () {});
       }
     }
-    window.addEventListener('storage', function (e) {
-      if (e.key !== 'site-lang') return;
-      if (!e.newValue) return; var c2 = fitLang(e.newValue) || C.codes[0];
-      var y = window.scrollY; setLang(c2); window.scrollTo(0, y);
-    });
   })();
 </script>
 </body>
