@@ -945,8 +945,25 @@ var IMGS = {"0": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQs
 
   (function () {
     var l = null;
-    try { l = localStorage.getItem('mn-lang-v2'); } catch (e) {}
-    if (!l || !T[l]) l = 'en';
+    var picked = null, geo = null;
+    try { picked = localStorage.getItem('mn-lang-v2'); geo = localStorage.getItem('mn-geo'); } catch (e) {}
+    l = (picked && T[picked]) ? picked : ((geo && T[geo]) ? geo : 'en');
+    if (!(picked && T[picked]) && /^https?:/.test(location.protocol)) {
+      var GEO = {KR:'ko', JP:'ja', CN:'zh', TW:'zh', HK:'zh', MO:'zh', VN:'vi', FR:'fr', MC:'fr', DE:'de', AT:'de', CH:'de', LI:'de',
+        ES:'es', MX:'es', AR:'es', CO:'es', CL:'es', PE:'es', VE:'es', EC:'es', GT:'es', CU:'es', BO:'es', DO:'es', HN:'es', PY:'es', SV:'es', NI:'es', CR:'es', PA:'es', UY:'es'};
+      var ctl = window.AbortController ? new AbortController() : null;
+      if (ctl) setTimeout(function () { ctl.abort(); }, 2500);
+      fetch('/cdn-cgi/trace', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (t) {
+          var m = /(^|\n)loc=([A-Z]{2})/.exec(t || ''); if (!m) return;
+          var g = GEO[m[2]] || 'en';
+          try { localStorage.setItem('mn-geo', g); } catch (e) {}
+          var now = null; try { now = localStorage.getItem('mn-lang-v2'); } catch (e) {}
+          if (!now && g !== LANG) setLang(g);
+        })
+        .catch(function () {});
+    }
     setLang(l);
     buildSwitch();
     fitPhone(); window.addEventListener('resize', fitPhone);
