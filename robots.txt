@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
 Sitemap: https://makenice-web.makenice.workers.dev/sitemap.xml
-Disallow: /photo-picks/
