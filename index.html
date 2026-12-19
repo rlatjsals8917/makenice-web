@@ -390,6 +390,13 @@ header .btn-main.btn-sm,nav .btn-main.btn-sm,.btn-main.btn-sm{background:#F3F1ED
 .ctid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.85rem;color:var(--mute);padding:2px 4px}
 .ctcard .fine{font-size:.85rem}
 @media(max-width:900px){.ctcard{padding:26px 20px}}
+</style><style id="fix2">
+.ctbtn{opacity:1!important;filter:none!important}
+.ctbtn.ig{background:#FF9358!important;color:#1A0F07!important;box-shadow:0 8px 22px -10px rgba(255,147,88,.7)}
+.ctbtn.ig:hover,.ctbtn.ig:active{background:#FFA470!important}
+.ctbtn.em{border-color:rgba(255,255,255,.35)!important;color:#fff!important}
+.phone .screen{background:#11151B!important;isolation:isolate}
+.phone iframe{background:transparent}
 </style></head>
 <body>
 
@@ -931,7 +938,7 @@ var IMGS = {"0": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQs
   /* scale a 390px-wide site into the phone screen */
   function fitPhone() {
     var s = document.getElementById('screen'), f = document.getElementById('heroFrame');
-    var k = s.clientWidth / 390;
+    var k = (s.clientWidth + 1) / 390;
     f.style.transform = 'scale(' + k + ')';
     f.style.height = (s.clientHeight / k) + 'px';
   }
