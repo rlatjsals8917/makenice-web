@@ -828,9 +828,22 @@ var IMGS = {"0": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQs
       bs[j].onclick = function () { CUR_STYLE = this.getAttribute('data-s'); renderStyleBar(); renderDemos(); };
     }
   }
+  /* 언어별 카드 순서: 그 나라에서 인기 많은 음식 순 */
+  var CARD_ORDER = {
+    ko: ['korean', 'japanese', 'italian', 'cafe', 'burger', 'brunch', 'dimsum', 'vietnamese', 'thai', 'mexican', 'french', 'indian'],
+    en: ['burger', 'mexican', 'italian', 'dimsum', 'japanese', 'brunch', 'cafe', 'korean', 'thai', 'indian', 'vietnamese', 'french'],
+    ja: ['japanese', 'italian', 'dimsum', 'korean', 'french', 'cafe', 'indian', 'burger', 'brunch', 'thai', 'vietnamese', 'mexican'],
+    zh: ['dimsum', 'japanese', 'korean', 'italian', 'burger', 'cafe', 'thai', 'french', 'brunch', 'vietnamese', 'mexican', 'indian'],
+    fr: ['french', 'italian', 'japanese', 'burger', 'dimsum', 'vietnamese', 'thai', 'indian', 'korean', 'cafe', 'brunch', 'mexican'],
+    de: ['italian', 'burger', 'dimsum', 'japanese', 'vietnamese', 'thai', 'indian', 'mexican', 'cafe', 'french', 'korean', 'brunch'],
+    es: ['mexican', 'italian', 'japanese', 'burger', 'dimsum', 'cafe', 'brunch', 'korean', 'french', 'thai', 'indian', 'vietnamese'],
+    vi: ['vietnamese', 'korean', 'japanese', 'dimsum', 'thai', 'cafe', 'italian', 'burger', 'brunch', 'french', 'mexican', 'indian']
+  };
   function renderDemos() {
     var D = T[LANG], g = document.getElementById('demoGrid'), h = '';
-    for (var key in CARD) {
+    var ORD = CARD_ORDER[LANG] || Object.keys(CARD);
+    for (var o = 0; o < ORD.length; o++) {
+      var key = ORD[o]; if (!CARD[key]) continue;
       h += '<a class="demo in" data-k="' + key + '" rel="noopener">' +
         '<div class="img"><img src="' + CARD[key].img + '" alt="" loading="lazy"' + (key === 'korean' ? ' style="filter:brightness(1.1) saturate(1.25)"' : '') + '>' +
         '<span class="badge">🌐 ' + D.langsN.replace('{n}', CARD[key].langs) + '</span></div>' +
