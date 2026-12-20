@@ -523,7 +523,29 @@ background:linear-gradient(90deg,#4A505C,#2B2F38) 0 0/100% 11% no-repeat,linear-
 @media(max-width:900px){.phone::before,.phone::after{width:2.5px!important}.phone::before{left:-2px!important}.phone::after{right:-2px!important}}
 </style><style id="v11s">.phone{background:#08090C!important}
 .phone .screen{box-shadow:none!important;background:#F7F4EE!important}
-.phone{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 0 0 2.5px #2E333D,0 0 0 .5px rgba(0,0,0,.8),0 24px 40px -12px rgba(0,0,0,.7)!important}</style></head>
+.phone{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 0 0 2.5px #2E333D,0 0 0 .5px rgba(0,0,0,.8),0 24px 40px -12px rgba(0,0,0,.7)!important}</style><style id="v11t">
+.hub-core::after{display:none!important}
+.hub .chip{transition:none}
+@media(max-width:900px){
+ .hq{padding:20px 16px!important;gap:14px!important}
+ .hq-h{font-size:1.2rem!important}
+ .hub{min-height:0!important;grid-template-columns:1fr auto 1fr!important;grid-template-rows:auto auto auto!important;gap:12px 8px!important;padding:14px 0}
+ .hub-core{width:78px!important;height:78px!important}
+ .hub-core b{font-size:.72rem!important}
+ .hub .chip{font-size:.66rem!important;padding:5px 8px!important}
+}
+@media(max-width:560px){
+ #why .pains{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin-bottom:24px!important}
+ .pain{padding:14px 12px 12px!important;border-radius:14px!important}
+ .pain .pn{font-size:.7rem}
+ .pain h3{font-size:.86rem!important;line-height:1.35!important;margin:4px 0 6px!important}
+ .pain p{font-size:.76rem!important;line-height:1.5!important}
+ .gains{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;margin-bottom:36px!important}
+ .gain{padding:12px 10px!important;border-radius:14px!important}
+ .gain h4{font-size:.78rem!important;line-height:1.35!important;margin-bottom:6px!important}
+ .gain p{font-size:.72rem!important;line-height:1.45!important}
+}
+</style></head>
 <body>
 
 <header>
@@ -1286,7 +1308,7 @@ var IMGS = {"0": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQs
     raf = visible ? requestAnimationFrame(frame) : 0;
     var t = (now - t0) / 1000, g = geo();
     ctx.clearRect(0, 0, W, H);
-    var maxR = Math.max(W, H) * 0.46;
+    var maxR = g.cr + Math.min(W, H) * 0.30;
     // soft halo
     var hr = g.cr * (2.1 + 0.15 * Math.sin(t * 1.9));
     var hg = ctx.createRadialGradient(g.cx, g.cy, g.cr * 0.9, g.cx, g.cy, hr);
@@ -1304,16 +1326,16 @@ var IMGS = {"0": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQs
       var ph = ((t / PERIOD) + k / WAVES) % 1, e2 = ease(ph), rr = g.cr + e2 * (maxR - g.cr), al = Math.pow(1 - ph, 1.6);
       radii.push(rr);
       var band = ctx.createRadialGradient(g.cx, g.cy, Math.max(g.cr, rr - 26), g.cx, g.cy, rr);
-      band.addColorStop(0, 'rgba(255,122,61,0)'); band.addColorStop(1, 'rgba(255,122,61,' + (0.10 * al).toFixed(3) + ')');
+      band.addColorStop(0, 'rgba(255,122,61,0)'); band.addColorStop(1, 'rgba(255,122,61,' + (0.07 * al).toFixed(3) + ')');
       ctx.fillStyle = band; ctx.beginPath(); ctx.arc(g.cx, g.cy, rr, 0, 6.2832); ctx.fill();
-      ctx.strokeStyle = 'rgba(255,160,110,' + (0.55 * al).toFixed(3) + ')'; ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(255,160,110,' + (0.40 * al).toFixed(3) + ')'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.arc(g.cx, g.cy, rr, 0, 6.2832); ctx.stroke();
     }
     // light up a chip as a wave reaches it
     var dRef = Math.min.apply(null, g.ends.map(function (e) { return e.d; }));
     var onAll = radii.some(function (r) { return Math.abs(r - dRef) < 24; });
     g.ends.forEach(function (e, i) {
-      var on = onAll;
+      var on = true;
       if (on !== chips[i]._on) { chips[i]._on = on; chips[i].classList.toggle('lit', on); }
     });
   }
