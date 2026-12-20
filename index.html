@@ -569,8 +569,8 @@ background:linear-gradient(90deg,#4A505C,#2B2F38) 0 0/100% 11% no-repeat,linear-
 }
 </style><style id="v11w">.gain p{color:#C3C9D2!important}@media(max-width:560px){.gain{padding:14px 12px!important}.gain h4{font-size:.86rem!important;margin-bottom:6px!important}.gain p{font-size:.78rem!important;line-height:1.5!important}}</style><style id="v11x">.hub-core{background:linear-gradient(140deg,#FFC08A 0%,#FF9A55 30%,#FF7A3D 58%,#E8501A 100%)!important}</style><style id="v11y">.hub-core{background:radial-gradient(circle at 30% 24%,rgba(255,236,214,.85) 0%,rgba(255,236,214,0) 34%),linear-gradient(140deg,#FFC48F 0%,#FF934D 32%,#FF6A2B 62%,#C9390C 100%)!important}
 @media(max-width:900px){.vs-row{grid-template-columns:1fr 72px 72px!important;column-gap:10px}.vs-h b{line-height:1.3;word-break:keep-all}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"><style id="v11z">.hub-core{background:linear-gradient(180deg,#EE2A24 0%,#F4502B 22%,#FF7A3D 52%,#FFA36F 78%,#FFC9A6 100%)!important;box-shadow:0 10px 30px -10px rgba(238,60,36,.55)!important}
-.hub-core b{font-family:'Pretendard Variable','Pretendard','Plus Jakarta Sans','Noto Sans KR',sans-serif!important;font-weight:800!important;color:#fff!important;letter-spacing:-.02em;text-shadow:0 1px 6px rgba(150,30,0,.35)}</style><style id="v12a">@font-face{font-family:'S-CoreDream';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-7ExtraBold.woff') format('woff');font-weight:800;font-display:swap}
-.hub-core b{font-family:'S-CoreDream','Pretendard Variable','Pretendard','Noto Sans KR',sans-serif!important;font-weight:800!important;letter-spacing:-.01em}</style></head>
+.hub-core b{font-family:'Pretendard Variable','Pretendard','Plus Jakarta Sans','Noto Sans KR',sans-serif!important;font-weight:800!important;color:#fff!important;letter-spacing:-.02em;text-shadow:0 1px 6px rgba(150,30,0,.35)}</style><style id="v12a">@font-face{font-family:'S-CoreDream';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-6Bold.woff') format('woff');font-weight:700;font-display:swap}
+.hub-core b{font-family:'S-CoreDream','Pretendard Variable','Pretendard','Noto Sans KR',sans-serif!important;font-weight:700!important;letter-spacing:-.01em}</style><style id="v12b">.hub-core b{font-size:.84rem!important}@media(max-width:900px){.hub-core b{font-size:.66rem!important}}</style></head>
 <body>
 
 <header>
@@ -1335,7 +1335,7 @@ var IMGS = {"0": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQs
     ctx.clearRect(0, 0, W, H);
     var maxR = g.cr + Math.min(W, H) * 0.30;
     // soft halo
-    var hr = g.cr * (1.55 + 0.08 * Math.sin(t * 1.9));
+    var hr = g.cr * 1.28;
     var hg = ctx.createRadialGradient(g.cx, g.cy, g.cr * 0.9, g.cx, g.cy, hr);
     hg.addColorStop(0, 'rgba(255,122,61,0.22)'); hg.addColorStop(1, 'rgba(255,122,61,0)');
     ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(g.cx, g.cy, hr, 0, 6.2832); ctx.fill();
