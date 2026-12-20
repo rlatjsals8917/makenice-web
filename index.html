@@ -1085,7 +1085,7 @@ var IMGS = {"0": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQs
     var cards = g.querySelectorAll('.demo');
     for (var i = 0; i < cards.length; i++) { bindOpen(cards[i], CUR_STYLE, cards[i].getAttribute('data-k')); }
   }
-  function phoneLabel(k, s) { var D = T[LANG]; return '<b>' + D.names[k] + '</b><small>' + D.styleNames[s] + '</small>'; }
+  function phoneLabel(k, s) { var D = T[LANG]; return '<b>' + D.styleNames[s] + '</b><small>' + D.names[k] + '</small>'; }
   function applyDemos() {
     renderStyleBar();
     renderDemos();
