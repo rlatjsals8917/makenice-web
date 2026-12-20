@@ -501,7 +501,7 @@ linear-gradient(90deg,#20232a,#585e6b 60%,#2c3038) 0 38%/100% 25% no-repeat,
 linear-gradient(90deg,#20232a,#585e6b 60%,#2c3038) 0 100%/100% 25% no-repeat}
 .phone::after{right:-3px;top:27%;height:15%;background:linear-gradient(270deg,#20232a,#585e6b 60%,#2c3038)}
 @media(max-width:900px){.phone::before,.phone::after{width:2.5px}.phone::before{left:-2.5px}.phone::after{right:-2.5px}}
-</style><style id="v11r">.phone .screen::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px #050608;pointer-events:none;z-index:5}</style><style id="hubfx">.hub{isolation:isolate}.hub-fx{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);z-index:0;pointer-events:none}
+</style><style id="hubfx">.hub{isolation:isolate}.hub-fx{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);z-index:0;pointer-events:none}
 .hub .chip,.hub .hub-core{position:relative;z-index:1}
 .hub-core{animation:hubBreath 3.2s ease-in-out infinite}
 @keyframes hubBreath{0%,100%{box-shadow:0 0 0 10px rgba(255,122,61,.14),0 0 0 22px rgba(255,122,61,.06),0 0 40px rgba(255,122,61,.25)}50%{box-shadow:0 0 0 12px rgba(255,122,61,.18),0 0 0 26px rgba(255,122,61,.07),0 0 60px rgba(255,122,61,.42)}}
@@ -521,7 +521,9 @@ linear-gradient(90deg,#20232a,#585e6b 60%,#2c3038) 0 100%/100% 25% no-repeat}
 background:linear-gradient(90deg,#4A505C,#2B2F38) 0 0/100% 11% no-repeat,linear-gradient(90deg,#4A505C,#2B2F38) 0 38%/100% 25% no-repeat,linear-gradient(90deg,#4A505C,#2B2F38) 0 100%/100% 25% no-repeat!important}
 .phone::after{right:-2.5px!important;border-radius:0 2px 2px 0;background:linear-gradient(270deg,#4A505C,#2B2F38)!important}
 @media(max-width:900px){.phone::before,.phone::after{width:2.5px!important}.phone::before{left:-2px!important}.phone::after{right:-2px!important}}
-</style></head>
+</style><style id="v11s">.phone{background:#08090C!important}
+.phone .screen{box-shadow:none!important;background:#F7F4EE!important}
+.phone{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 0 0 2.5px #2E333D,0 0 0 .5px rgba(0,0,0,.8),0 24px 40px -12px rgba(0,0,0,.7)!important}</style></head>
 <body>
 
 <header>
@@ -1117,9 +1119,10 @@ var IMGS = {"0": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQs
   /* scale a 390px-wide site into the phone screen */
   function fitPhone() {
     var s = document.getElementById('screen'), f = document.getElementById('heroFrame');
-    var k = (s.clientWidth + 1) / 390;
+    var k = (s.clientWidth + 2) / 390;
+    f.style.left = '-1px'; f.style.top = '-1px';
     f.style.transform = 'scale(' + k + ')';
-    f.style.height = (s.clientHeight / k) + 'px';
+    f.style.height = ((s.clientHeight + 2) / k) + 'px';
   }
 
   (function () {
