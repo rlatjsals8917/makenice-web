@@ -570,7 +570,7 @@ background:linear-gradient(90deg,#4A505C,#2B2F38) 0 0/100% 11% no-repeat,linear-
 </style><style id="v11w">.gain p{color:#C3C9D2!important}@media(max-width:560px){.gain{padding:14px 12px!important}.gain h4{font-size:.86rem!important;margin-bottom:6px!important}.gain p{font-size:.78rem!important;line-height:1.5!important}}</style><style id="v11x">.hub-core{background:linear-gradient(140deg,#FFC08A 0%,#FF9A55 30%,#FF7A3D 58%,#E8501A 100%)!important}</style><style id="v11y">.hub-core{background:radial-gradient(circle at 30% 24%,rgba(255,236,214,.85) 0%,rgba(255,236,214,0) 34%),linear-gradient(140deg,#FFC48F 0%,#FF934D 32%,#FF6A2B 62%,#C9390C 100%)!important}
 @media(max-width:900px){.vs-row{grid-template-columns:1fr 72px 72px!important;column-gap:10px}.vs-h b{line-height:1.3;word-break:keep-all}}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css"><style id="v11z">.hub-core{background:linear-gradient(180deg,#EE2A24 0%,#F4502B 22%,#FF7A3D 52%,#FFA36F 78%,#FFC9A6 100%)!important;box-shadow:0 10px 30px -10px rgba(238,60,36,.55)!important}
 .hub-core b{font-family:'Pretendard Variable','Pretendard','Plus Jakarta Sans','Noto Sans KR',sans-serif!important;font-weight:800!important;color:#fff!important;letter-spacing:-.02em;text-shadow:0 1px 6px rgba(150,30,0,.35)}</style><style id="v12a">@font-face{font-family:'S-CoreDream';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-6Bold.woff') format('woff');font-weight:700;font-display:swap}
-.hub-core b{font-family:'S-CoreDream','Pretendard Variable','Pretendard','Noto Sans KR',sans-serif!important;font-weight:700!important;letter-spacing:-.01em}</style><style id="v12b">.hub-core b{font-size:.84rem!important}@media(max-width:900px){.hub-core b{font-size:.66rem!important}}</style><style id="v12c">.cu p b.noai{color:#60A5FA!important;font-weight:700}</style><style id="v12d">.pay{padding:9px 18px 17px!important}.pay>b:first-child{display:inline-block;line-height:1.3}</style><style id="v12e">.ln-links{display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex-shrink:0}.live-note .other-v{color:var(--mute);font-weight:600}</style><style id="v12g">.live-note{gap:8px!important}.live-note>span[data-t=liveNote]{position:relative;top:5px}.ln-links{gap:12px!important;margin-left:-4px}.live-note .other-v{color:#D9DEE5!important;font-weight:700!important}</style><style id="v12h">@media(max-width:900px){.ln-links{gap:24px!important}.ln-links a{padding:2px 0}}</style></head>
+.hub-core b{font-family:'S-CoreDream','Pretendard Variable','Pretendard','Noto Sans KR',sans-serif!important;font-weight:700!important;letter-spacing:-.01em}</style><style id="v12b">.hub-core b{font-size:.84rem!important}@media(max-width:900px){.hub-core b{font-size:.66rem!important}}</style><style id="v12c">.cu p b.noai{color:#60A5FA!important;font-weight:700}</style><style id="v12d">.pay{padding:9px 18px 17px!important}.pay>b:first-child{display:inline-block;line-height:1.3}</style></head>
 <body>
 
 <header>
@@ -612,7 +612,7 @@ background:linear-gradient(90deg,#4A505C,#2B2F38) 0 0/100% 11% no-repeat,linear-
         </div>
       </div>
       <div class="switch" id="switch" role="tablist" aria-label="Demo sites"></div>
-      <div class="live-note"><i></i><span data-t="liveNote">Sample sites. Your real website is custom-built in far more detail.</span> <span class="ln-links"><a id="openNew" href="#" target="_blank" rel="noopener" data-t="openNew">Visit the Site ↗</a><a class="other-v" href="#demos" data-t="otherV">See other versions ↘</a></span></div>
+      <div class="live-note"><i></i><span data-t="liveNote">Sample sites. Your real website is custom-built in far more detail.</span> <a id="openNew" href="#" target="_blank" rel="noopener" data-t="openNew">Visit the Site ↗</a></div>
     </div>
   </div>
 </section>
@@ -1399,6 +1399,17 @@ var IMGS = {"0": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQs
   var V = {"ko": {"openNew": "직접 가서 보기 ↗", "cta2": "실시간 샘플 더 보기"}, "en": {"openNew": "Visit the Site ↗", "cta2": "See More Live Samples"}, "es": {"openNew": "Visitar el Sitio ↗", "cta2": "Ver más muestras en vivo"}, "zh": {"openNew": "打开网站 ↗", "cta2": "查看更多实时示例"}, "ja": {"openNew": "サイトを開く ↗", "cta2": "ライブサンプルをもっと見る"}, "vi": {"openNew": "Mở Website ↗", "cta2": "Xem thêm mẫu trực tiếp"}, "fr": {"openNew": "Ouvrir le Site ↗", "cta2": "Voir plus d’exemples en direct"}, "de": {"openNew": "Website öffnen ↗", "cta2": "Mehr Live-Beispiele ansehen"}};
   for (var l in V) { if (T[l]) Object.assign(T[l], V[l]); }
   setLang(LANG);
+})();
+</script>
+<script id="v12ijs">
+(function () {
+  var a = document.getElementById('openNew'); if (!a) return;
+  a.addEventListener('click', function (e) {
+    if (window.matchMedia('(max-width: 900px)').matches) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      var t = document.getElementById('demos'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, true);
 })();
 </script>
 </body>
