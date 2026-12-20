@@ -1310,8 +1310,10 @@ var IMGS = {"0": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQs
       ctx.beginPath(); ctx.arc(g.cx, g.cy, rr, 0, 6.2832); ctx.stroke();
     }
     // light up a chip as a wave reaches it
+    var dRef = Math.min.apply(null, g.ends.map(function (e) { return e.d; }));
+    var onAll = radii.some(function (r) { return Math.abs(r - dRef) < 24; });
     g.ends.forEach(function (e, i) {
-      var on = radii.some(function (r) { return Math.abs(r - e.d) < 22; });
+      var on = onAll;
       if (on !== chips[i]._on) { chips[i]._on = on; chips[i].classList.toggle('lit', on); }
     });
   }
