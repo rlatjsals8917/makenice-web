@@ -501,7 +501,13 @@ linear-gradient(90deg,#20232a,#585e6b 60%,#2c3038) 0 38%/100% 25% no-repeat,
 linear-gradient(90deg,#20232a,#585e6b 60%,#2c3038) 0 100%/100% 25% no-repeat}
 .phone::after{right:-3px;top:27%;height:15%;background:linear-gradient(270deg,#20232a,#585e6b 60%,#2c3038)}
 @media(max-width:900px){.phone::before,.phone::after{width:2.5px}.phone::before{left:-2.5px}.phone::after{right:-2.5px}}
-</style><style id="v11r">.phone .screen::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px #050608;pointer-events:none;z-index:5}</style></head>
+</style><style id="v11r">.phone .screen::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px #050608;pointer-events:none;z-index:5}</style><style id="hubfx">.hub{isolation:isolate}.hub-fx{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);z-index:0;pointer-events:none}
+.hub .chip,.hub .hub-core{position:relative;z-index:1}
+.hub-core{animation:hubBreath 3.2s ease-in-out infinite}
+@keyframes hubBreath{0%,100%{box-shadow:0 0 0 10px rgba(255,122,61,.14),0 0 0 22px rgba(255,122,61,.06),0 0 40px rgba(255,122,61,.25)}50%{box-shadow:0 0 0 12px rgba(255,122,61,.18),0 0 0 26px rgba(255,122,61,.07),0 0 60px rgba(255,122,61,.42)}}
+.hub-core{background:radial-gradient(circle at 36% 30%,#FFA36B 0%,#FF7A3D 52%,#E95A1E 100%)!important}
+@media(max-width:560px){.hub-core{width:96px!important;height:96px!important}.hub-core b{font-size:.8rem}.hub .chip{font-size:.7rem;padding:6px 9px;overflow:visible;text-overflow:clip;max-width:100%;white-space:normal;text-align:center;line-height:1.25;border-radius:14px}}
+@media(prefers-reduced-motion:reduce){.hub-core{animation:none}}</style></head>
 <body>
 
 <header>
@@ -608,7 +614,7 @@ linear-gradient(90deg,#20232a,#585e6b 60%,#2c3038) 0 100%/100% 25% no-repeat}
     <h3 class="hq-h" data-t="dsH">Your website is your restaurant’s digital flagship.</h3>
     <p data-t="dsP">Instagram, Google Maps, review sites and booking apps are the branches where guests first meet you. More branches are great, but when each one says something different, guests get confused and you spend your time keeping them in sync. Your website is the flagship they all point back to: the accurate menu and prices, hours, location and how to book, all in one place. Your Instagram bio link and the website field on your map listings all lead here.</p>
   </div>
-  <div class="hub" aria-hidden="true">
+  <div class="hub" aria-hidden="true"><canvas class="hub-fx"></canvas>
     <span class="chip c0">Instagram</span><span class="chip c1" data-t="li1n">Google Maps</span><span class="chip c2" data-t="li2n">Apple Maps</span><span class="chip c3" data-t="li3n">OpenTable</span><span class="chip c4" data-t="li4n">Resy</span>
     <div class="hub-core"><b data-t="dsHub">Your website</b></div>
   </div>
@@ -1236,6 +1242,74 @@ var IMGS = {"0": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQs
   var V = {"ko": "우리 가게 맞춤 디자인 (5가지 스타일 또는 원하는 스타일로)", "en": "Custom design (5 styles, or any style you want)", "ja": "オリジナルデザイン（5スタイル、またはご希望のスタイル）", "zh": "为您的餐厅定制设计（5 种风格，或您想要的风格）", "es": "Diseño a medida (5 estilos o el que tú quieras)", "fr": "Design sur mesure (5 styles, ou celui de votre choix)", "de": "Individuelles Design (5 Stile oder Ihr Wunschstil)", "vi": "Thiết kế riêng (5 phong cách hoặc theo ý bạn)"};
   for (var l in V) { if (T[l]) T[l].pq1 = V[l]; }
   setLang(LANG);
+})();
+</script>
+<script id="hubfxjs">
+(function () {
+  var hub = document.querySelector('.hub'); if (!hub) return;
+  var cv = hub.querySelector('.hub-fx'), ctx = cv.getContext('2d');
+  var core = hub.querySelector('.hub-core'), chips = [].slice.call(hub.querySelectorAll('.chip'));
+  var COLORS = ['#E1306C', '#22C55E', '#FACC15', '#38BDF8', '#FB7185'];
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0, H = 0, dpr = 1, visible = false, raf = 0, last = 0, t0 = performance.now();
+  var parts = [], stars = [];
+  function size() {
+    var r = cv.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    stars = []; var n = Math.round(W * H / 9000);
+    for (var i = 0; i < n; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, p: Math.random() * 6.28, s: 0.6 + Math.random() * 0.9 });
+  }
+  function geo() {
+    var b = cv.getBoundingClientRect(), c = core.getBoundingClientRect();
+    var g = { cx: c.left - b.left + c.width / 2, cy: c.top - b.top + c.height / 2, cr: c.width / 2, ends: [] };
+    chips.forEach(function (el) { var r = el.getBoundingClientRect(); g.ends.push({ x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2 }); });
+    return g;
+  }
+  function spawn(i) { parts.push({ i: i, k: 0, v: 0.22 + Math.random() * 0.18 }); }
+  function frame(now) {
+    raf = visible ? requestAnimationFrame(frame) : 0;
+    var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+    var t = (now - t0) / 1000, g = geo();
+    ctx.clearRect(0, 0, W, H);
+    // stars
+    for (var i = 0; i < stars.length; i++) { var st = stars[i]; ctx.globalAlpha = 0.12 + 0.18 * (0.5 + 0.5 * Math.sin(t * st.s + st.p)); ctx.fillStyle = '#fff'; ctx.fillRect(st.x, st.y, 1.3, 1.3); }
+    ctx.globalAlpha = 1;
+    // ripples
+    var maxR = Math.max(W, H) * 0.42;
+    for (var k = 0; k < 3; k++) {
+      var ph = ((t / 3.6) + k / 3) % 1, rr = g.cr + ph * (maxR - g.cr);
+      ctx.beginPath(); ctx.arc(g.cx, g.cy, rr, 0, 6.2832);
+      ctx.strokeStyle = 'rgba(255,122,61,' + (0.38 * (1 - ph)).toFixed(3) + ')'; ctx.lineWidth = 1.4; ctx.stroke();
+    }
+    // lines
+    ctx.setLineDash([3, 6]); ctx.lineDashOffset = -t * 14; ctx.lineWidth = 1;
+    g.ends.forEach(function (e, i) {
+      ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(g.cx, g.cy);
+      ctx.strokeStyle = 'rgba(255,255,255,0.13)'; ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    // particles flowing into the core
+    if (Math.random() < dt * 3.2) spawn(Math.floor(Math.random() * chips.length));
+    for (var j = parts.length - 1; j >= 0; j--) {
+      var p = parts[j]; p.k += p.v * dt; var e = g.ends[p.i];
+      if (!e || p.k >= 1) { parts.splice(j, 1); continue; }
+      var dx = g.cx - e.x, dy = g.cy - e.y, len = Math.hypot(dx, dy) || 1;
+      var endK = 1 - (g.cr / len); if (p.k > endK) { parts.splice(j, 1); continue; }
+      var x = e.x + dx * p.k, y = e.y + dy * p.k, a = Math.min(1, p.k * 6, (endK - p.k) * 8);
+      ctx.globalAlpha = a; ctx.fillStyle = COLORS[p.i % 5];
+      ctx.shadowColor = COLORS[p.i % 5]; ctx.shadowBlur = 8;
+      ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 6.2832); ctx.fill();
+      ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+    }
+  }
+  function start() { if (!raf && !reduce) { last = 0; raf = requestAnimationFrame(frame); } }
+  size(); window.addEventListener('resize', size);
+  if (reduce) { visible = false; frame(performance.now()); return; }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); }, { rootMargin: '80px' }).observe(hub);
+  } else { visible = true; start(); }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) visible = false; else { var r = hub.getBoundingClientRect(); visible = r.bottom > 0 && r.top < innerHeight; start(); } });
 })();
 </script>
 </body>
