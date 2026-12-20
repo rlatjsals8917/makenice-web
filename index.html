@@ -864,7 +864,7 @@ var IMGS = {"0": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQs
   /* 📱 첫 화면 휴대폰에 보여줄 조합: [음식 종류, 스타일]
      음식 종류: korean, italian, japanese, brunch, mexican, french, thai, dimsum, vietnamese, indian, burger, cafe
      스타일: base(기본), minimal, cozy, bold, elegant */
-  var PHONE_BEST = [['korean', 'base'], ['brunch', 'cozy'], ['cafe', 'minimal'], ['japanese', 'elegant'], ['burger', 'bold']];
+  var PHONE_BEST = [['brunch', 'base'], ['korean', 'cozy'], ['cafe', 'minimal'], ['japanese', 'elegant'], ['burger', 'bold']];
   var STYLES = ['base', 'minimal', 'cozy', 'bold', 'elegant'];
   var CUR_STYLE = 'base';
 
@@ -1139,7 +1139,7 @@ var IMGS = {"0": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQs
   var PHONE_LEAD = {ko:'korean', ja:'japanese', fr:'french', zh:'dimsum', vi:'vietnamese', es:'mexican', de:'italian', en:'burger'};
   function phoneList() {
     var lead = PHONE_LEAD[LANG] || 'korean';
-    if (lead === 'korean') return [['korean', 'base'], ['brunch', 'cozy'], ['cafe', 'minimal'], ['japanese', 'elegant'], ['burger', 'bold']];
+    if (lead === 'korean') return [['brunch', 'base'], ['korean', 'cozy'], ['cafe', 'minimal'], ['japanese', 'elegant'], ['burger', 'bold']];
     return [
       [lead, 'base'],
       ['korean', 'cozy'],
