@@ -567,7 +567,7 @@ background:linear-gradient(90deg,#4A505C,#2B2F38) 0 0/100% 11% no-repeat,linear-
  #why .pains{margin-bottom:40px!important}
  .cu-note{margin-top:24px!important}
 }
-</style></head>
+</style><style id="v11w">.gain p{color:#C3C9D2!important}@media(max-width:560px){.gain{padding:14px 12px!important}.gain h4{font-size:.86rem!important;margin-bottom:6px!important}.gain p{font-size:.78rem!important;line-height:1.5!important}}</style></head>
 <body>
 
 <header>
@@ -1368,6 +1368,13 @@ var IMGS = {"0": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQs
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); }, { rootMargin: '80px' }).observe(hub);
   } else { visible = true; start(); }
   document.addEventListener('visibilitychange', function () { if (document.hidden) visible = false; else { var r = hub.getBoundingClientRect(); visible = r.bottom > 0 && r.top < innerHeight; start(); } });
+})();
+</script>
+<script id="v11wjs">
+(function () {
+  var V = {"ko": {"ds1h": "예약이 늘어요", "ds1p": "메뉴 보고 바로 전화·예약.", "ds2h": "신뢰가 생겨요", "ds2p": "공식 홈페이지는 믿음을 줘요.", "ds3h": "시간을 아껴요", "ds3p": "반복 질문은 링크 하나로."}, "en": {"ds1h": "More bookings", "ds1p": "See the menu, then call or book.", "ds2h": "Instant trust", "ds2p": "An official site builds confidence.", "ds3h": "Time back", "ds3p": "One link answers repeat questions."}, "ja": {"ds1h": "予約が増える", "ds1p": "メニューを見てすぐ電話・予約。", "ds2h": "信頼が生まれる", "ds2p": "公式サイトは安心感を与えます。", "ds3h": "時間が戻る", "ds3p": "よくある質問はリンク一つで。"}, "zh": {"ds1h": "预订变多", "ds1p": "看完菜单直接打电话、预订。", "ds2h": "建立信任", "ds2p": "官方网站让人更放心。", "ds3h": "省下时间", "ds3p": "重复问题一个链接搞定。"}, "es": {"ds1h": "Más reservas", "ds1p": "Ven la carta y llaman o reservan.", "ds2h": "Más confianza", "ds2p": "Una web oficial da seguridad.", "ds3h": "Más tiempo", "ds3p": "Un enlace responde las dudas."}, "fr": {"ds1h": "Plus de réservations", "ds1p": "La carte, puis appel ou réservation.", "ds2h": "Plus de confiance", "ds2p": "Un site officiel rassure.", "ds3h": "Du temps gagné", "ds3p": "Un lien répond aux questions."}, "de": {"ds1h": "Mehr Reservierungen", "ds1p": "Karte sehen, sofort anrufen oder buchen.", "ds2h": "Mehr Vertrauen", "ds2p": "Eine offizielle Website überzeugt.", "ds3h": "Mehr Zeit", "ds3p": "Ein Link beantwortet Fragen."}, "vi": {"ds1h": "Thêm lượt đặt bàn", "ds1p": "Xem thực đơn rồi gọi, đặt bàn ngay.", "ds2h": "Tạo niềm tin", "ds2p": "Website chính thức tạo sự yên tâm.", "ds3h": "Tiết kiệm thời gian", "ds3p": "Một link trả lời mọi câu hỏi."}};
+  for (var l in V) { if (T[l]) Object.assign(T[l], V[l]); }
+  setLang(LANG);
 })();
 </script>
 </body>
