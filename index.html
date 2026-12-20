@@ -501,7 +501,7 @@ linear-gradient(90deg,#20232a,#585e6b 60%,#2c3038) 0 38%/100% 25% no-repeat,
 linear-gradient(90deg,#20232a,#585e6b 60%,#2c3038) 0 100%/100% 25% no-repeat}
 .phone::after{right:-3px;top:27%;height:15%;background:linear-gradient(270deg,#20232a,#585e6b 60%,#2c3038)}
 @media(max-width:900px){.phone::before,.phone::after{width:2.5px}.phone::before{left:-2.5px}.phone::after{right:-2.5px}}
-</style></head>
+</style><style id="v11r">.phone .screen::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px #050608;pointer-events:none;z-index:5}</style></head>
 <body>
 
 <header>
@@ -1062,7 +1062,7 @@ var IMGS = {"0": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQs
     }
     READY.then(function () {
       fr.removeAttribute('src');
-      fr.srcdoc = siteHTML(style, key).replace("try { s = localStorage.getItem('site-lang'); } catch (e) {}",
+      fr.srcdoc = siteHTML(style, key).replace('</head>', '<style id="phonefix">.slide{transform:none!important;backface-visibility:hidden}</style></head>').replace("try { s = localStorage.getItem('site-lang'); } catch (e) {}",
         "var PHONE_SITE_LANG = '" + LANG + "'; s = (function (w) { if (w in C.idx) return w; for (var j = 0; j < C.codes.length; j++) { if (C.codes[j].split('-')[0] === w) return C.codes[j]; } return C.codes[0]; })(PHONE_SITE_LANG);");
     });
   }
