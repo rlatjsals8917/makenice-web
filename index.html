@@ -567,7 +567,8 @@ background:linear-gradient(90deg,#4A505C,#2B2F38) 0 0/100% 11% no-repeat,linear-
  #why .pains{margin-bottom:40px!important}
  .cu-note{margin-top:24px!important}
 }
-</style><style id="v11w">.gain p{color:#C3C9D2!important}@media(max-width:560px){.gain{padding:14px 12px!important}.gain h4{font-size:.86rem!important;margin-bottom:6px!important}.gain p{font-size:.78rem!important;line-height:1.5!important}}</style><style id="v11x">.hub-core{background:linear-gradient(140deg,#FFC08A 0%,#FF9A55 30%,#FF7A3D 58%,#E8501A 100%)!important}</style></head>
+</style><style id="v11w">.gain p{color:#C3C9D2!important}@media(max-width:560px){.gain{padding:14px 12px!important}.gain h4{font-size:.86rem!important;margin-bottom:6px!important}.gain p{font-size:.78rem!important;line-height:1.5!important}}</style><style id="v11x">.hub-core{background:linear-gradient(140deg,#FFC08A 0%,#FF9A55 30%,#FF7A3D 58%,#E8501A 100%)!important}</style><style id="v11y">.hub-core{background:radial-gradient(circle at 30% 24%,rgba(255,236,214,.85) 0%,rgba(255,236,214,0) 34%),linear-gradient(140deg,#FFC48F 0%,#FF934D 32%,#FF6A2B 62%,#C9390C 100%)!important}
+@media(max-width:900px){.vs-row{grid-template-columns:1fr 72px 72px!important;column-gap:10px}.vs-h b{line-height:1.3;word-break:keep-all}}</style></head>
 <body>
 
 <header>
@@ -1332,7 +1333,7 @@ var IMGS = {"0": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQs
     ctx.clearRect(0, 0, W, H);
     var maxR = g.cr + Math.min(W, H) * 0.30;
     // soft halo
-    var hr = g.cr * (2.1 + 0.15 * Math.sin(t * 1.9));
+    var hr = g.cr * (1.55 + 0.08 * Math.sin(t * 1.9));
     var hg = ctx.createRadialGradient(g.cx, g.cy, g.cr * 0.9, g.cx, g.cy, hr);
     hg.addColorStop(0, 'rgba(255,122,61,0.22)'); hg.addColorStop(1, 'rgba(255,122,61,0)');
     ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(g.cx, g.cy, hr, 0, 6.2832); ctx.fill();
